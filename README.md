@@ -1,1 +1,5 @@
-# CFC_Beginner_Winter_Project_2025
+# Olivia Lau | Portfolio
+
+My personal portfolio website, built with HTML, CSS and JavaScript.
+
+Live site: https://oliviasynn.github.io

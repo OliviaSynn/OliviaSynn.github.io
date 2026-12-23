@@ -157,36 +157,6 @@ body {
   margin: 0 auto;
 }
 
-#music-duo {
-  padding: 80px 20px;
-  background-color: #657553;
-  color: white;
-}
-
-.music-layout {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 40px;
-  align-items: center;
-  justify-content: center;
-}
-
-.spotify-embed {
-  max-width: 400px;
-  flex: 1;
-}
-
-@media (max-width: 768px) {
-  .music-layout {
-    flex-direction: column;
-  }
-
-  .spotify-embed {
-    max-width: 90%;
-  }
-}
-
-
 html {
   scroll-behavior: smooth;
 }
