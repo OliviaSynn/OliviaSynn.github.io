@@ -4,7 +4,7 @@ body {
   font-family: Arial, Helvetica, sans-serif
 }
 
-/* Themes: the --bg value matches the background baked into each chicken GIF */
+/* Page theme colours */
 :root, :root[data-theme="green"] { --bg: #657553; --accent: #ffeb3b; }
 :root[data-theme="blue"] { --bg: #535475; --accent: #9ff0ff; }
 :root[data-theme="pink"] { --bg: #755354; --accent: #ffd1e8; }
@@ -29,22 +29,16 @@ body { transition: background-color 0.4s; }
 
 .chicken-btn img {
   display: block;
-  width: 220px;
+  width: 250px;
   max-width: 100%;
-  border-radius: 28px; /* each GIF has its own baked-in background, so show it as a tile */
-  outline: 3px solid transparent;
-  outline-offset: 4px;
-  transition: outline-color 0.3s;
 }
 
 .chicken-btn:hover { transform: scale(1.08); }
 
-.chicken-main img { width: 350px; }
-
-/* ring around the chicken whose theme is active */
-:root[data-theme="green"] .chicken-btn[data-theme="green"] img,
-:root[data-theme="blue"]  .chicken-btn[data-theme="blue"]  img,
-:root[data-theme="pink"]  .chicken-btn[data-theme="pink"]  img { outline-color: var(--accent); }
+/* GIFs have transparent backgrounds, so they sit directly on the theme colour */
+.chicken-left img { width: 320px; }
+.chicken-main img { width: 300px; }
+.chicken-right img { width: 240px; }
 
 .navbar {
   display: flex;
