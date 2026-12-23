@@ -1,14 +1,18 @@
-// Order flow: opening a starter adds it to the order. Once all four are in the
-// cart, "Place order" opens the receipt, which links to the order history.
+// Order flow:
+//  - Clicking a starter on the menu adds it to the order straight away and opens a pop-up with the details.
+//  - "Continue" closes the pop-up so the visitor can add the next one.
+//  - "Place order" only works once all four starters are in the order. It opens the receipt,
+//    which links to the order history. Anyone who skips ordering can still
+//    "see what people ordered in the past" (the order history).
 (function () {
     // Works from the home page and from /pages/ (finds the site root from this script's own URL)
     const ROOT = new URL('../', document.currentScript.src).href;
 
     const ITEMS = {
-        'my-story':  { name: 'My Story',  file: 'pages/my-story.html',  mins: 2, icon: 'fa-book-open',      blurb: "Where I'm from and how I got here" },
-        'education': { name: 'Education', file: 'pages/education.html', mins: 2, icon: 'fa-graduation-cap', blurb: 'BSc Cybersecurity at UWA, with a side of Python' },
-        'interests': { name: 'Interests', file: 'pages/interests.html', mins: 1, icon: 'fa-heart',          blurb: 'Piano, vocals, teaching and good food' },
-        'fun-facts': { name: 'Fun Facts', file: 'pages/fun-facts.html', mins: 1, icon: 'fa-star',           blurb: 'Little things about me. Allergen: bad puns' }
+        'my-story':  { name: 'My Story',  mins: 2, icon: 'fa-book-open' },
+        'education': { name: 'Education', mins: 2, icon: 'fa-graduation-cap' },
+        'interests': { name: 'Interests', mins: 1, icon: 'fa-heart' },
+        'fun-facts': { name: 'Fun Facts', mins: 1, icon: 'fa-star' }
     };
     const SLUGS = Object.keys(ITEMS);
     const KEY = 'order';
@@ -16,18 +20,30 @@
     const getOrder = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
     const saveOrder = list => localStorage.setItem(KEY, JSON.stringify(list));
     const isComplete = () => SLUGS.every(s => getOrder().includes(s));
+    const onHome = !!document.querySelector('[data-item-link]');
 
-    // Visiting a starter's page adds it to the order
-    let newlyAdded = null;
-    const here = document.body.dataset.item;
-    if (here && ITEMS[here]) {
+    function addToOrder(slug) {
         const list = getOrder();
-        if (!list.includes(here)) { list.push(here); saveOrder(list); newlyAdded = here; }
+        if (list.includes(slug)) return false;
+        list.push(slug);
+        saveOrder(list);
+        return true;
     }
 
-    window.Cart = { ITEMS, SLUGS, ROOT, getOrder, isComplete, reset: () => localStorage.removeItem(KEY) };
+    /* ---------- cart button + badge ---------- */
+    const btn = document.getElementById('cartBtn');
+    const count = document.getElementById('cartCount');
+    function refresh() {
+        if (count) count.textContent = getOrder().length;
+        document.querySelectorAll('[data-item-link]').forEach(a => {
+            const on = getOrder().includes(a.dataset.itemLink);
+            const price = a.querySelector('.price');
+            if (price) price.textContent = on ? '\u2713 ordered' : '+ add';
+            a.classList.toggle('ordered', on);
+        });
+    }
 
-    /* ---------- cart button + drawer ---------- */
+    /* ---------- cart drawer ---------- */
     const overlay = document.createElement('div');
     overlay.className = 'cart-overlay';
     const drawer = document.createElement('aside');
@@ -38,75 +54,75 @@
     function renderDrawer() {
         const order = getOrder();
         const done = isComplete();
+        let note;
+        if (done) note = 'Everything is on your tray. Ready when you are!';
+        else if (order.length === 0) note = 'Your basket is empty. Add a starter from the menu, or see what people ordered in the past.';
+        else note = 'Order all four starters to place your order (' + order.length + '/' + SLUGS.length + ').';
         drawer.innerHTML =
             '<div class="cart-head"><h3><i class="fas fa-shopping-basket"></i> Your order</h3>' +
             '<button class="cart-close" aria-label="Close">&times;</button></div>' +
             '<ul class="cart-list">' + SLUGS.map(s => {
                 const it = ITEMS[s], on = order.includes(s);
                 return '<li class="' + (on ? 'on' : 'off') + '"><i class="fas ' + (on ? 'fa-circle-check' : 'fa-circle') + '"></i>' +
-                    '<a href="' + ROOT + it.file + '">' + it.name + '</a>' +
+                    '<a href="' + ROOT + 'index.html?open=' + s + '" data-open="' + s + '">' + it.name + '</a>' +
                     '<small>' + (on ? it.mins + ' min read' : 'not ordered yet') + '</small></li>';
             }).join('') + '</ul>' +
-            '<p class="cart-note">' + (done ? 'Everything is on your tray. Ready when you are!'
-                : 'Order all four starters to place your order (' + order.length + '/' + SLUGS.length + ').') + '</p>' +
-            '<a class="place-order' + (done ? '' : ' disabled') + '" href="' + (done ? ROOT + 'pages/order.html' : '#') + '">Place order</a>' +
-            '<a class="cart-history" href="' + ROOT + 'pages/order-history.html">Or peek at the order history</a>';
+            '<p class="cart-note">' + note + '</p>' +
+            '<a class="place-order' + (done ? '' : ' disabled') + '" href="' + (done ? ROOT + 'pages/order.html' : '#') + '"' +
+            (done ? '' : ' aria-disabled="true"') + '>Place order</a>' +
+            '<a class="cart-history" href="' + ROOT + 'pages/order-history.html"><i class="fas fa-clock-rotate-left"></i> See what people ordered in the past</a>';
         drawer.querySelector('.cart-close').addEventListener('click', closeDrawer);
-        const po = drawer.querySelector('.place-order');
-        po.addEventListener('click', e => { if (!isComplete()) e.preventDefault(); });
+        drawer.querySelector('.place-order').addEventListener('click', e => { if (!isComplete()) e.preventDefault(); });
+        drawer.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => {
+            if (onHome) { e.preventDefault(); closeDrawer(); openItem(a.dataset.open); }
+        }));
     }
     const openDrawer = () => { renderDrawer(); drawer.classList.add('open'); overlay.classList.add('open'); };
     const closeDrawer = () => { drawer.classList.remove('open'); overlay.classList.remove('open'); };
     overlay.addEventListener('click', closeDrawer);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
-
-    const btn = document.getElementById('cartBtn');
-    const count = document.getElementById('cartCount');
-    function updateBadge() { if (count) count.textContent = getOrder().length; }
     if (btn) btn.addEventListener('click', openDrawer);
-    updateBadge();
 
-    /* ---------- little toast when something is added ---------- */
-    function toast(msg) {
-        const t = document.createElement('div');
-        t.className = 'toast';
-        t.textContent = msg;
-        document.body.appendChild(t);
-        requestAnimationFrame(() => t.classList.add('show'));
-        setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 3200);
-    }
-    if (newlyAdded) {
-        if (btn) btn.classList.add('pulse');
-        toast(isComplete()
-            ? 'Order complete! Open your cart to place it.'
-            : 'Added "' + ITEMS[newlyAdded].name + '" to your order (' + getOrder().length + '/' + SLUGS.length + ')');
+    /* ---------- pop-up (home page) ---------- */
+    let modal = null;
+    function closeModal() { if (modal) { modal.remove(); modal = null; } document.body.classList.remove('no-scroll'); }
+
+    function openItem(slug) {
+        const it = ITEMS[slug];
+        const tpl = document.getElementById('tpl-' + slug);
+        if (!it || !tpl) return;
+        const wasNew = addToOrder(slug);           // adding happens the moment it is opened
+        refresh();
+        if (wasNew && btn) { btn.classList.remove('pulse'); void btn.offsetWidth; btn.classList.add('pulse'); }
+        closeModal();
+        const done = isComplete();
+        modal = document.createElement('div');
+        modal.className = 'modal-overlay';
+        modal.innerHTML =
+            '<div class="modal" role="dialog" aria-modal="true" aria-label="' + it.name + '">' +
+            '<div class="modal-head"><h2><i class="fas ' + it.icon + '"></i>' + it.name + '</h2>' +
+            '<span class="added"><i class="fas fa-circle-check"></i> Added to your order</span></div>' +
+            '<div class="modal-body">' + tpl.innerHTML + '</div>' +
+            '<div class="modal-foot"><span class="progress">' + getOrder().length + ' of ' + SLUGS.length + ' in your order</span>' +
+            (done ? '<a class="place-order" href="' + ROOT + 'pages/order.html">Place order</a>' : '') +
+            '<button class="continue" type="button">Continue</button></div></div>';
+        document.body.appendChild(modal);
+        document.body.classList.add('no-scroll');
+        modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+        modal.querySelector('.continue').addEventListener('click', closeModal);
+        modal.querySelector('.continue').focus();
     }
 
-    /* ---------- home page: mark starters that are already ordered ---------- */
-    document.querySelectorAll('[data-item-link]').forEach(a => {
-        const on = getOrder().includes(a.dataset.itemLink);
-        const price = a.querySelector('.price');
-        if (price) price.textContent = on ? '\u2713 ordered' : '+ add';
-        a.classList.toggle('ordered', on);
-    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeDrawer(); } });
 
-    /* ---------- detail pages: add-ons so you don't have to go back home ---------- */
-    const addons = document.getElementById('addons');
-    if (addons) {
-        const order = getOrder();
-        const others = SLUGS.filter(s => s !== here);
-        addons.innerHTML =
-            '<h2>Add-ons <em>others also ordered</em></h2>' +
-            '<div class="addon-grid">' + others.map(s => {
-                const it = ITEMS[s], on = order.includes(s);
-                return '<a class="addon' + (on ? ' ordered' : '') + '" href="' + ROOT + it.file + '">' +
-                    '<i class="fas ' + it.icon + '"></i><strong>' + it.name + '</strong>' +
-                    '<span>' + it.blurb + '</span><b>' + (on ? '\u2713 in your order' : '+ add to order') + '</b></a>';
-            }).join('') + '</div>' +
-            (isComplete()
-                ? '<a class="place-order big" href="' + ROOT + 'pages/order.html">Place order <i class="fas fa-arrow-right"></i></a>'
-                : '<p class="addon-note">' + (SLUGS.length - order.length) + ' more to go before you can place your order.</p>');
-    }
+    document.querySelectorAll('[data-item-link]').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault();
+        openItem(a.dataset.itemLink);
+    }));
+
+    refresh();
+    // Coming from the cart or the receipt on another page: index.html?open=education
+    const wanted = new URLSearchParams(location.search).get('open');
+    if (onHome && wanted && ITEMS[wanted]) openItem(wanted);
 
     /* ---------- receipt page ---------- */
     const receipt = document.getElementById('receipt');
@@ -114,15 +130,17 @@
         const order = SLUGS.filter(s => getOrder().includes(s));
         if (!isComplete()) {
             const missing = SLUGS.filter(s => !order.includes(s));
-            receipt.innerHTML = '<div class="receipt-body"><p class="center">Your tray isn\'t full yet.</p>' +
-                '<p>Still on the menu:</p>' + missing.map(s => '<p>&bull; <a href="' + ROOT + ITEMS[s].file + '">' + ITEMS[s].name + '</a></p>').join('') + '</div>';
+            receipt.innerHTML = '<div class="receipt-window"><div class="receipt-body"><p class="center">Your tray isn\'t full yet.</p>' +
+                '<p>Still on the menu:</p>' +
+                missing.map(s => '<p>&bull; <a href="' + ROOT + 'index.html?open=' + s + '">' + ITEMS[s].name + '</a></p>').join('') +
+                '<p>Or <a href="order-history.html">see what people ordered in the past</a>.</p></div></div>';
         } else {
             const total = order.reduce((n, s) => n + ITEMS[s].mins, 0);
             receipt.innerHTML =
                 '<div class="receipt-window"><div class="receipt-bar"><span>Order - Notepad</span><span>&#8211; &#9633; &times;</span></div>' +
                 '<div class="receipt-menu">File&nbsp;&nbsp;Edit&nbsp;&nbsp;Format&nbsp;&nbsp;View&nbsp;&nbsp;Help</div>' +
                 '<div class="receipt-body">' +
-                '<p class="center">Olivia\'s Chicken Caf\u00e9 :D</p><p class="stars"></p>' +
+                '<p class="center">Olivia\'s Coffeehouse :D</p><p class="stars"></p>' +
                 '<p class="center">Order Summary</p><p class="stars"></p>' +
                 '<table><thead><tr><th>Bil</th><th>Item(s)</th><th>Quantity</th><th>Read (min)</th></tr></thead><tbody>' +
                 order.map((s, i) => '<tr><td>' + (i + 1) + '.</td><td>' + ITEMS[s].name + '</td><td>1</td><td>' + ITEMS[s].mins + '</td></tr>').join('') +
@@ -131,7 +149,7 @@
                 '<dt>Total Reading</dt><dd>' + total + ' min</dd>' +
                 '<dt>Total Payment</dt><dd>1 attention span</dd>' +
                 '<dt>Total Change</dt><dd>1 smile :)</dd></dl>' +
-                '<p>Thank you for your order.</p><p>Sincerely from us<br>Olivia\'s Chicken Caf\u00e9 :D</p>' +
+                '<p>Thank you for your order.</p><p>Sincerely from us<br>Olivia\'s Coffeehouse :D</p>' +
                 '</div></div>' +
                 '<div class="receipt-actions"><a class="place-order big" href="order-history.html">Check order history <i class="fas fa-arrow-right"></i></a>' +
                 '<a class="cart-history" href="../index.html">Back to the menu</a></div>';

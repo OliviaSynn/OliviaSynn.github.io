@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Olivia's Chicken Café | Olivia Lau</title>
+    <title>Olivia's Coffeehouse | Olivia Lau</title>
     <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green";</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=3">
+    <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
 
 <div class="awning"></div>
 
 <header class="topbar">
-  <a class="brand" href="#top">Olivia's Chicken Café</a>
+  <a class="brand" href="#top">Olivia's Coffeehouse</a>
   <nav>
     <a href="#starters">Starters</a>
     <a href="#mains">Mains</a>
@@ -65,16 +65,16 @@
         <section id="starters" class="menu-section">
           <h3><i class="fas fa-bell-concierge"></i>Starters <em>about me &middot; order all four</em></h3>
           <ul class="items">
-            <li><a class="row" data-item-link="my-story" href="pages/my-story.html"><span class="name"><i class="fas fa-book-open"></i>My Story</span><span class="dots"></span><span class="price">+ add</span></a>
+            <li><a class="row" data-item-link="my-story" href="#starters"><span class="name"><i class="fas fa-book-open"></i>My Story</span><span class="dots"></span><span class="price">+ add</span></a>
               <p class="desc">Where I'm from and how I got here. 2 min read.</p></li>
-            <li><a class="row" data-item-link="education" href="pages/education.html"><span class="name"><i class="fas fa-graduation-cap"></i>Education</span><span class="dots"></span><span class="price">+ add</span></a>
+            <li><a class="row" data-item-link="education" href="#starters"><span class="name"><i class="fas fa-graduation-cap"></i>Education</span><span class="dots"></span><span class="price">+ add</span></a>
               <p class="desc">BSc Cybersecurity at UWA, with a side of Python. 2 min read.</p></li>
-            <li><a class="row" data-item-link="interests" href="pages/interests.html"><span class="name"><i class="fas fa-heart"></i>Interests</span><span class="dots"></span><span class="price">+ add</span></a>
+            <li><a class="row" data-item-link="interests" href="#starters"><span class="name"><i class="fas fa-heart"></i>Interests</span><span class="dots"></span><span class="price">+ add</span></a>
               <p class="desc">Piano, vocals, teaching and good food. 1 min read.</p></li>
-            <li><a class="row" data-item-link="fun-facts" href="pages/fun-facts.html"><span class="name"><i class="fas fa-star"></i>Fun Facts</span><span class="dots"></span><span class="price">+ add</span></a>
+            <li><a class="row" data-item-link="fun-facts" href="#starters"><span class="name"><i class="fas fa-star"></i>Fun Facts</span><span class="dots"></span><span class="price">+ add</span></a>
               <p class="desc">Little things about me. Allergen: bad puns. 1 min read.</p></li>
           </ul>
-          <p class="tip"><i class="fas fa-circle-info"></i> Tap a starter to add it to your order. Order all four, then place your order from the basket.</p>
+          <p class="tip"><i class="fas fa-circle-info"></i> Tap a starter to add it to your order and read the details. Order all four, then place your order from the basket.</p>
         </section>
 
         <section id="sides" class="menu-section">
@@ -118,7 +118,38 @@
   <section id="wall" class="wall">
     <h2>On the wall <em>awards &amp; certificates</em></h2>
     <p class="wall-intro">Every great kitchen has its credentials. Here are mine, Michelin-style.</p>
+
+    <h3 class="wall-sub">Certificates</h3>
     <div class="frames">
+      <figure class="frame cert">
+        <div class="cert-icon">&#127929;</div>
+        <h4>ATCL Diploma</h4>
+        <p>Level 4 Diploma in Music Performance (Piano).</p>
+      </figure>
+      <figure class="frame cert">
+        <div class="cert-icon">&#127931;</div>
+        <h4>Violin</h4>
+        <p>Violin certificate. <mark class="todo">[grade / exam board, year]</mark></p>
+      </figure>
+      <figure class="frame cert">
+        <div class="cert-icon"><i class="fas fa-sack-dollar"></i></div>
+        <h4>$20,000 Bursary</h4>
+        <p>WACE Bursary recipient, International Student Scholarship Awards, Feb 2024.</p>
+      </figure>
+      <figure class="frame cert">
+        <div class="cert-icon"><i class="fas fa-child-reaching"></i></div>
+        <h4>Working With Children Check</h4>
+        <p>Cleared to work with children.</p>
+      </figure>
+      <figure class="frame cert">
+        <div class="cert-icon"><i class="fas fa-user-shield"></i></div>
+        <h4>National Police Check</h4>
+        <p>Cleared.</p>
+      </figure>
+    </div>
+
+    <h3 class="wall-sub">Michelin stars</h3>
+    <div class="frames stars3">
       <figure class="frame">
         <div class="stars-row">&#9733;&#9733;&#9733;</div>
         <h4>1st place</h4>
@@ -130,19 +161,9 @@
         <p>HiRo platform accepted by the client, with a school pilot planned. 2026.</p>
       </figure>
       <figure class="frame">
-        <div class="stars-row">&#9733;&#9733;</div>
-        <h4>Hospital approved</h4>
-        <p>AI awareness infographics and videos signed off for SMHS staff education. 2025.</p>
-      </figure>
-      <figure class="frame empty">
-        <div class="stars-row">&#9734;</div>
-        <h4>[Certificate name]</h4>
-        <p>[Issuer, year]. Add your certificates here.</p>
-      </figure>
-      <figure class="frame empty">
-        <div class="stars-row">&#9734;</div>
-        <h4>[Certificate name]</h4>
-        <p>[Issuer, year]. Another frame for the wall.</p>
+        <div class="stars-row">&#9733;&#9733;&#9733;</div>
+        <h4>Triple gold, choir</h4>
+        <p>Gold at the World Virtual Choir Festival (2020), Busan (2021) and Bali (2022).</p>
       </figure>
     </div>
   </section>
@@ -173,9 +194,112 @@
   </button>
 </div>
 
-<script src="js/songs.js?v=3"></script>
-<script src="js/cart.js?v=3"></script>
-<script src="js/script.js?v=3"></script>
-<script src="js/cafe.js?v=3"></script>
+
+<!-- Pop-up content for each starter. <mark class="todo"> = needs your input; delete the mark once you've filled it in. -->
+<template id="tpl-my-story">
+  <div class="bio">
+    <div class="bio-card">
+      <h3>Chef's profile</h3>
+      <dl>
+        <dt>Name</dt><dd>Olivia Lau Synn</dd>
+        <dt>Born</dt><dd><mark class="todo">[city, country]</mark>, <mark class="todo">[date]</mark></dd>
+        <dt>Age</dt><dd><mark class="todo">[age]</mark></dd>
+        <dt>Grew up in</dt><dd><mark class="todo">[Kuching, Sarawak, Malaysia? please confirm]</mark></dd>
+        <dt>Home base</dt><dd>Perth, Western Australia</dd>
+        <dt>Currently</dt><dd>Final-year Bachelor of Science (Cybersecurity), UWA</dd>
+        <dt>Languages</dt><dd>English, Mandarin and Malay (fluent)</dd>
+      </dl>
+    </div>
+    <p>I'm a final-year Cybersecurity student at the University of Western Australia, due to graduate in July 2027. I like building things that are secure by design, explaining tech to people who don't speak tech, and teaching, which is why I tutor piano, vocals and school subjects on the side.</p>
+    <p>I spent <strong>8 months in Kuala Lumpur</strong> doing AUSMAT, then <strong>moved to Perth</strong> to start university. <mark class="todo">[Add a sentence or two on what moving to a new country was like.]</mark></p>
+    <h3>My path so far</h3>
+    <ol class="path">
+      <li><b><mark class="todo">[Kuching, Malaysia]</mark></b><span>Grew up and went to St Joseph's Private School</span></li>
+      <li><b>Kuala Lumpur</b><span>8 months of AUSMAT</span></li>
+      <li><b>Perth</b><span>BSc Cybersecurity at UWA, 2024 to 2027</span></li>
+      <li class="next"><b>Next</b><span>Graduate role from July 2027</span></li>
+    </ol>
+    <p><mark class="todo">[Why cybersecurity? One or two sentences in your own words.]</mark></p>
+  </div>
+</template>
+
+<template id="tpl-education">
+  <div class="edu">
+    <div class="edu-item">
+      <h3>University of Western Australia</h3>
+      <small>Bachelor of Science (Cybersecurity) &middot; Jul 2024 &ndash; Jul 2027 (expected)</small>
+      <ul>
+        <li>Penetration Testing (Level 3): co-built a vulnerable server with a full attack path and solved 25+ CTF challenges. Team ranked 1st.</li>
+        <li>Professional Computing (Level 3): built the HiRo wellbeing platform for a real client.</li>
+        <li>Work Integrated Learning at the UWA Business School: ESG NLP pipeline, Feb to May 2026.</li>
+      </ul>
+      <p class="chips-inline">
+        <span>Intro to Cybersecurity <b>HD</b></span>
+        <span>Relational Databases <b>HD</b></span>
+        <span>Systems Programming <b>HD</b></span>
+        <span>Defensive Cybersecurity <b>D</b></span>
+        <span>Computational Thinking with Python <b>D</b></span>
+      </p>
+    </div>
+    <div class="edu-item">
+      <h3>AUSMAT (Australian Matriculation)</h3>
+      <small>Kuala Lumpur, Malaysia &middot; 8 months</small>
+      <ul>
+        <li>Received a <strong>$20,000 WACE Bursary</strong> and attended the International Student Scholarship Awards ceremony in Feb 2024.</li>
+        <li>Volunteered at Soup Pertiwi Kitchen and My Pets Haven.</li>
+        <li><mark class="todo">[Anything else from AUSMAT: favourite subjects, results, friends.]</mark></li>
+      </ul>
+    </div>
+    <div class="edu-item">
+      <h3>St Joseph's Private School, Kuching</h3>
+      <small>Secondary school &middot; <mark class="todo">[years]</mark></small>
+      <ul>
+        <li>School musical <em>The White Rajah of Sarawak</em> (2019): cast as the Mother of James Brooke and an Iban maiden.</li>
+        <li>School concert <em>Rhythm &amp; Colour</em> (2022): performed with the band.</li>
+        <li>Violinist in the SJPS Strings Ensemble (2023).</li>
+        <li>Choir: Gold at the World Virtual Choir Festival (2020), Busan Choral Festival &amp; Competition (2021) and Bali International Choir Festival (2022).</li>
+      </ul>
+    </div>
+    <p class="note">Full details on <a href="https://www.linkedin.com/in/oliviasynn" target="_blank">LinkedIn</a>.</p>
+  </div>
+</template>
+
+<template id="tpl-interests">
+  <div class="edu">
+    <div class="edu-item">
+      <h3><i class="fas fa-music"></i> Music</h3>
+      <p>Music is the big one. I play <strong>piano</strong> (ATCL Level 4 Diploma in Music Performance), <strong>violin</strong> and sing, and I write songs and produce them in Ableton Live. I teach piano and vocals at Dalkeith Road School of Music to students aged 4 to 16, adapting each lesson to how that person learns.</p>
+      <p>Tap the dancing chicken on the home page for a song from my &ldquo;vibe check&rdquo; playlist.</p>
+    </div>
+    <div class="edu-item">
+      <h3><i class="fas fa-video"></i> Making things</h3>
+      <p>I film and edit reels in CapCut: road trips, baking sessions and event highlights (I was on the media team at a church retreat).</p>
+    </div>
+    <div class="edu-item">
+      <h3><i class="fas fa-hands-holding-heart"></i> Giving back</h3>
+      <p>I'm a youth leader at Kingsway Methodist Church, where I teach, plan weekly activities and emceed the Mid-Autumn Festival in 2026. I've also volunteered with Dream Builders Care, preparing and serving food for people sleeping rough.</p>
+    </div>
+    <div class="edu-item">
+      <h3><i class="fas fa-utensils"></i> Food</h3>
+      <p><mark class="todo">[Your favourite food and where to get it. Sushi?]</mark></p>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-fun-facts">
+  <ul class="facts">
+    <li>I speak English, Mandarin and Malay fluently, Indonesian at an intermediate level, and a little Japanese and Spanish.</li>
+    <li>I won gold at three international choir festivals across Busan, Bali and the World Virtual Choir Festival.</li>
+    <li>In a school musical I played both the mother of James Brooke and an Iban maiden.</li>
+    <li>In the Agile Web Development team project I made 91 of about 206 commits, so basically I was Git's favourite.</li>
+    <li>My team's capture-the-flag server had a full attack path built in on purpose, and we still ranked 1st.</li>
+    <li><mark class="todo">[One more fun fact that only you would know.]</mark></li>
+  </ul>
+</template>
+
+<script src="js/songs.js?v=4"></script>
+<script src="js/cart.js?v=4"></script>
+<script src="js/script.js?v=4"></script>
+<script src="js/cafe.js?v=4"></script>
 </body>
 </html>

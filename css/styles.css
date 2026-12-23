@@ -1,4 +1,4 @@
-/* Olivia's Chicken Café: menu-board prototype */
+/* Olivia's Coffeehouse */
 
 /* Theme colours (same system as the main site) */
 :root, :root[data-theme="green"] { --bg: #657553; --accent: #ffeb3b; }
@@ -578,36 +578,7 @@ a.row.ordered .price { color: #3f8a4f; }
 .history-cta { margin-top: 70px; text-align: center; }
 .history-cta p { margin: 0 0 18px; opacity: 0.92; }
 
-/* ===================== Detail pages ===================== */
 .page.wide { max-width: 1000px; }
-.addons { margin-top: 40px; }
-.addons h2 { font-family: var(--serif); font-size: 30px; margin: 0 0 14px; }
-.addons h2 em {
-  font-family: var(--sans); font-style: normal; font-weight: 500;
-  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
-  opacity: 0.8; margin-left: 10px;
-}
-.addon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-.addon {
-  display: flex; flex-direction: column; gap: 6px;
-  padding: 18px;
-  border-radius: 18px;
-  background: var(--paper);
-  color: var(--ink);
-  text-decoration: none;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-  transition: transform 0.2s;
-}
-.addon:hover { transform: translateY(-5px); }
-.addon i { font-size: 22px; color: #c98a1b; }
-.addon strong { font-family: var(--serif); font-size: 19px; }
-.addon span { font-size: 13px; color: var(--ink-soft); line-height: 1.4; }
-.addon b { margin-top: auto; padding-top: 8px; font-size: 13px; color: #b5620b; }
-.addon.ordered b { color: #3f8a4f; }
-.addon-note { margin: 22px 0 0; text-align: center; opacity: 0.9; }
-.addons .place-order.big { margin-top: 24px; }
-.addons { text-align: left; }
-.addons > .place-order { display: table; margin-left: auto; margin-right: auto; }
 
 /* ===================== Receipts (Notepad style) ===================== */
 #receipt { max-width: 640px; }
@@ -649,4 +620,111 @@ a.row.ordered .price { color: #3f8a4f; }
   .receipt-body { padding: 12px 12px 20px; font-size: 13px; }
   .totals { padding-left: 0; }
   .receipt-body table.history th:nth-child(3), .receipt-body table.history td:nth-child(3) { display: none; }
+}
+
+
+/* ===================== Pop-ups (starters) ===================== */
+body.no-scroll { overflow: hidden; }
+.modal-overlay {
+  position: fixed; inset: 0;
+  z-index: 80;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  animation: fadeIn 0.2s;
+}
+@keyframes fadeIn { from { opacity: 0; } }
+.modal {
+  width: min(680px, 100%);
+  max-height: 88vh;
+  display: flex; flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  outline: 2px dashed var(--ink-soft);
+  outline-offset: -10px;
+  animation: pop 0.25s;
+}
+@keyframes pop { from { transform: translateY(20px) scale(0.97); opacity: 0; } }
+.modal-head {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: 26px 32px 8px;
+}
+.modal-head h2 { margin: 0; font-family: var(--serif); font-size: 32px; }
+.modal-head h2 i { color: #c98a1b; margin-right: 12px; font-size: 26px; }
+.added { font-size: 13px; font-weight: 700; color: #3f8a4f; }
+.modal-body { padding: 8px 32px 18px; overflow-y: auto; line-height: 1.6; font-size: 15.5px; }
+.modal-body h3 { font-family: var(--serif); font-size: 20px; margin: 18px 0 8px; }
+.modal-body p { margin: 0 0 12px; }
+.modal-foot {
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+  padding: 14px 32px 24px;
+  border-top: 1px dashed var(--ink-soft);
+}
+.modal-foot .progress { margin-right: auto; font-size: 13px; color: var(--ink-soft); }
+.modal-foot .place-order { padding: 11px 22px; background: #3f8a4f; }
+.continue {
+  padding: 11px 28px;
+  border: none; border-radius: 999px;
+  background: var(--ink); color: white;
+  font: inherit; font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+.continue:hover { transform: translateY(-2px); background: #5a3d2b; }
+
+/* "to fill in" highlights */
+mark.todo { background: #ffe58a; color: var(--ink); padding: 0 4px; border-radius: 3px; }
+
+/* My Story: chef's profile */
+.bio-card {
+  margin: 4px 0 16px;
+  padding: 16px 20px;
+  background: #fff9ec;
+  border: 1px solid #e6d6b4;
+  border-radius: 10px;
+}
+.bio-card h3 { margin: 0 0 10px; }
+.bio-card dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 22px; margin: 0; }
+.bio-card dt { font-weight: 700; color: var(--ink-soft); }
+.bio-card dd { margin: 0; }
+.path { list-style: none; margin: 0 0 14px; padding: 0 0 0 4px; }
+.path li { position: relative; padding: 0 0 14px 28px; border-left: 2px dashed var(--ink-soft); margin-left: 8px; }
+.path li::before {
+  content: ""; position: absolute; left: -8px; top: 3px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #c98a1b; box-shadow: 0 0 0 3px var(--paper);
+}
+.path li.next::before { background: #3f8a4f; }
+.path li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.path b { display: block; font-family: var(--serif); font-size: 17px; }
+.path span { color: var(--ink-soft); font-size: 14px; }
+
+/* Education / Interests */
+.edu-item { padding: 14px 0; border-bottom: 1px dashed var(--ink-soft); }
+.edu-item:last-of-type { border-bottom: none; }
+.edu-item h3 { margin: 0; font-size: 19px; }
+.edu-item h3 i { color: #c98a1b; margin-right: 8px; }
+.edu-item small { display: block; color: var(--ink-soft); margin: 2px 0 8px; }
+.edu-item ul { margin: 0 0 8px; padding-left: 20px; }
+.edu-item li { margin-bottom: 5px; }
+.chips-inline { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0 !important; }
+.chips-inline span { padding: 4px 12px; border-radius: 999px; background: #f0e2c2; font-size: 13px; }
+.chips-inline b { color: #b5620b; margin-left: 4px; }
+.note { font-size: 14px; color: var(--ink-soft); }
+.note a { color: #b5620b; }
+.facts { margin: 0; padding-left: 20px; }
+.facts li { margin-bottom: 10px; }
+
+/* Certificates wall */
+.wall-sub { font-family: var(--serif); font-size: 22px; margin: 26px 0 14px; }
+.cert-icon { font-size: 34px; line-height: 1; margin-bottom: 4px; color: #c98a1b; }
+.frames.stars3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.frame mark.todo { font-size: 12.5px; }
+
+@media (max-width: 600px) {
+  .modal-head, .modal-body, .modal-foot { padding-left: 20px; padding-right: 20px; }
+  .bio-card dl { grid-template-columns: 1fr; gap: 0 0; }
+  .bio-card dt { margin-top: 8px; }
 }
