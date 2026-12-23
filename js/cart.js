@@ -1,5 +1,5 @@
 // Order flow:
-//  - Clicking a starter on the menu adds it to the order straight away and opens a pop-up with the details.
+//  - Clicking a starter on the menu opens a pop-up with the details. "Add to cart" adds it, closes the pop-up and shows a toast.
 //  - The pop-up closes with the x, Esc or a click outside it.
 //  - A refresh (or a brand new visit) starts a fresh order.
 //  - "Place order" only works once all four starters are in the order. It opens the receipt,
@@ -51,7 +51,7 @@
         document.querySelectorAll('[data-item-link]').forEach(a => {
             const on = getOrder().includes(a.dataset.itemLink);
             const price = a.querySelector('.price');
-            if (price) price.textContent = on ? '\u2713 ordered' : '+ add';
+            if (price) price.textContent = on ? '\u2713 in cart' : 'view';
             a.classList.toggle('ordered', on);
         });
     }
@@ -97,11 +97,25 @@
 
     /* ---------- pop-up (home page) ---------- */
     let modal = null;
-    function closeModal(silent) {
-        const prompt = modal && modal.dataset.prompt === '1';
-        if (modal) { modal.remove(); modal = null; }
+    function closeModal() {
+        if (modal) {
+            const old = modal;
+            modal = null;
+            old.classList.add('closing');
+            setTimeout(() => old.remove(), 280);
+        }
         document.body.classList.remove('no-scroll');
-        if (prompt && !silent) showCheckoutPrompt();
+    }
+
+    /* little "Added to cart!" message */
+    let toastEl = null, toastTimer = null;
+    function toast(text) {
+        if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'toast'; document.body.appendChild(toastEl); }
+        toastEl.innerHTML = '<i class="fas fa-circle-check"></i> ' + text;
+        void toastEl.offsetWidth;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
     }
 
     /* Order complete: white veil, shaking basket, "tap the basket to check out" */
@@ -131,30 +145,35 @@
         const it = ITEMS[slug];
         const tpl = document.getElementById('tpl-' + slug);
         if (!it || !tpl) return;
-        const wasNew = addToOrder(slug);           // adding happens the moment it is opened
-        refresh();
-        if (wasNew && btn) { btn.classList.remove('pulse'); void btn.offsetWidth; btn.classList.add('pulse'); }
-        closeModal(true);
-        const done = isComplete();
+        if (modal) { modal.remove(); modal = null; }
+        const inCart = getOrder().includes(slug);
         modal = document.createElement('div');
         modal.className = 'modal-overlay';
-        if (wasNew && done) modal.dataset.prompt = '1';   // just completed the order
         modal.innerHTML =
             '<div class="modal" role="dialog" aria-modal="true" aria-label="' + it.name + '">' +
             '<div class="modal-head"><h2><i class="fas ' + it.icon + '"></i>' + it.name + '</h2>' +
-            '<span class="added"><i class="fas fa-circle-check"></i> Added to your order</span>' +
             '<button class="modal-x" type="button" aria-label="Close">&times;</button></div>' +
             '<div class="modal-body">' + tpl.innerHTML + '</div>' +
-            '<div class="modal-foot"><span class="progress">' + getOrder().length + ' of ' + SLUGS.length + ' in your order</span>' +
-            (done ? '<a class="place-order" href="' + ROOT + 'pages/order.html">Place order</a>'
-                   : '<a class="place-order disabled" href="#" aria-disabled="true" title="Add all four starters first">Place order</a>') +
+            '<div class="modal-foot"><span class="progress">' + getOrder().length + ' of ' + SLUGS.length + ' in your cart</span>' +
+            (inCart ? '<span class="in-cart"><i class="fas fa-circle-check"></i> Already in your cart</span>'
+                    : '<button class="add-cart" type="button"><i class="fas fa-basket-shopping"></i> Add to cart</button>') +
             '</div></div>';
         document.body.appendChild(modal);
         document.body.classList.add('no-scroll');
         modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-        modal.querySelector('.modal-x').addEventListener('click', () => closeModal());
-        const po = modal.querySelector('.place-order.disabled');
-        if (po) po.addEventListener('click', e => e.preventDefault());
+        modal.querySelector('.modal-x').addEventListener('click', closeModal);
+        const add = modal.querySelector('.add-cart');
+        if (add) {
+            add.focus();
+            add.addEventListener('click', () => {
+                addToOrder(slug);
+                refresh();
+                closeModal();
+                if (btn) { btn.classList.remove('pulse'); void btn.offsetWidth; btn.classList.add('pulse'); }
+                if (isComplete()) setTimeout(showCheckoutPrompt, 350);   // last one: white screen + shaking basket
+                else setTimeout(() => toast('Added to cart!'), 200);
+            });
+        }
     }
 
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeVeil(); closeModal(); closeDrawer(); } });

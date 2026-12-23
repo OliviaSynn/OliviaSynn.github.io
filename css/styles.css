@@ -818,3 +818,20 @@ mark.todo { background: #ffe58a; color: var(--ink); padding: 0 4px; border-radiu
   font-size: 28px; line-height: 1; cursor: pointer;
 }
 .modal-x:hover { background: rgba(0, 0, 0, 0.08); }
+
+/* pop-up: smooth close + add-to-cart button */
+.modal-overlay.closing { animation: fadeOut 0.28s forwards; pointer-events: none; }
+.modal-overlay.closing .modal { animation: popOut 0.28s forwards; }
+@keyframes fadeOut { to { opacity: 0; } }
+@keyframes popOut { to { transform: translateY(24px) scale(0.96); opacity: 0; } }
+.add-cart {
+  border: 0; border-radius: 999px; cursor: pointer;
+  padding: 11px 24px;
+  background: #3f8a4f; color: white;
+  font: 700 15px var(--sans);
+  transition: transform 0.2s, background 0.2s;
+}
+.add-cart:hover { transform: translateY(-2px); background: #2f6e3d; }
+.add-cart i { margin-right: 8px; }
+.in-cart { font-weight: 700; color: #3f8a4f; font-size: 14px; }
+.toast i { color: #8fdc9f; margin-right: 6px; }
