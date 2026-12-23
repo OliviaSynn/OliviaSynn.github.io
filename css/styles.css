@@ -296,9 +296,9 @@ section {
 .back-link:hover { text-decoration: underline; }
 
 /* keep About content clear of the fixed social icons on the left */
-#about { padding-left: 130px; }
+#about, #projects, #skills { padding-left: 130px; }
 @media (max-width: 700px) {
-  #about { padding-left: 20px; }
+  #about, #projects, #skills { padding-left: 20px; }
 }
 
 /* keep the typing line's height even when it is empty, so nothing below jumps */
@@ -306,3 +306,46 @@ section {
   min-height: 1.4em;
   line-height: 1.4em;
 }
+
+
+/* Projects */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin-top: 24px;
+}
+
+.project-card {
+  padding: 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: transform 0.2s, background 0.2s;
+}
+.project-card:hover { transform: translateY(-6px); background: rgba(255, 255, 255, 0.22); }
+.project-card h3 { margin: 10px 0 2px; font-size: 21px; }
+.project-card small { opacity: 0.8; }
+.project-card p { margin: 12px 0 0; line-height: 1.5; opacity: 0.92; }
+
+.tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #333;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Skills */
+.skill-groups { max-width: 1000px; margin-top: 24px; display: grid; gap: 26px; }
+.skill-group h3 { margin: 0 0 10px; color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips span {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: transform 0.2s, background 0.2s;
+}
+.chips span:hover { transform: scale(1.08); background: rgba(255, 255, 255, 0.28); }
