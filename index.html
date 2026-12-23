@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> Olivia Lau | Portfolio </title>
+    <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green";</script>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     
@@ -34,9 +35,17 @@
  
 
 <section id="home">
-  <div class="img-container">
-        <img src="images/gifs/chicken-dancing.gif"  width="350">
-    </div>
+  <div class="chicken-row">
+    <button class="chicken-btn" data-theme="blue" aria-label="Switch to blue theme" title="Blue theme">
+      <img src="images/gifs/chicken-blue.gif" alt="Blue chicken">
+    </button>
+    <button class="chicken-btn chicken-main" data-theme="green" aria-label="Switch to default theme" title="Default theme">
+      <img src="images/gifs/chicken-dancing.gif" alt="Dancing chicken">
+    </button>
+    <button class="chicken-btn" data-theme="pink" aria-label="Switch to pink theme" title="Pink theme">
+      <img src="images/gifs/chicken-pink.gif" alt="Pink chicken">
+    </button>
+  </div>
     <h1 id="introText" style="color: white; font-family:'Times New Roman', Times, serif; text-align: center; justify-content: center; align-items: center; font-size: 30px; margin-top: 50px;" >Don't Think Too Much...</h1>
     <script src="js/script.js"></script>
 

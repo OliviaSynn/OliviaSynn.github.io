@@ -39,3 +39,11 @@ function toggleMenu() {
     const navLinks = document.getElementById('navLinks');
     navLinks.classList.toggle('show');
 }
+
+// Chicken theme switcher: clicking a chicken applies its theme and remembers it
+document.querySelectorAll('.chicken-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.documentElement.dataset.theme = btn.dataset.theme;
+        localStorage.setItem('theme', btn.dataset.theme);
+    });
+});

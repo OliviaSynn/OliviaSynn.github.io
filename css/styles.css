@@ -1,12 +1,50 @@
 body {
   margin: 0;
-  background-color: #657553;
+  background-color: var(--bg);
   font-family: Arial, Helvetica, sans-serif
 }
 
-.img-container {
-  text-align: center;
+/* Themes: the --bg value matches the background baked into each chicken GIF */
+:root, :root[data-theme="green"] { --bg: #657553; --accent: #ffeb3b; }
+:root[data-theme="blue"] { --bg: #535475; --accent: #9ff0ff; }
+:root[data-theme="pink"] { --bg: #755354; --accent: #ffd1e8; }
+
+body { transition: background-color 0.4s; }
+
+.chicken-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
 }
+
+.chicken-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.chicken-btn img {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  border-radius: 28px; /* each GIF has its own baked-in background, so show it as a tile */
+  outline: 3px solid transparent;
+  outline-offset: 4px;
+  transition: outline-color 0.3s;
+}
+
+.chicken-btn:hover { transform: scale(1.08); }
+
+.chicken-main img { width: 350px; }
+
+/* ring around the chicken whose theme is active */
+:root[data-theme="green"] .chicken-btn[data-theme="green"] img,
+:root[data-theme="blue"]  .chicken-btn[data-theme="blue"]  img,
+:root[data-theme="pink"]  .chicken-btn[data-theme="pink"]  img { outline-color: var(--accent); }
 
 .navbar {
   display: flex;
@@ -16,7 +54,8 @@ body {
   align-items: center;
   font-size: 16px;
   padding: 30px;
-  background-color: #657553;
+  background-color: var(--bg);
+  transition: background-color 0.4s;
 }
 
 .logo {
@@ -43,8 +82,8 @@ body {
 
 .nav-links li a:hover {
   transform: scale(1.3);
-  color: #ffeb3b; /* bright yellow for hover */
-  text-shadow: 0 0 8px #ffeb3b; /* glowing effect */
+  color: var(--accent); /* bright yellow for hover */
+  text-shadow: 0 0 8px var(--accent); /* glowing effect */
   text-decoration: none;
 }
 
@@ -69,8 +108,8 @@ body {
 
 .social-bar a:hover {
   transform: scale(1.3);
-  color: #ffeb3b; /* yellow highlight on hover */
-  text-shadow: 0 0 8px #ffeb3b; /* glowing effect */
+  color: var(--accent); /* yellow highlight on hover */
+  text-shadow: 0 0 8px var(--accent); /* glowing effect */
   text-decoration: none;
 }
 
