@@ -40,16 +40,17 @@ function toggleMenu() {
     navLinks.classList.toggle('show');
 }
 
-// Chicken theme switcher: clicking a chicken applies its theme and remembers it
-document.querySelectorAll('.chicken-btn').forEach(btn => {
+// Corner chicken: toggles the pink theme (click again to go back to the default green)
+document.querySelectorAll('.chicken-btn[data-theme]').forEach(btn => {
     btn.addEventListener('click', () => {
-        document.documentElement.dataset.theme = btn.dataset.theme;
-        localStorage.setItem('theme', btn.dataset.theme);
+        const root = document.documentElement;
+        const next = root.dataset.theme === btn.dataset.theme ? 'green' : btn.dataset.theme;
+        root.dataset.theme = next;
+        localStorage.setItem('theme', next);
     });
 });
 
-
-// Left chicken: show a random song from the playlist in its speech bubble
+// Main chicken: show a random song from the playlist in its speech bubble
 let lastSong = -1;
 document.getElementById('songChicken').addEventListener('click', () => {
     let n;

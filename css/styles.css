@@ -13,7 +13,7 @@ body { transition: background-color 0.4s; }
 
 #home { padding-top: 60px; }
 
-/* Staggered layout: left chicken high, middle centred, right chicken low */
+/* Main chicken centred; the pink chicken is pinned to the bottom-right corner */
 .chicken-row {
   display: flex;
   justify-content: center;
@@ -26,8 +26,6 @@ body { transition: background-color 0.4s; }
 }
 
 .chicken-slot { position: relative; }
-.chicken-left  { align-self: flex-start; }
-.chicken-right { align-self: flex-end; }
 
 .chicken-btn {
   background: none;
@@ -45,9 +43,14 @@ body { transition: background-color 0.4s; }
 .chicken-btn:hover { transform: scale(1.08); }
 
 /* GIFs have transparent backgrounds, so they sit directly on the theme colour */
-.chicken-left img  { width: 210px; }
 .chicken-main img  { width: 220px; }
-.chicken-right img { width: 160px; }
+.chicken-right {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10;
+}
+.chicken-right img { width: 130px; }
 
 /* Speech bubble above the left chicken */
 .speech-bubble {
@@ -84,8 +87,7 @@ body { transition: background-color 0.4s; }
 
 @media (max-width: 700px) {
   .chicken-row { gap: 30px; }
-  .chicken-left, .chicken-right { align-self: center; }
-  .chicken-left img { width: 170px; }
+  .chicken-right img { width: 90px; }
   .speech-bubble.open { width: 260px; }
 }
 
