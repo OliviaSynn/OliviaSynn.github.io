@@ -33,8 +33,10 @@
     /* ---------- cart button + badge ---------- */
     const btn = document.getElementById('cartBtn');
     const count = document.getElementById('cartCount');
+    const placed = () => localStorage.getItem('placed') === '1';
     function refresh() {
         if (count) count.textContent = getOrder().length;
+        if (btn) btn.classList.toggle('shake', isComplete() && !placed());
         document.querySelectorAll('[data-item-link]').forEach(a => {
             const on = getOrder().includes(a.dataset.itemLink);
             const price = a.querySelector('.price');
@@ -77,14 +79,42 @@
             if (onHome) { e.preventDefault(); closeDrawer(); openItem(a.dataset.open); }
         }));
     }
-    const openDrawer = () => { renderDrawer(); drawer.classList.add('open'); overlay.classList.add('open'); };
+    const openDrawer = () => { renderDrawer(); drawer.classList.add('open'); overlay.classList.add('open'); if (btn) btn.classList.remove('shake'); };
     const closeDrawer = () => { drawer.classList.remove('open'); overlay.classList.remove('open'); };
     overlay.addEventListener('click', closeDrawer);
     if (btn) btn.addEventListener('click', openDrawer);
 
     /* ---------- pop-up (home page) ---------- */
     let modal = null;
-    function closeModal() { if (modal) { modal.remove(); modal = null; } document.body.classList.remove('no-scroll'); }
+    function closeModal(silent) {
+        const prompt = modal && modal.dataset.prompt === '1';
+        if (modal) { modal.remove(); modal = null; }
+        document.body.classList.remove('no-scroll');
+        if (prompt && !silent) showCheckoutPrompt();
+    }
+
+    /* Order complete: white veil, shaking basket, "tap the basket to check out" */
+    let veil = null;
+    function closeVeil() { if (veil) { veil.remove(); veil = null; } }
+    function showCheckoutPrompt() {
+        if (!btn) return;
+        closeVeil();
+        const r = btn.getBoundingClientRect();
+        veil = document.createElement('div');
+        veil.className = 'checkout-veil';
+        veil.innerHTML =
+            '<button class="cart-btn clone shake" aria-label="Check out" style="top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + r.height + 'px">' +
+            '<i class="fas fa-shopping-basket"></i><span>' + getOrder().length + '</span></button>' +
+            '<div class="checkout-msg" style="top:' + (r.bottom + 18) + 'px;right:' + Math.max(12, window.innerWidth - r.right - 4) + 'px">' +
+            '<h2>Order up!</h2><p>You\'ve tasted the whole starters menu.<br>Tap the basket to check out.</p>' +
+            '<small>or tap anywhere to close</small></div>';
+        document.body.appendChild(veil);
+        veil.addEventListener('click', e => {
+            const toBasket = e.target.closest('.clone');
+            closeVeil();
+            if (toBasket) openDrawer();
+        });
+    }
 
     function openItem(slug) {
         const it = ITEMS[slug];
@@ -93,10 +123,11 @@
         const wasNew = addToOrder(slug);           // adding happens the moment it is opened
         refresh();
         if (wasNew && btn) { btn.classList.remove('pulse'); void btn.offsetWidth; btn.classList.add('pulse'); }
-        closeModal();
+        closeModal(true);
         const done = isComplete();
         modal = document.createElement('div');
         modal.className = 'modal-overlay';
+        if (wasNew && done) modal.dataset.prompt = '1';   // just completed the order
         modal.innerHTML =
             '<div class="modal" role="dialog" aria-modal="true" aria-label="' + it.name + '">' +
             '<div class="modal-head"><h2><i class="fas ' + it.icon + '"></i>' + it.name + '</h2>' +
@@ -108,11 +139,11 @@
         document.body.appendChild(modal);
         document.body.classList.add('no-scroll');
         modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-        modal.querySelector('.continue').addEventListener('click', closeModal);
+        modal.querySelector('.continue').addEventListener('click', () => closeModal());
         modal.querySelector('.continue').focus();
     }
 
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeDrawer(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeVeil(); closeModal(); closeDrawer(); } });
 
     document.querySelectorAll('[data-item-link]').forEach(a => a.addEventListener('click', e => {
         e.preventDefault();
@@ -135,6 +166,7 @@
                 missing.map(s => '<p>&bull; <a href="' + ROOT + 'index.html?open=' + s + '">' + ITEMS[s].name + '</a></p>').join('') +
                 '<p>Or <a href="order-history.html">see what people ordered in the past</a>.</p></div></div>';
         } else {
+            localStorage.setItem('placed', '1');
             const total = order.reduce((n, s) => n + ITEMS[s].mins, 0);
             receipt.innerHTML =
                 '<div class="receipt-window"><div class="receipt-bar"><span>Order - Notepad</span><span>&#8211; &#9633; &times;</span></div>' +

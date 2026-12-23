@@ -728,3 +728,82 @@ mark.todo { background: #ffe58a; color: var(--ink); padding: 0 4px; border-radiu
   .bio-card dl { grid-template-columns: 1fr; gap: 0 0; }
   .bio-card dt { margin-top: 8px; }
 }
+
+
+/* ===================== Checkout moment ===================== */
+.cart-btn.shake { animation: shake 1.6s ease-in-out infinite; }
+@keyframes shake {
+  0%, 55%, 100% { transform: rotate(0); }
+  8%  { transform: rotate(-16deg) translateX(-2px); }
+  16% { transform: rotate(14deg) translateX(2px); }
+  24% { transform: rotate(-12deg); }
+  32% { transform: rotate(10deg); }
+  40% { transform: rotate(-6deg); }
+  48% { transform: rotate(3deg); }
+}
+.checkout-veil {
+  position: fixed; inset: 0;
+  z-index: 90;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  animation: fadeIn 0.3s;
+  cursor: pointer;
+}
+.checkout-veil .cart-btn.clone {
+  position: fixed;
+  background: var(--ink); color: white;
+  box-shadow: 0 0 0 8px rgba(201, 138, 27, 0.35), 0 10px 26px rgba(0, 0, 0, 0.25);
+  z-index: 91;
+}
+.checkout-msg {
+  position: fixed;
+  max-width: min(340px, 90vw);
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: var(--paper);
+  border: 2px dashed var(--ink-soft);
+  text-align: center;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.18);
+}
+.checkout-msg::before {          /* little arrow up to the basket */
+  content: "";
+  position: absolute;
+  top: -14px; right: 22px;
+  border: 12px solid transparent;
+  border-top: none;
+  border-bottom-color: var(--ink-soft);
+}
+.checkout-msg h2 { margin: 0 0 6px; font-family: var(--serif); font-size: 30px; }
+.checkout-msg p { margin: 0 0 10px; line-height: 1.5; }
+.checkout-msg small { color: var(--ink-soft); }
+
+/* ===================== Add-ons shelf (order history page) ===================== */
+.addons-shelf { margin-top: 50px; }
+.addons-shelf h2 { font-family: var(--serif); font-size: 32px; margin: 0 0 6px; }
+.addons-shelf h2 em {
+  font-family: var(--sans); font-style: normal; font-weight: 500;
+  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+  opacity: 0.8; margin-left: 10px;
+}
+.addons-shelf > p { margin: 0 0 18px; opacity: 0.92; }
+.addon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.addon {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 22px;
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+.addon i { font-size: 28px; color: #c98a1b; }
+.addon strong { font-family: var(--serif); font-size: 21px; }
+.addon span { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+.addon b {
+  align-self: flex-start;
+  margin-top: 8px; padding: 3px 12px;
+  border-radius: 999px;
+  background: #f2c15a;
+  font-size: 12px;
+}
+.addon.soon { opacity: 0.92; }
