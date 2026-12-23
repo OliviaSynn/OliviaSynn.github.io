@@ -807,3 +807,5 @@ mark.todo { background: #ffe58a; color: var(--ink); padding: 0 4px; border-radiu
   font-size: 12px;
 }
 .addon.soon { opacity: 0.92; }
+
+.menu-section .tip a { color: #b5620b; font-weight: 600; }
