@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=2">
+    <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
 
@@ -20,8 +20,10 @@
     <a href="#starters">Starters</a>
     <a href="#mains">Mains</a>
     <a href="#sides">Sides</a>
-    <a href="#journey">Order history</a>
+    <a href="#wall">On the wall</a>
+    <a href="pages/order-history.html">Order history</a>
     <a href="#find-us">Find us</a>
+    <button class="cart-btn" id="cartBtn" aria-label="Your order"><i class="fas fa-shopping-basket"></i><span id="cartCount">0</span></button>
   </nav>
 </header>
 
@@ -43,6 +45,12 @@
   <h2 id="introText" class="chalk">Don't Think Too Much...</h2>
 </section>
 
+<section class="bento">
+  <div class="tile"><i class="fas fa-door-open"></i><h4>Open for graduate roles</h4><p>From July 2027<br>Perth, WA</p></div>
+  <div class="tile alt"><i class="fas fa-lightbulb"></i><h4>Chef's note</h4><p>Don't think too much.<br>Just do it.</p></div>
+  <div class="tile"><i class="fas fa-language"></i><h4>We speak</h4><p>English &middot; Mandarin &middot; Malay</p></div>
+</section>
+
 <main class="board">
 
   <div class="menu-paper">
@@ -55,29 +63,30 @@
 
       <div class="col">
         <section id="starters" class="menu-section">
-          <h3>Starters <em>about me</em></h3>
+          <h3><i class="fas fa-bell-concierge"></i>Starters <em>about me &middot; order all four</em></h3>
           <ul class="items">
-            <li><a class="row" href="pages/my-story.html"><span class="name">My Story</span><span class="dots"></span><span class="price">&rarr;</span></a>
-              <p class="desc">Where I'm from and how I got here.</p></li>
-            <li><a class="row" href="pages/education.html"><span class="name">Education</span><span class="dots"></span><span class="price">&rarr;</span></a>
-              <p class="desc">BSc Cybersecurity at UWA, with a side of Python.</p></li>
-            <li><a class="row" href="pages/interests.html"><span class="name">Interests</span><span class="dots"></span><span class="price">&rarr;</span></a>
-              <p class="desc">Piano, vocals, teaching and good food.</p></li>
-            <li><a class="row" href="pages/fun-facts.html"><span class="name">Fun Facts</span><span class="dots"></span><span class="price">&rarr;</span></a>
-              <p class="desc">Little things about me. Allergen: bad puns.</p></li>
+            <li><a class="row" data-item-link="my-story" href="pages/my-story.html"><span class="name"><i class="fas fa-book-open"></i>My Story</span><span class="dots"></span><span class="price">+ add</span></a>
+              <p class="desc">Where I'm from and how I got here. 2 min read.</p></li>
+            <li><a class="row" data-item-link="education" href="pages/education.html"><span class="name"><i class="fas fa-graduation-cap"></i>Education</span><span class="dots"></span><span class="price">+ add</span></a>
+              <p class="desc">BSc Cybersecurity at UWA, with a side of Python. 2 min read.</p></li>
+            <li><a class="row" data-item-link="interests" href="pages/interests.html"><span class="name"><i class="fas fa-heart"></i>Interests</span><span class="dots"></span><span class="price">+ add</span></a>
+              <p class="desc">Piano, vocals, teaching and good food. 1 min read.</p></li>
+            <li><a class="row" data-item-link="fun-facts" href="pages/fun-facts.html"><span class="name"><i class="fas fa-star"></i>Fun Facts</span><span class="dots"></span><span class="price">+ add</span></a>
+              <p class="desc">Little things about me. Allergen: bad puns. 1 min read.</p></li>
           </ul>
+          <p class="tip"><i class="fas fa-circle-info"></i> Tap a starter to add it to your order. Order all four, then place your order from the basket.</p>
         </section>
 
         <section id="sides" class="menu-section">
-          <h3>Sides <em>skills</em></h3>
+          <h3><i class="fas fa-bowl-food"></i>Sides <em>skills</em></h3>
           <ul class="items">
-            <li><div class="row"><span class="name">Security &amp; risk</span><span class="dots"></span><span class="price">main course</span></div>
+            <li><div class="row"><span class="name"><i class="fas fa-shield-halved"></i>Security &amp; risk</span><span class="dots"></span><span class="price">main course</span></div>
               <p class="desc">Threat modelling (OWASP), access control and audit logging, penetration testing (Kali Linux), secure web development, NIST CSF, ISO 27001, Essential Eight.</p></li>
-            <li><div class="row"><span class="name">Data &amp; AI</span><span class="dots"></span><span class="price">house blend</span></div>
+            <li><div class="row"><span class="name"><i class="fas fa-brain"></i>Data &amp; AI</span><span class="dots"></span><span class="price">house blend</span></div>
               <p class="desc">Python, SQL, MySQL, Excel pivot tables, Hugging Face Transformers, LLM APIs.</p></li>
-            <li><div class="row"><span class="name">Web &amp; tools</span><span class="dots"></span><span class="price">daily</span></div>
+            <li><div class="row"><span class="name"><i class="fas fa-code"></i>Web &amp; tools</span><span class="dots"></span><span class="price">daily</span></div>
               <p class="desc">PHP, Flask, HTML, CSS, JavaScript, Git and GitHub, Figma, Canva.</p></li>
-            <li><div class="row"><span class="name">Languages</span><span class="dots"></span><span class="price">all fluent</span></div>
+            <li><div class="row"><span class="name"><i class="fas fa-language"></i>Languages</span><span class="dots"></span><span class="price">all fluent</span></div>
               <p class="desc">English, Mandarin and Malay.</p></li>
           </ul>
         </section>
@@ -85,9 +94,9 @@
 
       <div class="col">
         <section id="mains" class="menu-section">
-          <h3>Mains <em>projects</em></h3>
+          <h3><i class="fas fa-utensils"></i>Mains <em>projects</em></h3>
           <ul class="items">
-            <li><div class="row"><span class="name">Pen-Testing Challenge</span><span class="dots"></span><span class="price">2026</span></div>
+            <li><div class="row"><span class="name">Pen-Testing Challenge<span class="badge">chef's pick</span></span><span class="dots"></span><span class="price">2026</span></div>
               <p class="desc">Team of 5. Ranked 1st in a capture-the-flag challenge after building a vulnerable server with a full attack path and solving 25+ web, network, crypto and AI prompt-injection challenges.</p></li>
             <li><div class="row"><span class="name">HiRo Wellbeing Platform</span><span class="dots"></span><span class="price">2026</span></div>
               <p class="desc">Client project. Role-restricted review actions with full audit logging, plus the OWASP-based threat model that scoped the client's penetration test. Being piloted in a school.</p></li>
@@ -95,7 +104,7 @@
               <p class="desc">UWA Business School. A Python pipeline filtering ESG statements from 300+ reports by 10 ASX companies, comparing BERT and Llama 3.3 on specificity and sentiment.</p></li>
             <li><div class="row"><span class="name">Plate Theory</span><span class="dots"></span><span class="price">2026</span></div>
               <p class="desc">Team of 4. A Flask and SQLite meal-planning app. Most commits in the team, hardened against prompt injection and XSS.</p></li>
-            <li><div class="row"><span class="name">Tenaga Kenari Website</span><span class="dots"></span><span class="price">now</span></div>
+            <li><div class="row"><span class="name">Tenaga Kenari Website<span class="badge new">just served</span></span><span class="dots"></span><span class="price">now</span></div>
               <p class="desc">Internship. Rebuilding a switchboard manufacturer's site in PHP and MySQL with a secure quote form, and reporting risks on the live site.</p></li>
             <li><div class="row"><span class="name">AI Awareness Resources</span><span class="dots"></span><span class="price">2025</span></div>
               <p class="desc">Fiona Stanley Hospital. Infographics and videos on AI governance, bias and privacy by design, approved for staff education.</p></li>
@@ -106,52 +115,42 @@
     </div>
   </div>
 
-  <section id="journey" class="journey">
-    <h2>Order history <em>experience timeline</em></h2>
-
-    <div class="timeline" id="timeline">
-      <article class="tl-item">
-        <div class="card"><span class="when">Jul 2024</span><h4>Started at UWA</h4><p>Bachelor of Science (Cybersecurity), expected July 2027.</p></div>
-        <div class="axis"><span class="year">2024</span></div>
-      </article>
-      <article class="tl-item">
-        <div class="card"><span class="when">Jul 2024 &ndash; May 2026</span><h4>Events Coordinator</h4><p>Malaysia Cultural Society. Led the team behind 3 cultural events with hundreds of attendees.</p></div>
-        <div class="axis"><span class="year">2024</span></div>
-      </article>
-      <article class="tl-item">
-        <div class="card"><span class="when">Aug 2024 &ndash; now</span><h4>Piano, vocal &amp; academic tutor</h4><p>Teaching piano and vocals to 16 students, plus maths, science and coding.</p></div>
-        <div class="axis"><span class="year">2024</span></div>
-      </article>
-      <article class="tl-item">
-        <div class="card"><span class="when">Sep 2024 &ndash; now</span><h4>Youth Leader</h4><p>Kingsway Methodist Church. Leading 16&ndash;20 teens each week.</p></div>
-        <div class="axis"><span class="year">2024</span></div>
-      </article>
-      <article class="tl-item">
-        <div class="card"><span class="when">Jul &ndash; Oct 2025</span><h4>Digital Health Content Intern</h4><p>Fiona Stanley Hospital. AI governance research and staff education resources.</p></div>
-        <div class="axis"><span class="year">2025</span></div>
-      </article>
-      <article class="tl-item">
-        <div class="card"><span class="when">Feb &ndash; May 2026</span><h4>WIL Intern, ESG NLP</h4><p>UWA Business School. Built the ESG pipeline and compared BERT with Llama 3.3.</p></div>
-        <div class="axis"><span class="year">2026</span></div>
-      </article>
-      <article class="tl-item">
-        <div class="card"><span class="when">2026</span><h4>1st place, pen-testing</h4><p>Team of 5 won the unit's capture-the-flag challenge.</p></div>
-        <div class="axis"><span class="year">2026</span></div>
-      </article>
-      <article class="tl-item">
-        <div class="card"><span class="when">Dec 2026 &ndash; now</span><h4>Web Development Intern</h4><p>Tenaga Kenari. Secure PHP and MySQL website rebuild.</p></div>
-        <div class="axis"><span class="year">2026</span></div>
-      </article>
-      <article class="tl-item future">
-        <div class="card"><span class="when">Jul 2027</span><h4>Graduate role?</h4><p>Open to cyber security, technology risk and data roles. Table for one, please.</p></div>
-        <div class="axis"><span class="year">2027</span></div>
-      </article>
+  <section id="wall" class="wall">
+    <h2>On the wall <em>awards &amp; certificates</em></h2>
+    <p class="wall-intro">Every great kitchen has its credentials. Here are mine, Michelin-style.</p>
+    <div class="frames">
+      <figure class="frame">
+        <div class="stars-row">&#9733;&#9733;&#9733;</div>
+        <h4>1st place</h4>
+        <p>Penetration Testing unit, capture-the-flag challenge. Team of 5, 2026.</p>
+      </figure>
+      <figure class="frame">
+        <div class="stars-row">&#9733;&#9733;&#9733;</div>
+        <h4>Client approved</h4>
+        <p>HiRo platform accepted by the client, with a school pilot planned. 2026.</p>
+      </figure>
+      <figure class="frame">
+        <div class="stars-row">&#9733;&#9733;</div>
+        <h4>Hospital approved</h4>
+        <p>AI awareness infographics and videos signed off for SMHS staff education. 2025.</p>
+      </figure>
+      <figure class="frame empty">
+        <div class="stars-row">&#9734;</div>
+        <h4>[Certificate name]</h4>
+        <p>[Issuer, year]. Add your certificates here.</p>
+      </figure>
+      <figure class="frame empty">
+        <div class="stars-row">&#9734;</div>
+        <h4>[Certificate name]</h4>
+        <p>[Issuer, year]. Another frame for the wall.</p>
+      </figure>
     </div>
+  </section>
 
-    <div class="tl-controls">
-      <button id="tlPrev" aria-label="Earlier">&lsaquo;</button>
-      <button id="tlNext" aria-label="Later">&rsaquo;</button>
-    </div>
+  <section class="history-cta">
+    <h2>Finished your meal?</h2>
+    <p>Peek at the kitchen's order history, aka everything I've done so far.</p>
+    <a class="place-order big" href="pages/order-history.html">Check order history <i class="fas fa-arrow-right"></i></a>
   </section>
 
   <section id="find-us" class="find-us">
@@ -174,8 +173,9 @@
   </button>
 </div>
 
-<script src="js/songs.js?v=2"></script>
-<script src="js/script.js?v=2"></script>
-<script src="js/cafe.js?v=2"></script>
+<script src="js/songs.js?v=3"></script>
+<script src="js/cart.js?v=3"></script>
+<script src="js/script.js?v=3"></script>
+<script src="js/cafe.js?v=3"></script>
 </body>
 </html>

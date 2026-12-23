@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your order | Olivia's Chicken Café</title>
+    <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green";</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css?v=3">
+</head>
+<body>
+<div class="awning"></div>
+<header class="topbar">
+  <a class="brand" href="../index.html">Olivia's Chicken Café</a>
+  <nav>
+    <a href="../index.html#starters">Starters</a>
+    <a href="../index.html#mains">Mains</a>
+    <a href="../index.html#sides">Sides</a>
+    <a href="../index.html#wall">On the wall</a>
+    <a href="../pages/order-history.html">Order history</a>
+    <a href="../index.html#find-us">Find us</a>
+    <button class="cart-btn" id="cartBtn" aria-label="Your order"><i class="fas fa-shopping-basket"></i><span id="cartCount">0</span></button>
+  </nav>
+</header>
+
+<main class="page">
+  <a class="back-link" href="../index.html#starters"><i class="fas fa-arrow-left"></i> Back to the menu</a>
+  <div id="receipt"></div>
+</main>
+<script src="../js/cart.js?v=3"></script>
+</body>
+</html>

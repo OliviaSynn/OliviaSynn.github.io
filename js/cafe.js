@@ -1,13 +1,17 @@
-// Café page extras: timeline arrows and the flavour label for the corner chicken
+// Café extras: timeline arrows and the flavour label for the corner chicken.
+// Each part only runs if its elements exist on the current page.
 const timeline = document.getElementById('timeline');
-document.getElementById('tlPrev').addEventListener('click', () => timeline.scrollBy({ left: -480, behavior: 'smooth' }));
-document.getElementById('tlNext').addEventListener('click', () => timeline.scrollBy({ left: 480, behavior: 'smooth' }));
-
-const FLAVOURS = { green: 'Matcha', pink: 'Strawberry', pastel: 'Blueberry', blue: 'Midnight' };
-const flavourLabel = document.getElementById('flavourLabel');
-function showFlavour() {
-    flavourLabel.textContent = FLAVOURS[document.documentElement.dataset.theme] || 'Matcha';
+if (timeline) {
+    document.getElementById('tlPrev').addEventListener('click', () => timeline.scrollBy({ left: -480, behavior: 'smooth' }));
+    document.getElementById('tlNext').addEventListener('click', () => timeline.scrollBy({ left: 480, behavior: 'smooth' }));
 }
-showFlavour();
-// script.js changes the theme first, then this runs
-document.querySelector('[data-cycle]').addEventListener('click', showFlavour);
+
+const flavourLabel = document.getElementById('flavourLabel');
+const cycleBtn = document.querySelector('[data-cycle]');
+if (flavourLabel && cycleBtn) {
+    const FLAVOURS = { green: 'Matcha', pink: 'Strawberry', pastel: 'Blueberry', blue: 'Midnight' };
+    const showFlavour = () => { flavourLabel.textContent = FLAVOURS[document.documentElement.dataset.theme] || 'Matcha'; };
+    showFlavour();
+    // script.js changes the theme first, then this runs
+    cycleBtn.addEventListener('click', showFlavour);
+}

@@ -8,9 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/styles.css?v=2">
+    <link rel="stylesheet" href="../css/styles.css?v=3">
 </head>
-<body>
+<body data-item="interests">
 <div class="awning"></div>
 <header class="topbar">
   <a class="brand" href="../index.html">Olivia's Chicken Café</a>
@@ -18,8 +18,10 @@
     <a href="../index.html#starters">Starters</a>
     <a href="../index.html#mains">Mains</a>
     <a href="../index.html#sides">Sides</a>
-    <a href="../index.html#journey">Order history</a>
+    <a href="../index.html#wall">On the wall</a>
+    <a href="../pages/order-history.html">Order history</a>
     <a href="../index.html#find-us">Find us</a>
+    <button class="cart-btn" id="cartBtn" aria-label="Your order"><i class="fas fa-shopping-basket"></i><span id="cartCount">0</span></button>
   </nav>
 </header>
 
@@ -32,6 +34,8 @@
     <p><strong>Food</strong>: [Sushi? Write a line about your favourite food and where to get it. A sushi scroll animation could live here later.]</p>
     <p>[Other hobbies: sport, games, travel, anything else.]</p>
   </div>
+  <section id="addons" class="addons"></section>
 </main>
+<script src="../js/cart.js?v=3"></script>
 </body>
 </html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order history | Olivia's Chicken Café</title>
+    <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green";</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css?v=3">
+</head>
+<body>
+<div class="awning"></div>
+<header class="topbar">
+  <a class="brand" href="../index.html">Olivia's Chicken Café</a>
+  <nav>
+    <a href="../index.html#starters">Starters</a>
+    <a href="../index.html#mains">Mains</a>
+    <a href="../index.html#sides">Sides</a>
+    <a href="../index.html#wall">On the wall</a>
+    <a href="../pages/order-history.html" class="active">Order history</a>
+    <a href="../index.html#find-us">Find us</a>
+    <button class="cart-btn" id="cartBtn" aria-label="Your order"><i class="fas fa-shopping-basket"></i><span id="cartCount">0</span></button>
+  </nav>
+</header>
+
+<main class="page wide">
+  <a class="back-link" href="../index.html"><i class="fas fa-arrow-left"></i> Back to the menu</a>
+
+  <div class="receipt-window">
+    <div class="receipt-bar"><span>Order history - Notepad</span><span>&#8211; &#9633; &times;</span></div>
+    <div class="receipt-menu">File&nbsp;&nbsp;Edit&nbsp;&nbsp;Format&nbsp;&nbsp;View&nbsp;&nbsp;Help</div>
+    <div class="receipt-body">
+      <p class="center">Olivia's Chicken Café :D</p><p class="stars"></p>
+      <p class="center">Order History (my experience)</p><p class="stars"></p>
+      <table class="history">
+        <thead><tr><th>Year</th><th>Item(s)</th><th>Served at</th><th>Duration</th></tr></thead>
+        <tbody>
+          <tr><td>2024</td><td>Events Coordinator</td><td>Malaysia Cultural Society, UWA</td><td>Jul 2024 - May 2026</td></tr>
+          <tr><td>2024</td><td>Piano, vocal &amp; academic tutor</td><td>Dalkeith Road School of Music</td><td>Aug 2024 - now</td></tr>
+          <tr><td>2024</td><td>Youth Leader</td><td>Kingsway Methodist Church</td><td>Sep 2024 - now</td></tr>
+          <tr><td>2025</td><td>Digital Health Content Intern</td><td>Fiona Stanley Hospital, SMHS</td><td>Jul - Oct 2025</td></tr>
+          <tr><td>2026</td><td>WIL Intern, ESG NLP Pipeline</td><td>UWA Business School</td><td>Feb - May 2026</td></tr>
+          <tr><td>2026</td><td>Pen-Testing Challenge (1st place)</td><td>UWA, team of 5</td><td>2026</td></tr>
+          <tr><td>2026</td><td>HiRo Wellbeing Platform</td><td>Client project, UWA</td><td>2026</td></tr>
+          <tr><td>2026</td><td>Software &amp; Web Development Intern</td><td>Tenaga Kenari Sdn Bhd</td><td>Dec 2026 - now</td></tr>
+        </tbody>
+      </table>
+      <dl class="totals">
+        <dt>Total Orders</dt><dd>8</dd>
+        <dt>Total Payment</dt><dd>a lot of coffee</dd>
+        <dt>Next Order</dt><dd>Graduate role, Jul 2027</dd>
+      </dl>
+      <p>Thank you for dining with us.</p>
+      <p>Sincerely from us<br>Olivia's Chicken Café :D</p>
+    </div>
+  </div>
+
+  <section id="journey" class="journey">
+    <h2>Prefer a timeline? <em>same orders, scrollable</em></h2>
+
+    <div class="timeline" id="timeline">
+      <article class="tl-item">
+        <div class="card"><span class="when">Jul 2024</span><h4>Started at UWA</h4><p>Bachelor of Science (Cybersecurity), expected July 2027.</p></div>
+        <div class="axis"><span class="year">2024</span></div>
+      </article>
+      <article class="tl-item">
+        <div class="card"><span class="when">Jul 2024 &ndash; May 2026</span><h4>Events Coordinator</h4><p>Malaysia Cultural Society. Led the team behind 3 cultural events with hundreds of attendees.</p></div>
+        <div class="axis"><span class="year">2024</span></div>
+      </article>
+      <article class="tl-item">
+        <div class="card"><span class="when">Aug 2024 &ndash; now</span><h4>Piano, vocal &amp; academic tutor</h4><p>Teaching piano and vocals to 16 students, plus maths, science and coding.</p></div>
+        <div class="axis"><span class="year">2024</span></div>
+      </article>
+      <article class="tl-item">
+        <div class="card"><span class="when">Sep 2024 &ndash; now</span><h4>Youth Leader</h4><p>Kingsway Methodist Church. Leading 16&ndash;20 teens each week.</p></div>
+        <div class="axis"><span class="year">2024</span></div>
+      </article>
+      <article class="tl-item">
+        <div class="card"><span class="when">Jul &ndash; Oct 2025</span><h4>Digital Health Content Intern</h4><p>Fiona Stanley Hospital. AI governance research and staff education resources.</p></div>
+        <div class="axis"><span class="year">2025</span></div>
+      </article>
+      <article class="tl-item">
+        <div class="card"><span class="when">Feb &ndash; May 2026</span><h4>WIL Intern, ESG NLP</h4><p>UWA Business School. Built the ESG pipeline and compared BERT with Llama 3.3.</p></div>
+        <div class="axis"><span class="year">2026</span></div>
+      </article>
+      <article class="tl-item">
+        <div class="card"><span class="when">2026</span><h4>1st place, pen-testing</h4><p>Team of 5 won the unit's capture-the-flag challenge.</p></div>
+        <div class="axis"><span class="year">2026</span></div>
+      </article>
+      <article class="tl-item">
+        <div class="card"><span class="when">Dec 2026 &ndash; now</span><h4>Web Development Intern</h4><p>Tenaga Kenari. Secure PHP and MySQL website rebuild.</p></div>
+        <div class="axis"><span class="year">2026</span></div>
+      </article>
+      <article class="tl-item future">
+        <div class="card"><span class="when">Jul 2027</span><h4>Graduate role?</h4><p>Open to cyber security, technology risk and data roles. Table for one, please.</p></div>
+        <div class="axis"><span class="year">2027</span></div>
+      </article>
+    </div>
+
+    <div class="tl-controls">
+      <button id="tlPrev" aria-label="Earlier">&lsaquo;</button>
+      <button id="tlNext" aria-label="Later">&rsaquo;</button>
+    </div>
+  </section>
+</main>
+<script src="../js/cart.js?v=3"></script>
+<script src="../js/cafe.js?v=3"></script>
+<script>document.querySelectorAll('.stars').forEach(function (p) { p.textContent = '*'.repeat(60); });</script>
+</body>
+</html>
