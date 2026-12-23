@@ -35,10 +35,6 @@ function typeWriter() {
 
 if (document.getElementById("introText")) typeWriter(); // Start the typing effect (home page only)
 
-function toggleMenu() {
-    const navLinks = document.getElementById('navLinks');
-    navLinks.classList.toggle('show');
-}
 
 // Corner chicken: each click moves to the next theme (green > pink > pastel blue > green)
 const THEMES = ['green', 'pink', 'pastel'];

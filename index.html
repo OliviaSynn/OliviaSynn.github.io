@@ -3,149 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Olivia Lau | Portfolio </title>
+    <title>Olivia's Chicken Café | Olivia Lau</title>
     <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green";</script>
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <div class="social-bar">
-     <a href="https://instagram.com/oliviasynn" target="_blank"><i class="fab fa-instagram"></i></a>
-     <a href="https://www.linkedin.com/in/oliviasynn" target="_blank"><i class="fab fa-linkedin"></i></a>
-     <a href="https://github.com/OliviaSynn" target="_blank"><i class="fab fa-github"></i></a>
+
+<div class="awning"></div>
+
+<header class="topbar">
+  <a class="brand" href="#top">Olivia's Chicken Café</a>
+  <nav>
+    <a href="#starters">Starters</a>
+    <a href="#mains">Mains</a>
+    <a href="#sides">Sides</a>
+    <a href="#journey">Order history</a>
+    <a href="#find-us">Find us</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <p class="eyebrow">Now serving</p>
+  <h1>Olivia Lau</h1>
+  <p class="subtitle">Cybersecurity student &middot; piano teacher &middot; chicken enthusiast</p>
+
+  <div class="mascot">
+    <div class="speech-bubble" id="songBubble" aria-live="polite">
+      <p id="bubbleText">Today's special: a song rec! &#9835;</p>
+      <iframe id="songEmbed" title="Song recommendation" hidden width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
     </div>
-
-
-
-<nav class="navbar">
-  <div class="nav-header">
-    <div class="logo">OLIVIA LAU</div>
-    <div class="hamburger" onclick="toggleMenu()">
-      <i class="fas fa-bars"></i>
-    </div>
+    <button class="chicken-btn" id="songChicken" aria-label="Get a song recommendation" title="Song rec of the day">
+      <img src="images/gifs/chicken-dancing.gif" alt="Dancing chicken barista">
+    </button>
   </div>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#home">HOME</a></li>
-    <li><a href="#about">ABOUT</a></li>
-    <li><a href="#projects">PROJECT</a></li>
-    <li><a href="#skills">SKILLS</a></li>
-  </ul>
-</nav>
- 
 
-<section id="home">
-  <div class="chicken-row">
-    <div class="chicken-slot chicken-main">
-      <div class="speech-bubble" id="songBubble" aria-live="polite">
-        <p id="bubbleText">Click me for a song rec of the day! &#9835;</p>
-        <iframe id="songEmbed" title="Song recommendation" hidden width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+  <h2 id="introText" class="chalk">Don't Think Too Much...</h2>
+</section>
+
+<main class="board">
+
+  <div class="menu-paper">
+    <div class="menu-head">
+      <span>&#9733;</span> THE MENU <span>&#9733;</span>
+      <small>Freshly baked since 2024</small>
+    </div>
+
+    <div class="menu-cols">
+
+      <div class="col">
+        <section id="starters" class="menu-section">
+          <h3>Starters <em>about me</em></h3>
+          <ul class="items">
+            <li><a class="row" href="pages/my-story.html"><span class="name">My Story</span><span class="dots"></span><span class="price">&rarr;</span></a>
+              <p class="desc">Where I'm from and how I got here.</p></li>
+            <li><a class="row" href="pages/education.html"><span class="name">Education</span><span class="dots"></span><span class="price">&rarr;</span></a>
+              <p class="desc">BSc Cybersecurity at UWA, with a side of Python.</p></li>
+            <li><a class="row" href="pages/interests.html"><span class="name">Interests</span><span class="dots"></span><span class="price">&rarr;</span></a>
+              <p class="desc">Piano, vocals, teaching and good food.</p></li>
+            <li><a class="row" href="pages/fun-facts.html"><span class="name">Fun Facts</span><span class="dots"></span><span class="price">&rarr;</span></a>
+              <p class="desc">Little things about me. Allergen: bad puns.</p></li>
+          </ul>
+        </section>
+
+        <section id="sides" class="menu-section">
+          <h3>Sides <em>skills</em></h3>
+          <ul class="items">
+            <li><div class="row"><span class="name">Security &amp; risk</span><span class="dots"></span><span class="price">main course</span></div>
+              <p class="desc">Threat modelling (OWASP), access control and audit logging, penetration testing (Kali Linux), secure web development, NIST CSF, ISO 27001, Essential Eight.</p></li>
+            <li><div class="row"><span class="name">Data &amp; AI</span><span class="dots"></span><span class="price">house blend</span></div>
+              <p class="desc">Python, SQL, MySQL, Excel pivot tables, Hugging Face Transformers, LLM APIs.</p></li>
+            <li><div class="row"><span class="name">Web &amp; tools</span><span class="dots"></span><span class="price">daily</span></div>
+              <p class="desc">PHP, Flask, HTML, CSS, JavaScript, Git and GitHub, Figma, Canva.</p></li>
+            <li><div class="row"><span class="name">Languages</span><span class="dots"></span><span class="price">all fluent</span></div>
+              <p class="desc">English, Mandarin and Malay.</p></li>
+          </ul>
+        </section>
       </div>
-      <button class="chicken-btn" id="songChicken" aria-label="Get a song recommendation" title="Song rec of the day">
-        <img src="images/gifs/chicken-dancing.gif" alt="Dancing chicken">
-      </button>
+
+      <div class="col">
+        <section id="mains" class="menu-section">
+          <h3>Mains <em>projects</em></h3>
+          <ul class="items">
+            <li><div class="row"><span class="name">Pen-Testing Challenge</span><span class="dots"></span><span class="price">2026</span></div>
+              <p class="desc">Team of 5. Ranked 1st in a capture-the-flag challenge after building a vulnerable server with a full attack path and solving 25+ web, network, crypto and AI prompt-injection challenges.</p></li>
+            <li><div class="row"><span class="name">HiRo Wellbeing Platform</span><span class="dots"></span><span class="price">2026</span></div>
+              <p class="desc">Client project. Role-restricted review actions with full audit logging, plus the OWASP-based threat model that scoped the client's penetration test. Being piloted in a school.</p></li>
+            <li><div class="row"><span class="name">ESG NLP Pipeline</span><span class="dots"></span><span class="price">2026</span></div>
+              <p class="desc">UWA Business School. A Python pipeline filtering ESG statements from 300+ reports by 10 ASX companies, comparing BERT and Llama 3.3 on specificity and sentiment.</p></li>
+            <li><div class="row"><span class="name">Plate Theory</span><span class="dots"></span><span class="price">2026</span></div>
+              <p class="desc">Team of 4. A Flask and SQLite meal-planning app. Most commits in the team, hardened against prompt injection and XSS.</p></li>
+            <li><div class="row"><span class="name">Tenaga Kenari Website</span><span class="dots"></span><span class="price">now</span></div>
+              <p class="desc">Internship. Rebuilding a switchboard manufacturer's site in PHP and MySQL with a secure quote form, and reporting risks on the live site.</p></li>
+            <li><div class="row"><span class="name">AI Awareness Resources</span><span class="dots"></span><span class="price">2025</span></div>
+              <p class="desc">Fiona Stanley Hospital. Infographics and videos on AI governance, bias and privacy by design, approved for staff education.</p></li>
+          </ul>
+        </section>
+      </div>
+
     </div>
   </div>
 
-  <!-- Pinned to the bottom-right corner; click to cycle the themes: green > pink > pastel blue -->
-  <button class="chicken-btn chicken-right" data-cycle aria-label="Change theme colour" title="Change colour">
+  <section id="journey" class="journey">
+    <h2>Order history <em>experience timeline</em></h2>
+
+    <div class="timeline" id="timeline">
+      <article class="tl-item">
+        <div class="card"><span class="when">Jul 2024</span><h4>Started at UWA</h4><p>Bachelor of Science (Cybersecurity), expected July 2027.</p></div>
+        <div class="axis"><span class="year">2024</span></div>
+      </article>
+      <article class="tl-item">
+        <div class="card"><span class="when">Jul 2024 &ndash; May 2026</span><h4>Events Coordinator</h4><p>Malaysia Cultural Society. Led the team behind 3 cultural events with hundreds of attendees.</p></div>
+        <div class="axis"><span class="year">2024</span></div>
+      </article>
+      <article class="tl-item">
+        <div class="card"><span class="when">Aug 2024 &ndash; now</span><h4>Piano, vocal &amp; academic tutor</h4><p>Teaching piano and vocals to 16 students, plus maths, science and coding.</p></div>
+        <div class="axis"><span class="year">2024</span></div>
+      </article>
+      <article class="tl-item">
+        <div class="card"><span class="when">Sep 2024 &ndash; now</span><h4>Youth Leader</h4><p>Kingsway Methodist Church. Leading 16&ndash;20 teens each week.</p></div>
+        <div class="axis"><span class="year">2024</span></div>
+      </article>
+      <article class="tl-item">
+        <div class="card"><span class="when">Jul &ndash; Oct 2025</span><h4>Digital Health Content Intern</h4><p>Fiona Stanley Hospital. AI governance research and staff education resources.</p></div>
+        <div class="axis"><span class="year">2025</span></div>
+      </article>
+      <article class="tl-item">
+        <div class="card"><span class="when">Feb &ndash; May 2026</span><h4>WIL Intern, ESG NLP</h4><p>UWA Business School. Built the ESG pipeline and compared BERT with Llama 3.3.</p></div>
+        <div class="axis"><span class="year">2026</span></div>
+      </article>
+      <article class="tl-item">
+        <div class="card"><span class="when">2026</span><h4>1st place, pen-testing</h4><p>Team of 5 won the unit's capture-the-flag challenge.</p></div>
+        <div class="axis"><span class="year">2026</span></div>
+      </article>
+      <article class="tl-item">
+        <div class="card"><span class="when">Dec 2026 &ndash; now</span><h4>Web Development Intern</h4><p>Tenaga Kenari. Secure PHP and MySQL website rebuild.</p></div>
+        <div class="axis"><span class="year">2026</span></div>
+      </article>
+      <article class="tl-item future">
+        <div class="card"><span class="when">Jul 2027</span><h4>Graduate role?</h4><p>Open to cyber security, technology risk and data roles. Table for one, please.</p></div>
+        <div class="axis"><span class="year">2027</span></div>
+      </article>
+    </div>
+
+    <div class="tl-controls">
+      <button id="tlPrev" aria-label="Earlier">&lsaquo;</button>
+      <button id="tlNext" aria-label="Later">&rsaquo;</button>
+    </div>
+  </section>
+
+  <section id="find-us" class="find-us">
+    <h2>Find us at</h2>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/oliviasynn" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+      <a href="https://github.com/OliviaSynn" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+      <a href="https://instagram.com/oliviasynn" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+    </div>
+    <p class="open-sign">Open for graduate roles from July 2027</p>
+  </section>
+
+</main>
+
+<!-- Corner chicken: each click changes the café flavour (theme) -->
+<div class="flavour">
+  <span id="flavourLabel">Matcha</span>
+  <button class="chicken-btn" data-cycle aria-label="Change flavour" title="Change flavour">
     <img src="images/gifs/chicken-right.gif" alt="Running chick">
   </button>
-    <h1 id="introText" style="color: white; font-family:'Times New Roman', Times, serif; text-align: center; justify-content: center; align-items: center; font-size: 30px; margin-top: 50px;" >Don't Think Too Much...</h1>
-    <script src="js/songs.js"></script>
-    <script src="js/script.js"></script>
+</div>
 
-<section id="about">
-  <h2>About Me</h2>
-  <p class="about-intro">Final-year Cybersecurity student at UWA who likes building secure things, teaching music and leading people. Pick a topic to find out more.</p>
-  <div class="about-grid">
-    <a class="about-card" href="pages/my-story.html">
-      <i class="fas fa-book-open"></i>
-      <h3>My Story</h3>
-      <p>Where I'm from and how I got here</p>
-    </a>
-    <a class="about-card" href="pages/education.html">
-      <i class="fas fa-graduation-cap"></i>
-      <h3>Education</h3>
-      <p>Study, courses and projects</p>
-    </a>
-    <a class="about-card" href="pages/interests.html">
-      <i class="fas fa-heart"></i>
-      <h3>Interests</h3>
-      <p>What I do when I'm not studying</p>
-    </a>
-    <a class="about-card" href="pages/fun-facts.html">
-      <i class="fas fa-star"></i>
-      <h3>Fun Facts</h3>
-      <p>Little things about me</p>
-    </a>
-  </div>
-</section>
-
-<section id="projects">
-  <h2>Projects</h2>
-  <div class="project-grid">
-    <div class="project-card">
-      <span class="tag">Cyber</span>
-      <h3>Pen-Testing Challenge</h3>
-      <small>Team of 5, 2026</small>
-      <p>Ranked 1st as a team in a capture-the-flag challenge, after building a vulnerable server with a full attack path and solving 25+ web, network, crypto and AI prompt-injection challenges.</p>
-    </div>
-    <div class="project-card">
-      <span class="tag">Security</span>
-      <h3>HiRo Wellbeing Platform</h3>
-      <small>Client project, 2026</small>
-      <p>Built role-restricted review actions with full audit logging, and wrote the OWASP-based threat model that scoped the client's penetration test. The client plans to pilot it in a school.</p>
-    </div>
-    <div class="project-card">
-      <span class="tag">Python / AI</span>
-      <h3>ESG NLP Pipeline</h3>
-      <small>UWA Business School, 2026</small>
-      <p>A Python pipeline that filters ESG statements from 300+ reports by 10 ASX companies, comparing BERT and Llama 3.3 on specificity and sentiment.</p>
-    </div>
-    <div class="project-card">
-      <span class="tag">Web</span>
-      <h3>Plate Theory</h3>
-      <small>Team of 4, 2026</small>
-      <p>A meal-planning web app on Flask and SQLite. I made the most commits and hardened it against prompt injection and cross-site scripting.</p>
-    </div>
-    <div class="project-card">
-      <span class="tag">PHP / MySQL</span>
-      <h3>Tenaga Kenari Website</h3>
-      <small>Internship, Dec 2026 &ndash; now</small>
-      <p>Rebuilding a switchboard manufacturer's website in PHP and MySQL, with a secure quote form, and reporting security risks on the live site.</p>
-    </div>
-    <div class="project-card">
-      <span class="tag">Digital health</span>
-      <h3>AI Awareness Resources</h3>
-      <small>Fiona Stanley Hospital, 2025</small>
-      <p>Researched AI governance, bias and privacy by design, and made infographics and videos approved for hospital staff education.</p>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <h2>Skills</h2>
-  <div class="skill-groups">
-    <div class="skill-group">
-      <h3>Security and risk</h3>
-      <div class="chips"><span>Threat modelling (OWASP)</span><span>Access control and audit logging</span><span>Penetration testing (Kali Linux)</span><span>Secure web development</span><span>NIST CSF</span><span>ISO 27001</span><span>Essential Eight</span></div>
-    </div>
-    <div class="skill-group">
-      <h3>Data and AI</h3>
-      <div class="chips"><span>Python</span><span>SQL</span><span>MySQL</span><span>Excel (pivot tables)</span><span>Hugging Face Transformers</span><span>LLM APIs</span></div>
-    </div>
-    <div class="skill-group">
-      <h3>Web and tools</h3>
-      <div class="chips"><span>PHP</span><span>Flask</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git and GitHub</span><span>Figma</span><span>Canva</span></div>
-    </div>
-    <div class="skill-group">
-      <h3>Languages (all fluent)</h3>
-      <div class="chips"><span>English</span><span>Mandarin</span><span>Malay</span></div>
-    </div>
-  </div>
-</section>
-
-</section>
+<script src="js/songs.js"></script>
+<script src="js/script.js"></script>
+<script src="js/cafe.js"></script>
 </body>
 </html>

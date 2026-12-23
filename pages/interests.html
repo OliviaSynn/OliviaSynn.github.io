@@ -3,35 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interests | Olivia Lau</title>
+    <title>Interests | Olivia's Chicken Café</title>
     <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green";</script>
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
-<nav class="navbar">
-  <div class="nav-header">
-    <div class="logo">OLIVIA LAU</div>
-    <div class="hamburger" onclick="toggleMenu()">
-      <i class="fas fa-bars"></i>
-    </div>
-  </div>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="../index.html#home">HOME</a></li>
-    <li><a href="../index.html#about">ABOUT</a></li>
-    <li><a href="../index.html#projects">PROJECT</a></li>
-    <li><a href="../index.html#skills">SKILLS</a></li>
-  </ul>
-</nav>
+<div class="awning"></div>
+<header class="topbar">
+  <a class="brand" href="../index.html">Olivia's Chicken Café</a>
+  <nav>
+    <a href="../index.html#starters">Starters</a>
+    <a href="../index.html#mains">Mains</a>
+    <a href="../index.html#sides">Sides</a>
+    <a href="../index.html#journey">Order history</a>
+    <a href="../index.html#find-us">Find us</a>
+  </nav>
+</header>
 
 <main class="page">
-  <a class="back-link" href="../index.html#about"><i class="fas fa-arrow-left"></i> Back to About</a>
-  <h1><i class="fas fa-heart"></i> Interests</h1>
-  <p><strong>Music</strong> is the big one. I play piano and sing, and I teach both to 16 students, adapting each lesson to how that person learns. Click the dancing chicken on the home page for a song from my &ldquo;vibe check&rdquo; playlist.</p>
-  <p><strong>Leading and teaching</strong>: I'm a youth leader at my church, running weekly sessions for 16&ndash;20 teens with two co-leaders, and I tutor Year 7 and 8 students in maths, science and coding.</p>
-  <p><strong>Food</strong>: [Sushi? Write a line about your favourite food and where to get it. A sushi scroll animation could live here later.]</p>
-  <p>[Other hobbies: sport, games, travel, anything else.]</p>
+  <a class="back-link" href="../index.html#starters"><i class="fas fa-arrow-left"></i> Back to the menu</a>
+  <div class="menu-paper">
+    <h1><i class="fas fa-heart"></i>Interests</h1>
+    <p><strong>Music</strong> is the big one. I play piano and sing, and I teach both to 16 students, adapting each lesson to how that person learns. Click the dancing chicken on the home page for a song from my &ldquo;vibe check&rdquo; playlist.</p>
+    <p><strong>Leading and teaching</strong>: I'm a youth leader at my church, running weekly sessions for 16&ndash;20 teens with two co-leaders, and I tutor Year 7 and 8 students in maths, science and coding.</p>
+    <p><strong>Food</strong>: [Sushi? Write a line about your favourite food and where to get it. A sushi scroll animation could live here later.]</p>
+    <p>[Other hobbies: sport, games, travel, anything else.]</p>
+  </div>
 </main>
-<script src="../js/script.js"></script>
 </body>
 </html>
