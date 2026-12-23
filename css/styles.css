@@ -145,18 +145,6 @@ body {
   }
 }
 
-.spotify-section {
-  padding: 100px 20px;
-  background-color: #657553;
-  color: white;
-  text-align: center;
-  font-family: 'Times New Roman', Times, serif
-}
-.spotify-player {
-  max-width: 600px;
-  margin: 0 auto;
-}
-
 html {
   scroll-behavior: smooth;
 }
