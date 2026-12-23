@@ -162,6 +162,30 @@
         document.body.classList.add('no-scroll');
         modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
         modal.querySelector('.modal-x').addEventListener('click', closeModal);
+        // true / false quiz (Fun Facts)
+        const quiz = modal.querySelector('.quiz');
+        if (quiz) quiz.addEventListener('click', e => {
+            const b = e.target.closest('.tf button');
+            if (!b) return;
+            const q = b.closest('.q');
+            if (q.classList.contains('answered')) return;
+            const right = b.dataset.a === q.dataset.answer;
+            q.classList.add('answered', right ? 'right' : 'wrong');
+            q.querySelectorAll('.tf button').forEach(x => {
+                x.disabled = true;
+                if (x.dataset.a === q.dataset.answer) x.classList.add('correct');
+            });
+            const r = q.querySelector('.reveal');
+            r.innerHTML = '<b>' + (right ? 'Correct! ' : 'Nope! ') + 'It\'s ' + q.dataset.answer.toUpperCase() + '.</b> ' + q.querySelector('template').innerHTML;
+            const total = quiz.querySelectorAll('.q').length;
+            const got = quiz.querySelectorAll('.q.right').length;
+            quiz.querySelector('.score b').textContent = got;
+            if (quiz.querySelectorAll('.q.answered').length === total) {
+                const d = quiz.querySelector('.quiz-done');
+                d.hidden = false;
+                d.textContent = got === total ? 'Perfect score! You know me too well.' : got >= 3 ? 'Nice one! Now you know me a little better.' : 'Plot twist: I am full of surprises.';
+            }
+        });
         const add = modal.querySelector('.add-cart');
         if (add) {
             add.focus();

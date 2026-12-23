@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=10">
+    <link rel="stylesheet" href="css/styles.css?v=11">
 </head>
 <body>
 
@@ -312,19 +312,40 @@
 </template>
 
 <template id="tpl-fun-facts">
-  <ul class="facts">
-    <li>I speak English, Mandarin and Malay fluently, Indonesian at an intermediate level, and a little Japanese and Spanish.</li>
-    <li>I won gold at three international choir festivals across Busan, Bali and the World Virtual Choir Festival.</li>
-    <li>In a school musical I played both the mother of James Brooke and an Iban maiden.</li>
-    <li>In the Agile Web Development team project I made 91 of about 206 commits, so basically I was Git's favourite.</li>
-    <li>My team's capture-the-flag server had a full attack path built in on purpose, and we still ranked 1st.</li>
-    <li><mark class="todo">[One more fun fact that only you would know.]</mark></li>
-  </ul>
+  <div class="quiz">
+    <p class="quiz-intro">True or false? Tap an answer to reveal the truth. <span class="score">Score: <b>0</b> / 5</span></p>
+    <div class="q" data-answer="false">
+      <p class="stmt">I speak five languages fluently.</p>
+      <div class="tf"><button type="button" data-a="true">True</button><button type="button" data-a="false">False</button></div>
+      <p class="reveal"></p><template>English, Mandarin and Malay are fluent. Indonesian is intermediate, and Japanese and Spanish are just a little.</template>
+    </div>
+    <div class="q" data-answer="true">
+      <p class="stmt">I have won gold at three international choir festivals.</p>
+      <div class="tf"><button type="button" data-a="true">True</button><button type="button" data-a="false">False</button></div>
+      <p class="reveal"></p><template>Busan, Bali and the World Virtual Choir Festival. Triple gold.</template>
+    </div>
+    <div class="q" data-answer="true">
+      <p class="stmt">In a school musical I played both the mother of James Brooke and an Iban maiden.</p>
+      <div class="tf"><button type="button" data-a="true">True</button><button type="button" data-a="false">False</button></div>
+      <p class="reveal"></p><template>Two roles in one show, in <em>The White Rajah of Sarawak</em>.</template>
+    </div>
+    <div class="q" data-answer="false">
+      <p class="stmt">In the Agile Web Development team project I made over half of all the commits.</p>
+      <div class="tf"><button type="button" data-a="true">True</button><button type="button" data-a="false">False</button></div>
+      <p class="reveal"></p><template>91 of about 206, so around 44%. Still basically Git's favourite.</template>
+    </div>
+    <div class="q" data-answer="false">
+      <p class="stmt">My team's capture-the-flag server had no way in, and we still ranked 1st.</p>
+      <div class="tf"><button type="button" data-a="true">True</button><button type="button" data-a="false">False</button></div>
+      <p class="reveal"></p><template>It had a full attack path built in on purpose. We built the trap, then won the challenge.</template>
+    </div>
+    <p class="quiz-done" hidden></p>
+  </div>
 </template>
 
-<script src="js/songs.js?v=10"></script>
-<script src="js/cart.js?v=10"></script>
-<script src="js/script.js?v=10"></script>
-<script src="js/cafe.js?v=10"></script>
+<script src="js/songs.js?v=11"></script>
+<script src="js/cart.js?v=11"></script>
+<script src="js/script.js?v=11"></script>
+<script src="js/cafe.js?v=11"></script>
 </body>
 </html>

@@ -835,3 +835,25 @@ mark.todo { background: #ffe58a; color: var(--ink); padding: 0 4px; border-radiu
 .add-cart i { margin-right: 8px; }
 .in-cart { font-weight: 700; color: #3f8a4f; font-size: 14px; }
 .toast i { color: #8fdc9f; margin-right: 6px; }
+
+/* fun facts quiz */
+.quiz-intro { margin: 0 0 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.quiz-intro .score { font-weight: 700; color: #b5620b; }
+.quiz .q { padding: 14px 16px; margin-bottom: 12px; border: 2px dashed var(--ink-soft); border-radius: 12px; background: rgba(255, 255, 255, 0.45); }
+.quiz .stmt { margin: 0 0 10px; font-family: var(--serif); font-size: 19px; line-height: 1.35; }
+.tf { display: flex; gap: 10px; }
+.tf button {
+  flex: 1; padding: 9px 0; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--ink); background: transparent; color: var(--ink);
+  font: 700 14px var(--sans); transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.tf button:not(:disabled):hover { background: var(--ink); color: white; transform: translateY(-2px); }
+.tf button:disabled { cursor: default; opacity: 0.45; }
+.tf button.correct { opacity: 1; background: #3f8a4f; border-color: #3f8a4f; color: white; }
+.q .reveal { display: none; margin: 12px 0 0; font-size: 15px; line-height: 1.5; }
+.q.answered .reveal { display: block; animation: fadeIn 0.4s; }
+.q.right { border-color: #3f8a4f; }
+.q.wrong { border-color: #d9531e; }
+.q.right .reveal b { color: #3f8a4f; }
+.q.wrong .reveal b { color: #d9531e; }
+.quiz-done { margin: 6px 0 0; text-align: center; font-family: var(--serif); font-size: 20px; }
