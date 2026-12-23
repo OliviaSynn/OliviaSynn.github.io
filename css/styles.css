@@ -300,3 +300,9 @@ section {
 @media (max-width: 700px) {
   #about { padding-left: 20px; }
 }
+
+/* keep the typing line's height even when it is empty, so nothing below jumps */
+#introText {
+  min-height: 1.4em;
+  line-height: 1.4em;
+}
