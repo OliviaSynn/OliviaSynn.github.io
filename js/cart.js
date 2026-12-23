@@ -1,12 +1,23 @@
 // Order flow:
 //  - Clicking a starter on the menu adds it to the order straight away and opens a pop-up with the details.
-//  - "Continue" closes the pop-up so the visitor can add the next one.
+//  - The pop-up closes with the x, Esc or a click outside it.
+//  - A refresh (or a brand new visit) starts a fresh order.
 //  - "Place order" only works once all four starters are in the order. It opens the receipt,
 //    which links to the order history. Anyone who skips ordering can still
 //    "see what people ordered in the past" (the order history).
 (function () {
     // Works from the home page and from /pages/ (finds the site root from this script's own URL)
     const ROOT = new URL('../', document.currentScript.src).href;
+
+    // Start fresh on a refresh or a new visit (moving between pages keeps the order)
+    try {
+        const nav = performance.getEntriesByType('navigation')[0];
+        if ((nav && nav.type === 'reload') || !sessionStorage.getItem('visited')) {
+            localStorage.removeItem('order');
+            localStorage.removeItem('placed');
+        }
+        sessionStorage.setItem('visited', '1');
+    } catch (e) {}
 
     const ITEMS = {
         'my-story':  { name: 'My Story',  mins: 2, icon: 'fa-book-open' },
@@ -131,16 +142,19 @@
         modal.innerHTML =
             '<div class="modal" role="dialog" aria-modal="true" aria-label="' + it.name + '">' +
             '<div class="modal-head"><h2><i class="fas ' + it.icon + '"></i>' + it.name + '</h2>' +
-            '<span class="added"><i class="fas fa-circle-check"></i> Added to your order</span></div>' +
+            '<span class="added"><i class="fas fa-circle-check"></i> Added to your order</span>' +
+            '<button class="modal-x" type="button" aria-label="Close">&times;</button></div>' +
             '<div class="modal-body">' + tpl.innerHTML + '</div>' +
             '<div class="modal-foot"><span class="progress">' + getOrder().length + ' of ' + SLUGS.length + ' in your order</span>' +
-            (done ? '<a class="place-order" href="' + ROOT + 'pages/order.html">Place order</a>' : '') +
-            '<button class="continue" type="button">Continue</button></div></div>';
+            (done ? '<a class="place-order" href="' + ROOT + 'pages/order.html">Place order</a>'
+                   : '<a class="place-order disabled" href="#" aria-disabled="true" title="Add all four starters first">Place order</a>') +
+            '</div></div>';
         document.body.appendChild(modal);
         document.body.classList.add('no-scroll');
         modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-        modal.querySelector('.continue').addEventListener('click', () => closeModal());
-        modal.querySelector('.continue').focus();
+        modal.querySelector('.modal-x').addEventListener('click', () => closeModal());
+        const po = modal.querySelector('.place-order.disabled');
+        if (po) po.addEventListener('click', e => e.preventDefault());
     }
 
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeVeil(); closeModal(); closeDrawer(); } });

@@ -809,3 +809,12 @@ mark.todo { background: #ffe58a; color: var(--ink); padding: 0 4px; border-radiu
 .addon.soon { opacity: 0.92; }
 
 .menu-section .tip a { color: #b5620b; font-weight: 600; }
+
+.modal-head { position: relative; padding-right: 60px; }
+.modal-x {
+  position: absolute; top: 14px; right: 16px;
+  width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--ink);
+  font-size: 28px; line-height: 1; cursor: pointer;
+}
+.modal-x:hover { background: rgba(0, 0, 0, 0.08); }
