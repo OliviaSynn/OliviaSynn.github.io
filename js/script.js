@@ -33,7 +33,7 @@ function typeWriter() {
     }
 }
 
-typeWriter(); // Start the typing effect when the page loads
+if (document.getElementById("introText")) typeWriter(); // Start the typing effect (home page only)
 
 function toggleMenu() {
     const navLinks = document.getElementById('navLinks');
@@ -52,7 +52,8 @@ document.querySelectorAll('.chicken-btn[data-theme]').forEach(btn => {
 
 // Main chicken: show a random song from the playlist in its speech bubble
 let lastSong = -1;
-document.getElementById('songChicken').addEventListener('click', () => {
+const songChicken = document.getElementById('songChicken');
+if (songChicken) songChicken.addEventListener('click', () => {
     let n;
     do { n = Math.floor(Math.random() * SONGS.length); } while (n === lastSong && SONGS.length > 1);
     lastSong = n;

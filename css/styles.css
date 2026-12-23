@@ -50,7 +50,7 @@ body { transition: background-color 0.4s; }
   bottom: 20px;
   z-index: 10;
 }
-.chicken-right img { width: 130px; }
+.chicken-right img { width: 90px; }
 
 /* Speech bubble above the left chicken */
 .speech-bubble {
@@ -87,7 +87,7 @@ body { transition: background-color 0.4s; }
 
 @media (max-width: 700px) {
   .chicken-row { gap: 30px; }
-  .chicken-right img { width: 90px; }
+  .chicken-right img { width: 65px; }
   .speech-bubble.open { width: 260px; }
 }
 
@@ -239,4 +239,64 @@ section {
   scroll-margin-top: 100px; /* Aligns anchor target below navbar */
   box-sizing: border-box;
   color: white;
+}
+
+
+/* About section: category cards that link to their own pages */
+.about-intro {
+  max-width: 600px;
+  margin: 10px 0 30px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+}
+
+.about-card {
+  display: block;
+  padding: 28px 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.about-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.about-card i { font-size: 30px; color: var(--accent); }
+.about-card h3 { margin: 14px 0 6px; font-size: 22px; }
+.about-card p { margin: 0; opacity: 0.85; }
+
+/* Pages inside pages/ */
+.page {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 60px 24px 100px;
+  color: white;
+  line-height: 1.7;
+  font-size: 18px;
+}
+
+.page h1 i { color: var(--accent); margin-right: 8px; }
+
+.back-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: bold;
+}
+.back-link:hover { text-decoration: underline; }
+
+/* keep About content clear of the fixed social icons on the left */
+#about { padding-left: 130px; }
+@media (max-width: 700px) {
+  #about { padding-left: 20px; }
 }
