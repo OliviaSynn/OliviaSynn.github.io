@@ -11,13 +11,23 @@ body {
 
 body { transition: background-color 0.4s; }
 
+#home { padding-top: 60px; }
+
+/* Staggered layout: left chicken high, middle centred, right chicken low */
 .chicken-row {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 28px;
+  gap: 70px;
   flex-wrap: wrap;
+  max-width: 820px;
+  margin: 0 auto;
+  padding-top: 150px; /* room for the speech bubble above the left chicken */
 }
+
+.chicken-slot { position: relative; }
+.chicken-left  { align-self: flex-start; }
+.chicken-right { align-self: flex-end; }
 
 .chicken-btn {
   background: none;
@@ -29,16 +39,55 @@ body { transition: background-color 0.4s; }
 
 .chicken-btn img {
   display: block;
-  width: 250px;
   max-width: 100%;
 }
 
 .chicken-btn:hover { transform: scale(1.08); }
 
 /* GIFs have transparent backgrounds, so they sit directly on the theme colour */
-.chicken-left img { width: 320px; }
-.chicken-main img { width: 300px; }
-.chicken-right img { width: 240px; }
+.chicken-left img  { width: 210px; }
+.chicken-main img  { width: 220px; }
+.chicken-right img { width: 160px; }
+
+/* Speech bubble above the left chicken */
+.speech-bubble {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  padding: 10px 12px;
+  background: white;
+  color: #222;
+  border-radius: 16px;
+  text-align: center;
+  font-size: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  z-index: 5;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -10px;
+  border: 10px solid transparent;
+  border-top-color: white;
+}
+
+.speech-bubble p { margin: 0; }
+.speech-bubble.open { width: 300px; padding: 8px; }
+.speech-bubble.open p { display: none; }
+.speech-bubble iframe { display: block; border-radius: 12px; }
+.speech-bubble iframe[hidden] { display: none; }
+
+@media (max-width: 700px) {
+  .chicken-row { gap: 30px; }
+  .chicken-left, .chicken-right { align-self: center; }
+  .chicken-left img { width: 170px; }
+  .speech-bubble.open { width: 260px; }
+}
 
 .navbar {
   display: flex;

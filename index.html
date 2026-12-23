@@ -36,17 +36,28 @@
 
 <section id="home">
   <div class="chicken-row">
-    <button class="chicken-btn chicken-left" data-theme="blue" aria-label="Switch to blue theme" title="Blue theme">
-      <img src="images/gifs/chicken-left.gif" alt="Three chicks dancing">
-    </button>
-    <button class="chicken-btn chicken-main" data-theme="green" aria-label="Switch to default theme" title="Default theme">
-      <img src="images/gifs/chicken-dancing.gif" alt="Dancing chicken">
-    </button>
-    <button class="chicken-btn chicken-right" data-theme="pink" aria-label="Switch to pink theme" title="Pink theme">
-      <img src="images/gifs/chicken-right.gif" alt="Round chick">
-    </button>
+    <div class="chicken-slot chicken-left">
+      <div class="speech-bubble" id="songBubble" aria-live="polite">
+        <p id="bubbleText">Click me for a song rec of the day! &#9835;</p>
+        <iframe id="songEmbed" title="Song recommendation" hidden width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
+      <button class="chicken-btn" id="songChicken" data-theme="blue" aria-label="Song recommendation and blue theme" title="Song rec + blue theme">
+        <img src="images/gifs/chicken-left.gif" alt="Three chicks dancing">
+      </button>
+    </div>
+    <div class="chicken-slot chicken-main">
+      <button class="chicken-btn" data-theme="green" aria-label="Switch to default theme" title="Default theme">
+        <img src="images/gifs/chicken-dancing.gif" alt="Dancing chicken">
+      </button>
+    </div>
+    <div class="chicken-slot chicken-right">
+      <button class="chicken-btn" data-theme="pink" aria-label="Switch to pink theme" title="Pink theme">
+        <img src="images/gifs/chicken-right.gif" alt="Round chick">
+      </button>
+    </div>
   </div>
     <h1 id="introText" style="color: white; font-family:'Times New Roman', Times, serif; text-align: center; justify-content: center; align-items: center; font-size: 30px; margin-top: 50px;" >Don't Think Too Much...</h1>
+    <script src="js/songs.js"></script>
     <script src="js/script.js"></script>
 
 <section id="about">
