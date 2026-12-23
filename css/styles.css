@@ -8,6 +8,7 @@ body {
 :root, :root[data-theme="green"] { --bg: #657553; --accent: #ffeb3b; }
 :root[data-theme="blue"] { --bg: #535475; --accent: #9ff0ff; }
 :root[data-theme="pink"] { --bg: #755354; --accent: #ffd1e8; }
+:root[data-theme="pastel"] { --bg: #7ba7cc; --accent: #fff7b0; }
 
 body { transition: background-color 0.4s; }
 
@@ -127,8 +128,8 @@ body { transition: background-color 0.4s; }
 
 .nav-links li a:hover {
   transform: scale(1.3);
-  color: var(--accent); /* bright yellow for hover */
-  text-shadow: 0 0 8px var(--accent); /* glowing effect */
+  color: #fff;
+  text-shadow: 0 0 6px #fff, 0 0 14px #fff; /* white glow */
   text-decoration: none;
 }
 
@@ -136,7 +137,6 @@ body { transition: background-color 0.4s; }
   position: fixed;
   top: 60%;
   left: 0;
-  opacity: 0.4;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
@@ -145,7 +145,7 @@ body { transition: background-color 0.4s; }
 }
 
 .social-bar a {
-  color: white;
+  color: rgba(255, 255, 255, 0.4);
   font-size: 45px;
   transition: transform 0.3s, color 0.3s;
   text-align: center;
@@ -153,8 +153,8 @@ body { transition: background-color 0.4s; }
 
 .social-bar a:hover {
   transform: scale(1.3);
-  color: var(--accent); /* yellow highlight on hover */
-  text-shadow: 0 0 8px var(--accent); /* glowing effect */
+  color: #fff;
+  text-shadow: 0 0 6px #fff, 0 0 14px #fff; /* white glow */
   text-decoration: none;
 }
 

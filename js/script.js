@@ -40,11 +40,12 @@ function toggleMenu() {
     navLinks.classList.toggle('show');
 }
 
-// Corner chicken: toggles the pink theme (click again to go back to the default green)
-document.querySelectorAll('.chicken-btn[data-theme]').forEach(btn => {
+// Corner chicken: each click moves to the next theme (green > pink > pastel blue > green)
+const THEMES = ['green', 'pink', 'pastel'];
+document.querySelectorAll('[data-cycle]').forEach(btn => {
     btn.addEventListener('click', () => {
         const root = document.documentElement;
-        const next = root.dataset.theme === btn.dataset.theme ? 'green' : btn.dataset.theme;
+        const next = THEMES[(THEMES.indexOf(root.dataset.theme) + 1) % THEMES.length];
         root.dataset.theme = next;
         localStorage.setItem('theme', next);
     });
