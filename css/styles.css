@@ -857,3 +857,38 @@ mark.todo { background: #ffe58a; color: var(--ink); padding: 0 4px; border-radiu
 .q.right .reveal b { color: #3f8a4f; }
 .q.wrong .reveal b { color: #d9531e; }
 .quiz-done { margin: 6px 0 0; text-align: center; font-family: var(--serif); font-size: 20px; }
+
+/* Takeaway card */
+.takeaway { margin-top: 70px; display: flex; justify-content: center; }
+.bag {
+  position: relative; width: min(640px, 100%);
+  padding: 46px 34px 30px;
+  background: var(--paper); color: var(--ink);
+  border-radius: 6px 6px 18px 18px;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+  outline: 2px dashed var(--ink-soft); outline-offset: -10px;
+}
+.bag::before {        /* folded paper-bag top */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18px;
+  background: repeating-linear-gradient(135deg, #e5d3ae 0 10px, #efe0bd 10px 20px);
+  border-radius: 6px 6px 0 0;
+}
+.bag-tag {
+  display: inline-block; margin-bottom: 8px; padding: 3px 14px;
+  background: var(--ink); color: white; border-radius: 999px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+}
+.bag h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 34px; }
+.bag p { margin: 0 auto 18px; max-width: 460px; line-height: 1.6; }
+.bag .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.bag .links a {
+  padding: 10px 20px; border-radius: 999px;
+  border: 2px solid var(--ink); color: var(--ink); text-decoration: none;
+  font-weight: 700; font-size: 15px; transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.bag .links a i { margin-right: 6px; }
+.bag .links a:hover { transform: translateY(-2px); background: var(--ink); color: white; }
+.bag .links a.primary { background: #3f8a4f; border-color: #3f8a4f; color: white; }
+.bag .links a.primary:hover { background: #2f6e3d; border-color: #2f6e3d; }
+.bag .open-sign { margin: 20px auto 0; font-size: 13px; font-weight: 700; color: #b5620b; letter-spacing: 0.04em; }

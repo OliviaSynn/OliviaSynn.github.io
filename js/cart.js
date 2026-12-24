@@ -241,7 +241,8 @@
                 '<p>Thank you for your order.</p><p>Sincerely from us<br>Olivia\'s Coffeehouse :D</p>' +
                 '</div></div>' +
                 '<div class="receipt-actions"><a class="place-order big" href="order-history.html">Check order history <i class="fas fa-arrow-right"></i></a>' +
-                '<a class="cart-history" href="../index.html">Back to the menu</a></div>';
+                '<a class="cart-history" href="../index.html">Back to the menu</a>' +
+                '<a class="cart-history" href="../index.html#find-us"><i class="fas fa-bag-shopping"></i> Takeaway: connect with me</a></div>';
             receipt.querySelectorAll('.stars').forEach(p => p.textContent = '*'.repeat(60));
         }
     }
