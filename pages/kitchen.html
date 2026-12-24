@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The kitchen | Olivia's Coffeehouse</title>
+    <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green";</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css?v=43">
+    <link rel="stylesheet" href="../css/kitchen.css?v=43">
+</head>
+<body>
+<div class="awning"></div>
+<header class="topbar">
+  <a class="brand" href="../index.html">Olivia's Coffeehouse</a>
+  <nav>
+    <a href="../index.html#starters">Starters</a>
+    <a href="../index.html#brew">Brew</a>
+    <a href="../index.html#mains">Mains</a>
+    <a href="../pages/order-history.html">Order history</a>
+    <a href="../index.html#community">Community</a>
+    <a href="music-store.html">Music store</a>
+    <a href="../index.html#find-us">Takeaway</a>
+    <button class="cart-btn" id="cartBtn" aria-label="Your order"><i class="fas fa-shopping-basket"></i><span id="cartCount">0</span></button>
+  </nav>
+</header>
+
+<main class="kitchen" id="kitchen">
+  <div class="k-scene">
+    <a class="k-back" href="../index.html#mains"><i class="fas fa-arrow-left"></i> Back to the menu</a>
+
+    <div class="k-head">
+      <p class="k-eyebrow">Olivia's Kitchen &middot; projects</p>
+      <h1>On the pass</h1>
+      <p>Every project is an order ticket. Pull one down to read the recipe.</p>
+    </div>
+
+    <div class="k-rail-wrap">
+      <div class="k-rail" aria-hidden="true"></div>
+      <ol class="k-tickets" id="tickets">
+        <li><button class="ticket" type="button" data-recipe="pentest" style="--tilt:-2.5deg">
+          <span class="t-top"><b>#01</b><span>2026</span></span>
+          <strong>Pen-Testing Challenge</strong>
+          <span class="t-line">Capture the flag &middot; team of 5</span>
+          <span class="t-stamp">Chef's pick</span>
+        </button></li>
+        <li><button class="ticket" type="button" data-recipe="hiro" style="--tilt:1.8deg">
+          <span class="t-top"><b>#02</b><span>2026</span></span>
+          <strong>HiRo Wellbeing Platform</strong>
+          <span class="t-line">Client project &middot; school pilot</span>
+        </button></li>
+        <li><button class="ticket" type="button" data-recipe="esg" style="--tilt:-1.2deg">
+          <span class="t-top"><b>#03</b><span>2026</span></span>
+          <strong>ESG NLP Pipeline</strong>
+          <span class="t-line">UWA Business School &middot; 300+ reports</span>
+        </button></li>
+        <li><button class="ticket" type="button" data-recipe="plate" style="--tilt:2.4deg">
+          <span class="t-top"><b>#04</b><span>2026</span></span>
+          <strong>Plate Theory</strong>
+          <span class="t-line">Flask app &middot; team of 4</span>
+        </button></li>
+        <li><button class="ticket" type="button" data-recipe="fsh" style="--tilt:-2deg">
+          <span class="t-top"><b>#05</b><span>2025</span></span>
+          <strong>AI Awareness Resources</strong>
+          <span class="t-line">Fiona Stanley Hospital</span>
+        </button></li>
+      </ol>
+    </div>
+    <p class="k-hint"><i class="fas fa-hand-pointer"></i> Tap a ticket<span class="k-swipe"> &middot; swipe for more</span></p>
+  </div>
+</main>
+
+<!-- Recipes: one per ticket. "Ingredients" are tools and skills; nothing here is invented beyond the CV. -->
+<template id="recipe-pentest" data-title="Pen-Testing Challenge" data-meta="Order #01 &middot; 2026 &middot; Penetration Testing unit (Level 3)">
+  <h3>The order</h3>
+  <p>A capture-the-flag challenge in the Penetration Testing unit, in a team of 5: build a vulnerable server for others to attack, and solve as many challenges as possible.</p>
+  <h3>Ingredients</h3>
+  <ul class="r-ing"><li>Kali Linux</li><li>Web exploitation</li><li>Network attacks</li><li>Cryptography</li><li>AI prompt injection</li></ul>
+  <h3>Method</h3>
+  <ol class="r-steps">
+    <li>Co-built a vulnerable server with a full attack path, from first foothold to the flag.</li>
+    <li>Solved 25+ challenges across web, network, crypto and AI prompt injection.</li>
+    <li><mark class="todo">[Your own part: which challenges or which piece of the server was yours?]</mark></li>
+  </ol>
+  <h3>Served</h3>
+  <p class="r-served"><i class="fas fa-trophy"></i> Ranked 1st.</p>
+</template>
+
+<template id="recipe-hiro" data-title="HiRo Wellbeing Platform" data-meta="Order #02 &middot; 2026 &middot; Professional Computing (Level 3)">
+  <h3>The order</h3>
+  <p>A real client wanted a wellbeing platform that a school could use safely.</p>
+  <h3>Ingredients</h3>
+  <ul class="r-ing"><li>Threat modelling (OWASP)</li><li>Access control</li><li>Audit logging</li><li>Secure web development</li></ul>
+  <h3>Method</h3>
+  <ol class="r-steps">
+    <li>Built role-restricted review actions, so only the right people can approve or change things.</li>
+    <li>Added full audit logging for those actions.</li>
+    <li>Wrote the OWASP-based threat model that scoped the client's penetration test.</li>
+  </ol>
+  <h3>Served</h3>
+  <p class="r-served"><i class="fas fa-circle-check"></i> Accepted by the client and being piloted in a school.</p>
+</template>
+
+<template id="recipe-esg" data-title="ESG NLP Pipeline" data-meta="Order #03 &middot; Feb to May 2026 &middot; WIL, UWA Business School">
+  <h3>The order</h3>
+  <p>Find out how specific and how positive companies really are when they talk about ESG.</p>
+  <h3>Ingredients</h3>
+  <ul class="r-ing"><li>Python</li><li>Hugging Face Transformers</li><li>BERT</li><li>Llama 3.3</li><li>LLM APIs</li></ul>
+  <h3>Method</h3>
+  <ol class="r-steps">
+    <li>Built a Python pipeline that filters ESG statements out of 300+ reports from 10 ASX companies.</li>
+    <li>Compared BERT and Llama 3.3 on specificity and sentiment.</li>
+  </ol>
+  <h3>Served</h3>
+  <p class="r-served"><i class="fas fa-chart-line"></i> <mark class="todo">[What did you find? One line on the result.]</mark></p>
+</template>
+
+<template id="recipe-plate" data-title="Plate Theory" data-meta="Order #04 &middot; 2026 &middot; team of 4">
+  <h3>The order</h3>
+  <p>A meal-planning web app, built as a team.</p>
+  <h3>Ingredients</h3>
+  <ul class="r-ing"><li>Flask</li><li>SQLite</li><li>Python</li><li>HTML, CSS &amp; JavaScript</li><li>Git &amp; GitHub</li></ul>
+  <h3>Method</h3>
+  <ol class="r-steps">
+    <li>Made the most commits in the team.</li>
+    <li>Hardened the app against prompt injection and cross-site scripting (XSS).</li>
+  </ol>
+  <h3>Served</h3>
+  <p class="r-served"><i class="fas fa-utensils"></i> <mark class="todo">[Result: grade, demo, or a link to the repo.]</mark></p>
+</template>
+
+<template id="recipe-fsh" data-title="AI Awareness Resources" data-meta="Order #05 &middot; 2025 &middot; Fiona Stanley Hospital">
+  <h3>The order</h3>
+  <p>Help hospital staff understand AI and how to use it responsibly.</p>
+  <h3>Ingredients</h3>
+  <ul class="r-ing"><li>AI governance</li><li>Bias</li><li>Privacy by design</li><li>Infographics</li><li>Video</li></ul>
+  <h3>Method</h3>
+  <ol class="r-steps">
+    <li>Made infographics and videos explaining AI governance, bias and privacy by design in plain language.</li>
+  </ol>
+  <h3>Served</h3>
+  <p class="r-served"><i class="fas fa-circle-check"></i> Approved for staff education.</p>
+</template>
+
+<script src="../js/cart.js?v=43"></script>
+<script src="../js/cafe.js?v=43"></script>
+<script src="../js/kitchen.js?v=43"></script>
+</body>
+</html>

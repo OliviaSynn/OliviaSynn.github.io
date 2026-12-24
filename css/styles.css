@@ -1640,3 +1640,5 @@ body:not(:has(.ms))::after {
   opacity: 1;
 }
 .saucer { width: 300px; height: 22px; margin-top: -10px; background: radial-gradient(ellipse, rgba(60, 35, 15, 0.28), transparent 70%); box-shadow: none; }
+.kitchen-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 9px 18px; border-radius: 999px; background: #3f8a4f; color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; transition: transform 0.2s, background 0.2s; }
+.kitchen-link:hover { transform: translateX(4px); background: #2f6e3c; }
