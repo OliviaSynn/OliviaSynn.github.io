@@ -143,3 +143,77 @@
   .ms-rec { grid-template-columns: 1fr; }
   .ms-view { padding-top: 78px; }
 }
+
+/* ---------- lights up on entry (once per visit to the page) ---------- */
+.ms-dark { position: absolute; inset: 0; z-index: 5; background: radial-gradient(ellipse 34% 13% at 50% 21%, rgba(5, 3, 2, 0.3), #050302 100%); opacity: 0; pointer-events: none; }
+.ms-intro .ms-dark { animation: msDark 2.8s ease-in forwards; }
+@keyframes msDark { 0%, 30% { opacity: 1; } 55% { opacity: 0.75; } 100% { opacity: 0; } }
+.ms-intro .ms-neon { animation: msNeonOn 1.3s 0.3s steps(1) backwards; }
+@keyframes msNeonOn {
+  0% { opacity: 0.1; text-shadow: none; } 12% { opacity: 1; } 18% { opacity: 0.2; text-shadow: none; }
+  30% { opacity: 1; } 36% { opacity: 0.35; text-shadow: none; } 52% { opacity: 1; }
+}
+.ms-intro .ms-beam { animation: msBeamOn 0.7s ease-out backwards; }
+.ms-intro .ms-beam.b1 { animation-delay: 1.15s; }
+.ms-intro .ms-beam.b2 { animation-delay: 1.4s; }
+.ms-intro .ms-beam.b3 { animation-delay: 1.65s; }
+@keyframes msBeamOn { from { opacity: 0; } 40% { opacity: 1.4; } }
+.ms-intro .ms-stage-f, .ms-intro .ms-stage-top, .ms-intro .ms-accent { animation: msGlowOn 1.2s 1.8s ease-out backwards; }
+@keyframes msGlowOn { from { box-shadow: none; filter: brightness(0.45); } }
+
+/* ---------- while you browse: dust in the light, a faint neon hum ---------- */
+.ms-dust {
+  position: absolute; left: 0; right: 0; top: 0; height: 200%;
+  background:
+    radial-gradient(circle, rgba(255, 240, 210, 0.75) 0 1px, transparent 2px) 0 0 / 46px 71px,
+    radial-gradient(circle, rgba(255, 240, 210, 0.5) 0 1.2px, transparent 2px) 23px 30px / 63px 97px;
+  opacity: 0.55; animation: msDust 26s linear infinite;
+}
+@keyframes msDust { to { transform: translateY(-50%); } }
+.ms-neon { animation: msHum 11s 4s infinite; }
+@keyframes msHum { 0%, 91%, 93%, 95%, 100% { opacity: 1; } 92%, 94% { opacity: 0.78; } }
+
+/* ---------- follow-spot: swings onto the instrument you pick ---------- */
+.ms-spot {
+  position: absolute; top: 0; left: var(--sx, 560px); width: 340px; height: 712px; margin-left: -170px; pointer-events: none;
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+  background: linear-gradient(rgba(255, 238, 200, 0.5), rgba(255, 228, 180, 0.12) 70%, rgba(255, 228, 180, 0.3));
+  transform: translateZ(var(--sz, -420px)); opacity: 0;
+  transition: left 0.6s cubic-bezier(0.5, 0, 0.2, 1), transform 0.6s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.4s;
+}
+.ms-focus .ms-spot { opacity: 1; }
+.ms-face, .ms-stage-top, .ms-stage-f, .ms-beam, .ms-stand img { transition: filter 0.5s, opacity 0.5s; }
+.ms-focus .ms-face, .ms-focus .ms-stage-f { filter: brightness(0.38); }
+.ms-focus .ms-stage-top { filter: brightness(0.55); }
+.ms-focus .ms-beam { opacity: 0.12; }
+.ms-focus .ms-stand img { filter: brightness(0.35) drop-shadow(0 18px 14px rgba(0, 0, 0, 0.6)); }
+.ms-focus .ms-stand.lit img { filter: brightness(1.12) drop-shadow(0 0 24px rgba(255, 215, 150, 0.75)); }
+.ms-focus .ms-stand.lit .ms-tag { opacity: 1; }
+.ms-focus .ms-hint { opacity: 0; }
+.ms-hint { transition: opacity 0.3s; }
+
+/* ---------- instrument stories read like sheet music ---------- */
+.modal.sheet {
+  position: relative; outline: none; border-radius: 3px; padding-top: 58px; color: #2b1a0e;
+  background: linear-gradient(rgba(120, 80, 30, 0.06), transparent 30%), #f7efdc;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 0 60px rgba(150, 110, 50, 0.18);
+}
+.modal.sheet::before {
+  content: "\1D11E"; position: absolute; left: 28px; right: 28px; top: 16px; height: 34px;
+  font: 44px/34px serif; color: rgba(43, 26, 14, 0.75); overflow: hidden;
+  background: repeating-linear-gradient(transparent 0 7.5px, rgba(43, 26, 14, 0.55) 7.5px 8.5px);
+}
+.modal.sheet .modal-head { padding-top: 10px; }
+.modal.sheet .modal-head h2 { font-style: italic; }
+.modal.sheet .fact { border-left: 2px solid rgba(43, 26, 14, 0.25); padding-left: 14px; }
+.modal.sheet .fact h4 { font-family: var(--serif); font-style: italic; color: #8a1f24; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-dust, .ms-neon { animation: none; }
+  .ms-spot { transition: opacity 0.2s; }
+}
+/* the story sits to one side so the lit instrument stays in view */
+.modal-overlay.sheet-overlay { justify-content: flex-end; padding-right: 5vw; background: linear-gradient(90deg, transparent 35%, rgba(0, 0, 0, 0.55)); }
+.sheet-overlay .modal.sheet { width: min(520px, 100%); }
+.modal-overlay.sheet-overlay.left { justify-content: flex-start; padding: 20px 20px 20px 5vw; background: linear-gradient(270deg, transparent 35%, rgba(0, 0, 0, 0.55)); }
+@media (max-width: 800px) { .modal-overlay.sheet-overlay, .modal-overlay.sheet-overlay.left { justify-content: center; padding-right: 20px; background: rgba(0, 0, 0, 0.55); } }

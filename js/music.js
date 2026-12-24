@@ -8,15 +8,17 @@
         old.classList.add('closing');
         setTimeout(() => old.remove(), 280);
         document.body.classList.remove('no-scroll');
+        if (window.msUnfocus) window.msUnfocus();
     }
     function open(slug) {
         const tpl = document.getElementById('tpl-' + slug);
         if (!tpl) return;
         close();
         modal = document.createElement('div');
-        modal.className = 'modal-overlay';
+        const sheet = document.getElementById('msRoot') ? ' sheet' : '';
+        modal.className = 'modal-overlay' + (sheet ? ' sheet-overlay' : '');
         modal.innerHTML =
-            '<div class="modal" role="dialog" aria-modal="true" aria-label="' + tpl.dataset.title + '">' +
+            '<div class="modal' + sheet + '" role="dialog" aria-modal="true" aria-label="' + tpl.dataset.title + '">' +
             '<div class="modal-head"><h2><span class="emoji-h">' + tpl.dataset.emoji + '</span>' + tpl.dataset.title + '</h2>' +
             '<button class="modal-x" type="button" aria-label="Close">&times;</button></div>' +
             '<div class="modal-body">' + tpl.innerHTML + '</div></div>';
@@ -25,7 +27,21 @@
         modal.addEventListener('click', e => { if (e.target === modal) close(); });
         modal.querySelector('.modal-x').addEventListener('click', close);
     }
-    document.querySelectorAll('[data-inst]').forEach(b => b.addEventListener('click', () => open(b.dataset.inst)));
+    // On the stage, the spotlight swings onto the instrument first, then its story opens
+    document.querySelectorAll('[data-inst]').forEach(b => b.addEventListener('click', () => {
+        if (b.classList.contains('ms-stand') && window.msFocus) {
+            const wait = window.msFocus(b);
+            // open() closes any story already showing, which brings the lights back up, so re-focus after
+            setTimeout(() => {
+                open(b.dataset.inst);
+                window.msFocus(b);
+                // Put the sheet on the side away from the instrument
+                if (modal && parseFloat(getComputedStyle(b).getPropertyValue('--x')) > 600) modal.classList.add('left');
+            }, wait);
+        } else {
+            open(b.dataset.inst);
+        }
+    }));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
     /* ---------- spotlight + parallax ---------- */

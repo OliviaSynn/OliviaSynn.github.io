@@ -18,6 +18,29 @@
     fit();
     window.addEventListener('resize', fit);
 
+    /* ---------- lights come up as you walk in ---------- */
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still) {
+        root.classList.add('ms-intro');
+        setTimeout(() => root.classList.remove('ms-intro'), 3200);
+    }
+
+    /* ---------- follow-spot: music.js calls these when a stage instrument is picked ---------- */
+    const spot = document.getElementById('msSpot');
+    window.msFocus = function (stand) {
+        const cs = getComputedStyle(stand);
+        const x = parseFloat(cs.getPropertyValue('--x')) + parseFloat(cs.getPropertyValue('--w')) / 2;
+        spot.style.setProperty('--sx', x + 'px');
+        spot.style.setProperty('--sz', cs.getPropertyValue('--z').trim());
+        root.querySelectorAll('.ms-stand').forEach(s => s.classList.toggle('lit', s === stand));
+        root.classList.add('ms-focus');
+        return still ? 0 : 650;
+    };
+    window.msUnfocus = function () {
+        root.classList.remove('ms-focus');
+        root.querySelectorAll('.ms-stand.lit').forEach(s => s.classList.remove('lit'));
+    };
+
     /* ---------- 2D views ---------- */
     const views = document.querySelectorAll('.ms-view');
     function showView(id) {
