@@ -1,48 +1,48 @@
-// Music store: look-around tilt, 2D wall views, and the record crate (song recs).
+// Music store: fits the static room to the screen width, opens the 2D wall views, and runs the record crate.
 (function () {
-    const store = document.getElementById('store');
-    if (!store) return;
-    const scene = document.getElementById('scene3d');
-    const tilt = document.getElementById('tilt');
-    const hint = document.getElementById('hintBar');
+    const root = document.getElementById('msRoot');
+    if (!root) return;
+    const wrap = document.getElementById('msWrap');
+    const scene = document.getElementById('msScene');
+    const room = document.getElementById('msRoom');
+    const piano = document.getElementById('msPiano');
+    const mobile = document.getElementById('msMobile');
 
-    /* ---------- look around ---------- */
-    let tx = 0, ty = 0, cx = 0, cy = 0;
-    scene.addEventListener('mousemove', e => {
-        const r = scene.getBoundingClientRect();
-        tx = ((e.clientX - r.left) / r.width - 0.5) * -22;
-        ty = ((e.clientY - r.top) / r.height - 0.5) * 9;
-    });
-    scene.addEventListener('mouseleave', () => { tx = 0; ty = 0; });
-    (function loop() {
-        cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
-        if (Math.abs(tx - cx) > 0.01 || Math.abs(ty - cy) > 0.01) tilt.style.transform = 'rotateX(' + cy + 'deg) rotateY(' + cx + 'deg)';
-        requestAnimationFrame(loop);
-    })();
+    /* ---------- fit the room to the page width (no motion, just sizing) ---------- */
+    function fit() {
+        const s = scene.clientWidth / 1400;
+        scene.style.height = (760 * s) + 'px';
+        scene.style.perspective = (1500 * s) + 'px';
+        room.style.transform = 'scale(' + s + ')';
+    }
+    fit();
+    window.addEventListener('resize', fit);
 
     /* ---------- 2D views ---------- */
+    const views = document.querySelectorAll('.ms-view');
     function showView(id) {
         const v = document.getElementById(id);
         if (!v) return;
-        scene.hidden = true; hint.hidden = true;
-        document.querySelectorAll('.shelf-view').forEach(s => s.hidden = s !== v);
+        wrap.hidden = true; if (piano) piano.hidden = true; if (mobile) mobile.hidden = true;
+        views.forEach(x => x.hidden = x !== v);
         if (id === 'view-records') fillCrate(false);
-        store.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function back() {
-        document.querySelectorAll('.shelf-view').forEach(s => s.hidden = true);
-        scene.hidden = false; hint.hidden = false;
-        store.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        views.forEach(x => x.hidden = true);
+        wrap.hidden = false; if (piano) piano.hidden = false; if (mobile) mobile.hidden = false;
+        fit();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
     document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', back));
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('.modal-overlay')) back(); });
 
-    /* ---------- record crate ---------- */
+    /* ---------- record crate (song recs) ---------- */
     const crate = document.getElementById('crate');
     const embed = document.getElementById('recEmbed');
     const now = document.getElementById('nowSpin');
-    const COLS = ['#c8553d', '#2e7d80', '#e0a93a', '#4a6fa5', '#8b5e83', '#6a994e', '#d98a3a', '#3d5a80'];
+    const COLS = ['#8c3b2c', '#2b6670', '#b7872a', '#3d5a80', '#6e4a6b', '#4f7a3c', '#a8632a', '#2f4a63'];
     let filled = false;
     function split(t) { const i = t.lastIndexOf(' - '); return i < 0 ? [t, ''] : [t.slice(0, i), t.slice(i + 3)]; }
     function play(song, btn) {
@@ -50,7 +50,7 @@
         embed.hidden = false;
         const p = split(song.title);
         now.innerHTML = 'Now spinning: <b>' + p[0] + '</b>' + (p[1] ? ' <span>' + p[1] + '</span>' : '');
-        crate.querySelectorAll('.sleeve').forEach(s => s.classList.toggle('on', s === btn));
+        crate.querySelectorAll('.ms-sleeve').forEach(s => s.classList.toggle('on', s === btn));
     }
     function fillCrate(force) {
         if (filled && !force) return;
@@ -61,13 +61,13 @@
         pick.forEach((s, i) => {
             const p = split(s.title);
             const b = document.createElement('button');
-            b.type = 'button'; b.className = 'sleeve';
+            b.type = 'button'; b.className = 'ms-sleeve';
             b.style.setProperty('--c', COLS[i % COLS.length]);
             b.innerHTML = '<span class="disc"></span><strong>' + p[0] + '</strong><em>' + p[1] + '</em>';
             b.addEventListener('click', () => play(s, b));
             crate.appendChild(b);
         });
-        const first = crate.querySelector('.sleeve');
+        const first = crate.querySelector('.ms-sleeve');
         if (first) play(pick[0], first);
     }
     document.getElementById('shuffleRecs').addEventListener('click', () => fillCrate(true));

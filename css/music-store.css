@@ -1,0 +1,145 @@
+/* ===================== Olivia's Music Store (full-bleed, static 3D room, painted props) ===================== */
+.ms-main { padding: 0 !important; max-width: none !important; margin: 0 !important; }
+.ms { position: relative; background: #0f0b08; color: #f3e6cc; --s: 1; }
+.ms img { display: block; }
+
+/* top overlay: back link + status */
+.ms-top { position: absolute; z-index: 30; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 24px; background: linear-gradient(rgba(10, 6, 3, 0.85), transparent); pointer-events: none; }
+.ms-top a, .ms-top span { pointer-events: auto; }
+.ms-top a { color: #f3e6cc; text-decoration: none; font-weight: 700; font-size: 14px; }
+.ms-top a:hover { color: #ffd58a; }
+.ms-open { padding: 4px 14px; border: 1px solid rgba(255, 213, 138, 0.7); border-radius: 999px; color: #ffd58a; font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+.ms-hint { position: absolute; z-index: 30; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 7px 18px; border-radius: 999px; background: rgba(10, 6, 3, 0.72); border: 1px solid rgba(255, 213, 138, 0.35); font-size: 13px; color: #f3e6cc; white-space: nowrap; pointer-events: none; }
+.ms-hint b { color: #ffd58a; }
+
+/* the room: set up by JS (perspective + scale), static, no mouse effects */
+.ms-scene { position: relative; width: 100%; height: 760px; overflow: hidden; perspective: 1500px; perspective-origin: 50% 46%; background: #0f0b08; }
+.ms-scene::after { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; mix-blend-mode: multiply; opacity: 0.5;
+  background:
+    radial-gradient(ellipse at 50% 52%, transparent 50%, rgba(20, 8, 0, 0.75) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='5'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.ms-room { position: absolute; left: 0; top: 0; width: 1400px; height: 760px; transform-origin: 0 0; transform-style: preserve-3d; }
+.ms-face { position: absolute; backface-visibility: hidden; }
+
+.ms-ceiling { left: 0; top: 0; width: 1400px; height: 720px; transform-origin: 50% 0; transform: rotateX(-90deg);
+  background:
+    radial-gradient(circle at 22% 30%, rgba(255, 225, 170, 0.9) 0 5px, transparent 6px), radial-gradient(circle at 50% 30%, rgba(255, 225, 170, 0.9) 0 5px, transparent 6px), radial-gradient(circle at 78% 30%, rgba(255, 225, 170, 0.9) 0 5px, transparent 6px),
+    radial-gradient(circle at 22% 62%, rgba(255, 225, 170, 0.9) 0 5px, transparent 6px), radial-gradient(circle at 50% 62%, rgba(255, 225, 170, 0.9) 0 5px, transparent 6px), radial-gradient(circle at 78% 62%, rgba(255, 225, 170, 0.9) 0 5px, transparent 6px),
+    repeating-linear-gradient(90deg, transparent 0 138px, rgba(120, 105, 90, 0.45) 138px 142px),
+    repeating-linear-gradient(0deg, transparent 0 118px, rgba(120, 105, 90, 0.35) 118px 121px), #0a0807; }
+.ms-floor { left: 0; bottom: 0; width: 1400px; height: 720px; transform-origin: 50% 100%; transform: rotateX(90deg); background: radial-gradient(ellipse at 50% 55%, #2a211b, #130e0b 75%); box-shadow: inset 0 0 160px #000; }
+.ms-wallL, .ms-wallR, .ms-back {
+  background-color: #a8743a;
+  background-image: repeating-linear-gradient(90deg, #cf9a52 0 30px, #7c5226 30px 34px);
+}
+.ms-back { left: 0; top: 0; width: 1400px; height: 760px; transform: translateZ(-720px); box-shadow: inset 0 0 200px rgba(20, 8, 0, 0.85); }
+.ms-back::before, .ms-wallL::before, .ms-wallR::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0.55), transparent 32%, transparent 62%, rgba(0, 0, 0, 0.5)); }
+.ms-wallL { left: 0; top: 0; width: 720px; height: 760px; transform-origin: 0 50%; transform: rotateY(90deg); box-shadow: inset 0 0 160px rgba(20, 8, 0, 0.8); }
+.ms-wallR { right: 0; top: 0; width: 720px; height: 760px; transform-origin: 100% 50%; transform: rotateY(-90deg); box-shadow: inset 0 0 160px rgba(20, 8, 0, 0.8); }
+.ms-accent { position: absolute; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, transparent, #ffb347 20%, #ffb347 80%, transparent); box-shadow: 0 0 18px 3px rgba(255, 170, 60, 0.55); }
+
+/* back wall dressing */
+.ms-neon { position: absolute; left: 0; right: 0; top: 54px; text-align: center; font: 800 78px var(--serif); letter-spacing: 0.01em; color: #fff7e6; text-shadow: 0 0 6px #fff, 0 0 18px #ffd99a, 0 0 44px #ff9d2e, 0 0 80px rgba(255, 140, 30, 0.7); }
+.ms-neon small { display: block; margin-top: -4px; font: 600 15px var(--sans); letter-spacing: 0.7em; text-indent: 0.7em; color: #ffd99a; text-shadow: 0 0 10px rgba(255, 170, 60, 0.8); text-transform: uppercase; }
+.ms-frame { position: absolute; top: 240px; padding: 14px; background: #1c130d; border: 4px solid #3b2a1b; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6), inset 0 0 0 2px #6b4c2b; }
+.ms-frame img { width: 170px; height: auto; }
+.ms-frame.fl { left: 120px; } .ms-frame.fr { right: 120px; }
+
+/* shared prop + tag styling */
+.ms-prop { position: absolute; display: block; }
+.ms-prop img { width: 100%; height: auto; filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.55)); }
+.ms-tag { position: relative; display: block; margin: 8px auto 0; padding: 6px 14px 6px 22px; width: max-content; background: #dcc093; color: #2b1a0e; border: 1px solid #8d6b3c; border-radius: 2px 8px 8px 2px; font: 600 13px/1.25 var(--serif); text-align: left; box-shadow: 0 5px 8px rgba(0, 0, 0, 0.5); white-space: nowrap; }
+.ms-tag::before { content: ""; position: absolute; left: 7px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #2b1a0e; box-shadow: inset 0 0 0 1px #8d6b3c; }
+.ms-tag b { display: block; } .ms-tag i { display: block; font-style: normal; color: #7a4d1c; font-weight: 700; }
+
+/* left wall: instruments hung on the wall */
+.ms-sign { position: absolute; left: 44px; top: 38px; padding: 10px 22px; background: linear-gradient(#e8c98e, #c9a05a); color: #2b1a0e; border: 2px solid #5e4120; box-shadow: 0 8px 14px rgba(0, 0, 0, 0.55); font: 800 26px var(--serif); letter-spacing: 0.08em; text-transform: uppercase; }
+.ms-sign small { display: block; margin-top: 2px; font: 600 11px var(--sans); letter-spacing: 0.2em; color: #5e4120; }
+.ms-hang { position: absolute; top: 150px; }
+.ms-hang::before { content: ""; position: absolute; top: -18px; left: 50%; width: 2px; height: 22px; background: #d9b97a; }
+.ms-hang .ms-tag { margin-top: 12px; }
+
+/* right wall: vintage shelves */
+.ms-shelf { position: absolute; left: 36px; right: 36px; height: 14px; background: linear-gradient(#5e3d1d, #3b2412); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.6), 0 -2px 0 #8a5d2b; }
+.ms-sleeves { position: absolute; left: 50px; display: flex; align-items: flex-end; gap: 4px; }
+.ms-sleeves i { width: 34px; border: 2px solid rgba(20, 10, 0, 0.85); border-radius: 2px; background: var(--c); box-shadow: inset -6px 0 10px rgba(0, 0, 0, 0.25); }
+
+/* walls are buttons to step up to */
+.ms-go { position: absolute; inset: 0; z-index: 5; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 34px; font-family: var(--sans); transition: background 0.3s, box-shadow 0.3s; }
+.ms-go span { padding: 12px 26px; border-radius: 999px; background: rgba(15, 9, 4, 0.82); border: 1px solid #ffd58a; color: #ffd58a; font-weight: 700; font-size: 17px; letter-spacing: 0.06em; box-shadow: 0 0 22px rgba(255, 170, 60, 0.35); transition: transform 0.25s, background 0.25s, color 0.25s; }
+.ms-go:hover { background: rgba(255, 200, 110, 0.1); box-shadow: inset 0 0 0 4px rgba(255, 190, 90, 0.8), inset 0 0 90px rgba(255, 170, 60, 0.3); }
+.ms-go:hover span { transform: translateY(-6px) scale(1.05); background: #ffd58a; color: #2b1a0e; }
+
+/* stage */
+.ms-stage-top { position: absolute; left: 330px; top: 704px; width: 740px; height: 450px; transform-origin: 50% 0; transform: translateZ(-190px) rotateX(-90deg); background: repeating-linear-gradient(90deg, #d8b27a 0 62px, #b88e56 62px 65px); box-shadow: inset 0 0 90px rgba(120, 60, 0, 0.55), 0 0 90px 10px rgba(255, 150, 40, 0.4); }
+.ms-stage-f { position: absolute; background: linear-gradient(#5a3b20, #2e1c0e); box-shadow: 0 0 46px 8px rgba(255, 150, 40, 0.55); }
+.ms-stage-f::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #ffb347; box-shadow: 0 0 14px 3px rgba(255, 170, 60, 0.9); }
+.ms-stage-f.front { left: 330px; top: 704px; width: 740px; height: 56px; transform: translateZ(-190px); }
+.ms-stage-f.sl { left: 330px; top: 704px; width: 450px; height: 56px; transform-origin: 0 50%; transform: translateZ(-190px) rotateY(90deg); }
+.ms-stage-f.sr { left: 1070px; top: 704px; width: 450px; height: 56px; transform-origin: 0 50%; transform: translateZ(-190px) rotateY(90deg); }
+.ms-beam { position: absolute; top: 0; width: 280px; height: 700px; clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); background: linear-gradient(rgba(255, 224, 170, 0.22), rgba(255, 224, 170, 0.01)); pointer-events: none; }
+@keyframes msBeam { 50% { opacity: 0.6; } }
+
+.ms-stand { transform-style: preserve-3d; position: absolute; left: 0; display: block; background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--sans); transform: translate3d(var(--x), 0, var(--z)); transition: transform 0.3s; }
+.ms-stand img { width: var(--w); height: auto; filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.6)); transition: filter 0.3s; }
+.ms-stand:hover, .ms-stand:focus-visible { transform: translate3d(var(--x), -10px, calc(var(--z) + 40px)); }
+.ms-stand:hover img, .ms-stand:focus-visible img { filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 16px rgba(255, 200, 120, 0.7)); }
+.ms-stand .ms-tag { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); margin: 0; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.ms-stand:hover .ms-tag, .ms-stand:focus-visible .ms-tag { opacity: 1; }
+.ms-best { position: absolute; left: 50%; top: -34px; transform: translate3d(-50%, 0, 3px); z-index: 3; padding: 6px 18px; background: linear-gradient(#8a1f24, #5e1216); color: #ffe9b8; border: 1px solid #d9a85a; box-shadow: 0 0 0 3px #3a0a0d, 0 8px 14px rgba(0, 0, 0, 0.6); font: 700 12px var(--sans); letter-spacing: 0.26em; text-transform: uppercase; white-space: nowrap; }
+
+/* piano corner */
+.ms-piano { padding: 26px 24px 34px; background: linear-gradient(#0f0b08, #1d130c); border-top: 1px solid rgba(255, 213, 138, 0.2); }
+.ms-piano .try-piano { background: transparent; padding: 0; }
+
+/* 2D shelf views */
+.ms-view { padding: 70px 5vw 46px; min-height: 80vh; background: radial-gradient(ellipse at 50% 0, rgba(255, 170, 60, 0.18), transparent 60%), repeating-linear-gradient(90deg, #2c1d12 0 30px, #1d130b 30px 34px); animation: msZoom 0.5s ease; }
+.ms-view[hidden] { display: none; }
+@keyframes msZoom { from { opacity: 0; transform: scale(1.06); } }
+.ms-vhead { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-bottom: 26px; }
+.ms-vhead h2 { margin: 0; font: 800 40px var(--serif); color: #fff1d0; }
+.ms-vhead h2 em { display: block; margin-top: 4px; font: 600 12px var(--sans); letter-spacing: 0.24em; text-transform: uppercase; color: #ffd58a; }
+.ms-back-btn { padding: 10px 20px; border: 1px solid #ffd58a; border-radius: 999px; background: rgba(15, 9, 4, 0.7); color: #ffd58a; font: 700 14px var(--sans); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.ms-back-btn:hover { background: #ffd58a; color: #2b1a0e; }
+.ms-label { margin: 30px 0 4px; font: 700 12px var(--sans); letter-spacing: 0.26em; text-transform: uppercase; color: #ffd58a; }
+.ms-row { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-around; gap: 34px; padding: 26px 20px 22px; border-bottom: 16px solid #6b4423; box-shadow: 0 14px 24px -6px rgba(255, 150, 40, 0.35), 0 12px 0 -4px #1a0f07; }
+.ms-row.pegs { padding-top: 40px; background: rgba(255, 255, 255, 0.03); }
+.ms-it { position: relative; display: flex; flex-direction: column; align-items: center; background: none; border: 0; cursor: pointer; color: inherit; font-family: var(--sans); transition: transform 0.3s; }
+.ms-it img { width: var(--w, 140px); height: auto; filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.6)); transition: filter 0.3s; }
+.ms-it:hover { transform: translateY(-6px); }
+.ms-it:hover img { filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 14px rgba(255, 200, 120, 0.65)); }
+.ms-it.hung::before { content: ""; position: absolute; top: -26px; left: 50%; width: 2px; height: 28px; background: #d9b97a; }
+.ms-best-row { align-items: center; }
+.ms-note { flex: 1; min-width: 240px; max-width: 460px; margin: 0; padding: 20px 24px; background: #dcc093; color: #2b1a0e; border: 1px solid #8d6b3c; box-shadow: 0 10px 18px rgba(0, 0, 0, 0.5); line-height: 1.6; font-family: var(--serif); }
+.ms-note b { color: #8a1f24; }
+.ms-it .ms-best { top: -26px; transform: translateX(-50%); }
+
+.ms-vintage { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-around; gap: 24px; margin-bottom: 30px; padding: 24px 20px 18px; border-bottom: 14px solid #6b4423; box-shadow: 0 12px 24px -8px rgba(255, 150, 40, 0.3); }
+.ms-vintage img { width: var(--w); height: auto; filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.6)); }
+.ms-rec { display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; align-items: start; }
+.ms-crate { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 14px; padding: 20px; background: #3b2412; border: 3px solid #1a0f07; border-radius: 6px; box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6); }
+.ms-sleeve { position: relative; aspect-ratio: 1; padding: 11px; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; background: var(--c); border: 2px solid rgba(15, 8, 2, 0.9); border-radius: 2px; color: #fff6dc; cursor: pointer; font-family: var(--sans); overflow: hidden; transition: transform 0.25s; box-shadow: 0 6px 10px rgba(0, 0, 0, 0.5); }
+.ms-sleeve::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 45%, rgba(0, 0, 0, 0.28)); }
+.ms-sleeve .disc { position: absolute; top: 9px; right: 9px; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(#d9532e 0 26%, #17171c 28%); border: 1px solid rgba(255, 255, 255, 0.2); }
+.ms-sleeve strong { position: relative; font: 700 13px/1.2 var(--serif); }
+.ms-sleeve em { position: relative; font-style: normal; font-size: 11px; opacity: 0.85; }
+.ms-sleeve:hover { transform: translateY(-8px); }
+.ms-sleeve.on { outline: 3px solid #ffd58a; transform: translateY(-8px); }
+.ms-spin { padding: 22px; background: #dcc093; color: #2b1a0e; border: 1px solid #8d6b3c; box-shadow: 0 14px 26px rgba(0, 0, 0, 0.55); font-family: var(--serif); }
+.ms-spin img { width: 100%; max-width: 250px; margin: 0 auto 10px; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.4)); }
+.ms-spin .now { margin: 0 0 12px; font-size: 16px; line-height: 1.4; } .ms-spin .now span { color: #7a4d1c; }
+.ms-spin iframe { border-radius: 12px; margin-bottom: 12px; }
+.ms-shuffle { padding: 9px 18px; border: 1px solid #2b1a0e; border-radius: 999px; background: transparent; color: #2b1a0e; font: 700 13px var(--sans); cursor: pointer; }
+.ms-shuffle:hover { background: #2b1a0e; color: #ffd58a; }
+
+/* phones: no 3D room, just the doors */
+.ms-mobile { box-sizing: border-box; display: none; padding: 80px 22px 40px; background: radial-gradient(ellipse at 50% 0, rgba(255, 170, 60, 0.22), transparent 60%), #140d08; text-align: center; }
+.ms-mobile h1 { margin: 0 0 6px; font: 800 clamp(26px, 8vw, 38px) var(--serif); color: #fff1d0; text-shadow: 0 0 20px rgba(255, 150, 40, 0.6); }
+.ms-mobile p { margin: 0 0 22px; color: #e8d5a8; }
+.ms-mobile button { display: block; width: 100%; max-width: 380px; margin: 0 auto 14px; padding: 18px; border: 1px solid #ffd58a; border-radius: 12px; background: rgba(15, 9, 4, 0.75); color: #ffd58a; font: 700 18px var(--serif); cursor: pointer; }
+@media (max-width: 800px) {
+  .ms-scene, .ms-hint { display: none; }
+  .ms-mobile { display: block; }
+  .ms-rec { grid-template-columns: 1fr; }
+  .ms-view { padding-top: 78px; }
+}
