@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The music room | Olivia's Coffeehouse</title>
+    <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green";</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css?v=15">
+</head>
+<body>
+<div class="awning"></div>
+<header class="topbar">
+  <a class="brand" href="../index.html">Olivia's Coffeehouse</a>
+  <nav>
+    <a href="../index.html#starters">Starters</a>
+    <a href="../index.html#mains">Mains</a>
+    <a href="../index.html#sides">Sides</a>
+    <a href="../index.html#specials">Specials</a>
+    <a href="../index.html#wall">On the wall</a>
+    <a href="../pages/order-history.html">Order history</a>
+    <a href="../index.html#find-us">Takeaway</a>
+    <button class="cart-btn" id="cartBtn" aria-label="Your order"><i class="fas fa-shopping-basket"></i><span id="cartCount">0</span></button>
+  </nav>
+</header>
+
+<main class="page wide">
+  <a class="back-link" href="order-history.html#addons"><i class="fas fa-arrow-left"></i> Back to the add-ons</a>
+
+  <section class="music-room">
+    <h1><i class="fas fa-music"></i> The music room</h1>
+    <p class="music-intro">Add-on: live music. Every instrument here is a different blend, with its own story. Tap one to see how long it's been brewing, how I picked it up and what it taught me.</p>
+    <div class="inst-grid">
+      <button class="inst" type="button" data-inst="piano">
+        <span class="emoji">🎹</span>
+        <strong>Piano</strong>
+        <span class="line">ATCL Diploma, Level 4. Now I teach it too.</span>
+        <b>tap to open</b>
+      </button>
+      <button class="inst" type="button" data-inst="violin">
+        <span class="emoji">🎻</span>
+        <strong>Violin</strong>
+        <span class="line">Strings Ensemble violinist at St Joseph's, 2023.</span>
+        <b>tap to open</b>
+      </button>
+      <button class="inst" type="button" data-inst="vocals">
+        <span class="emoji">🎤</span>
+        <strong>Vocals &amp; choir</strong>
+        <span class="line">Triple gold: Busan, Bali and the World Virtual Choir Festival.</span>
+        <b>tap to open</b>
+      </button>
+      <button class="inst" type="button" data-inst="worship">
+        <span class="emoji">🙌</span>
+        <strong>Worship band</strong>
+        <span class="line">Playing and leading worship at church.</span>
+        <b>tap to open</b>
+      </button>
+    </div>
+    <p class="music-note"><mark class="todo">[Optional: anything else you play, e.g. guitar or ukulele, and I'll add a card.]</mark></p>
+  </section>
+</main>
+
+<template id="tpl-piano" data-title="Piano" data-emoji="🎹">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[Who taught you, how you got into it, a small moment you remember.]</mark> Today I teach piano and vocals at Dalkeith Road School of Music.</p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value, e.g. patience, practising when no one is watching.]</mark></p></div>
+  </div>
+</template>
+<template id="tpl-violin" data-title="Violin" data-emoji="🎻">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up and who with.]</mark> I played in the school Strings Ensemble in 2023.</p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[e.g. listening to the people next to you.]</mark></p></div>
+  </div>
+</template>
+<template id="tpl-vocals" data-title="Vocals &amp; choir" data-emoji="🎤">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p>Choir took me to gold at the World Virtual Choir Festival (2020), Busan (2021) and Bali (2022). <mark class="todo">[How you got started singing.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[e.g. blending your voice with others.]</mark></p></div>
+  </div>
+</template>
+<template id="tpl-worship" data-title="Worship band" data-emoji="🙌">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year you joined the worship band]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[Which instrument(s) you play in the band, when you started leading worship, and what a Sunday looks like.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[e.g. music is for serving others, not performing.]</mark></p></div>
+  </div>
+</template>
+
+<script src="../js/cart.js?v=15"></script>
+<script src="../js/music.js?v=15"></script>
+</body>
+</html>

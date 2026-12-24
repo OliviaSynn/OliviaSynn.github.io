@@ -892,3 +892,31 @@ mark.todo { background: #ffe58a; color: var(--ink); padding: 0 4px; border-radiu
 .bag .links a.primary { background: #3f8a4f; border-color: #3f8a4f; color: white; }
 .bag .links a.primary:hover { background: #2f6e3d; border-color: #2f6e3d; }
 .bag .open-sign { margin: 20px auto 0; font-size: 13px; font-weight: 700; color: #b5620b; letter-spacing: 0.04em; }
+
+/* Music room */
+.music-room h1 { font-family: var(--serif); font-size: 44px; margin: 0 0 8px; }
+.music-room h1 i { color: #f2c15a; margin-right: 12px; font-size: 34px; }
+.music-intro { max-width: 640px; margin: 0 0 26px; line-height: 1.6; opacity: 0.95; }
+.inst-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+.inst {
+  display: flex; flex-direction: column; gap: 6px; text-align: left;
+  padding: 24px; border: 0; border-radius: 20px; cursor: pointer;
+  background: var(--paper); color: var(--ink); font-family: var(--sans);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.inst:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28); }
+.inst .emoji { font-size: 40px; line-height: 1; }
+.inst strong { font-family: var(--serif); font-size: 24px; }
+.inst .line { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+.inst b { align-self: flex-start; margin-top: 8px; padding: 3px 12px; border-radius: 999px; background: #f2c15a; font-size: 12px; }
+.music-note { margin-top: 22px; font-size: 14px; }
+.emoji-h { margin-right: 12px; }
+.inst-facts .fact { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px dashed var(--ink-soft); }
+.inst-facts .fact:last-child { border-bottom: 0; margin-bottom: 0; }
+.inst-facts h4 { margin: 0 0 4px; font-family: var(--sans); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #b5620b; }
+.inst-facts p { margin: 0; font-size: 16px; line-height: 1.6; }
+
+/* keep the nav tidy now that it has seven links */
+@media (max-width: 1280px) { .topbar nav { gap: 10px 18px; } .topbar nav a { font-size: 13px; letter-spacing: 0.05em; } }
+@media (max-width: 1080px) { .topbar { flex-wrap: wrap; gap: 8px; } }
