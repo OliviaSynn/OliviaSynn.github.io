@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/styles.css?v=15">
+    <link rel="stylesheet" href="../css/styles.css?v=18">
 </head>
 <body>
 <div class="awning"></div>
@@ -29,36 +29,123 @@
 <main class="page wide">
   <a class="back-link" href="../index.html"><i class="fas fa-arrow-left"></i> Back to the menu</a>
 
-  <div class="receipt-window">
-    <div class="receipt-bar"><span>Order history - Notepad</span><span>&#8211; &#9633; &times;</span></div>
-    <div class="receipt-menu">File&nbsp;&nbsp;Edit&nbsp;&nbsp;Format&nbsp;&nbsp;View&nbsp;&nbsp;Help</div>
-    <div class="receipt-body">
-      <p class="center">Olivia's Coffeehouse :D</p><p class="stars"></p>
-      <p class="center">Order History (my experience)</p><p class="stars"></p>
-      <table class="history">
-        <thead><tr><th>Year</th><th>Item(s)</th><th>Served at</th><th>Duration</th></tr></thead>
-        <tbody>
-          <tr><td>2024</td><td>Events Coordinator</td><td>Malaysia Cultural Society, UWA</td><td>Jul 2024 - May 2026</td></tr>
-          <tr><td>2024</td><td>Piano, vocal &amp; academic tutor</td><td>Dalkeith Road School of Music</td><td>Aug 2024 - now</td></tr>
-          <tr><td>2024</td><td>Youth Leader</td><td>Kingsway Methodist Church</td><td>Sep 2024 - now</td></tr>
-          <tr><td>2025</td><td>Digital Health Content Intern</td><td>Fiona Stanley Hospital, SMHS</td><td>Jul - Oct 2025</td></tr>
-          <tr><td>2026</td><td>WIL Intern, ESG NLP Pipeline</td><td>UWA Business School</td><td>Feb - May 2026</td></tr>
-          <tr><td>2026</td><td>Pen-Testing Challenge (1st place)</td><td>UWA, team of 5</td><td>2026</td></tr>
-          <tr><td>2026</td><td>HiRo Wellbeing Platform</td><td>Client project, UWA</td><td>2026</td></tr>
-          <tr><td>2026</td><td>Software &amp; Web Development Intern</td><td>Tenaga Kenari Sdn Bhd</td><td>Dec 2026 - now</td></tr>
-        </tbody>
-      </table>
-      <dl class="totals">
-        <dt>Total Orders</dt><dd>8</dd>
-        <dt>Total Payment</dt><dd>a lot of coffee</dd>
-        <dt>Next Order</dt><dd>Graduate role, Jul 2027</dd>
-      </dl>
-      <p>Thank you for dining with us.</p>
-      <p>Sincerely from us<br>Olivia's Coffeehouse :D</p>
+  <section class="tracking">
+    <div class="track-list">
+      <div class="track-head">
+        <h1><i class="fas fa-clock-rotate-left"></i> Order history</h1>
+        <span class="status-pill">In progress</span>
+      </div>
+      <p class="track-sub">My experience, tracked from first order to the next one. <span class="hint-d">Hover a step for the details.</span><span class="hint-m">Tap a step for the details.</span></p>
+      <ol class="steps">
+        <li class="step done" tabindex="0" data-badge="Served">
+          <span class="when">Jul 2024</span>
+          <span class="node"><i class="fas fa-check"></i></span>
+          <div class="txt"><h3>Events Coordinator</h3><p>Malaysia Cultural Society, UWA</p></div>
+          <div class="detail">
+            <div class="d-sum"><div><span>Served at</span><b>Malaysia Cultural Society, UWA</b></div><div><span>Duration</span><b>Jul 2024 – May 2026</b></div><div><span>Order type</span><b>Leadership</b></div></div>
+            <h5>What I did</h5><ul><li>Led the team behind 3 cultural events with hundreds of attendees.</li></ul>
+            <div class="d-chips"><span>Leadership</span><span>Event planning</span><span>Teamwork</span></div>
+          </div>
+        </li>
+        <li class="step now" tabindex="0" data-badge="On shift now">
+          <span class="when">Aug 2024</span>
+          <span class="node"><i class="fas fa-bolt"></i></span>
+          <div class="txt"><h3>Piano, vocal &amp; academic tutor</h3><p>Dalkeith Road School of Music</p></div>
+          <div class="detail">
+            <div class="d-sum"><div><span>Served at</span><b>Dalkeith Road School of Music</b></div><div><span>Duration</span><b>Aug 2024 – now</b></div><div><span>Customers</span><b>16 students</b></div></div>
+            <h5>What I did</h5><ul><li>Teaching piano and vocals, plus maths, science and coding.</li></ul>
+            <div class="d-chips"><span>Piano</span><span>Vocals</span><span>Maths</span><span>Science</span><span>Coding</span></div>
+          </div>
+        </li>
+        <li class="step now" tabindex="0" data-badge="On shift now">
+          <span class="when">Sep 2024</span>
+          <span class="node"><i class="fas fa-bolt"></i></span>
+          <div class="txt"><h3>Youth Leader</h3><p>Kingsway Methodist Church</p></div>
+          <div class="detail">
+            <div class="d-sum"><div><span>Served at</span><b>Kingsway Methodist Church</b></div><div><span>Duration</span><b>Sep 2024 – now</b></div><div><span>Customers</span><b>16–20 teens a week</b></div></div>
+            <h5>What I did</h5><ul><li>Teaching and planning the weekly activities.</li><li>Emceed the Mid-Autumn Festival in 2026.</li></ul>
+            <div class="d-chips"><span>Teaching</span><span>Planning</span><span>Emceeing</span></div>
+          </div>
+        </li>
+        <li class="step done" tabindex="0" data-badge="Served">
+          <span class="when">Jul 2025</span>
+          <span class="node"><i class="fas fa-check"></i></span>
+          <div class="txt"><h3>Digital Health Content Intern</h3><p>Fiona Stanley Hospital, SMHS</p></div>
+          <div class="detail">
+            <div class="d-sum"><div><span>Served at</span><b>Fiona Stanley Hospital, SMHS</b></div><div><span>Duration</span><b>Jul – Oct 2025</b></div></div>
+            <h5>What I did</h5><ul><li>AI governance research.</li><li>Infographics and videos on AI governance, bias and privacy by design, approved for staff education.</li></ul>
+            <div class="d-chips"><span>AI governance</span><span>Bias</span><span>Privacy by design</span></div>
+          </div>
+        </li>
+        <li class="step done" tabindex="0" data-badge="Served">
+          <span class="when">Feb 2026</span>
+          <span class="node"><i class="fas fa-check"></i></span>
+          <div class="txt"><h3>WIL Intern, ESG NLP Pipeline</h3><p>UWA Business School</p></div>
+          <div class="detail">
+            <div class="d-sum"><div><span>Served at</span><b>UWA Business School</b></div><div><span>Duration</span><b>Feb – May 2026</b></div></div>
+            <h5>What I did</h5><ul><li>Built a Python pipeline filtering ESG statements from 300+ reports by 10 ASX companies.</li><li>Compared BERT and Llama 3.3 on specificity and sentiment.</li></ul>
+            <div class="d-chips"><span>Python</span><span>NLP</span><span>BERT</span><span>Llama 3.3</span></div>
+          </div>
+        </li>
+        <li class="step done" tabindex="0" data-badge="Chef's pick">
+          <span class="when">2026</span>
+          <span class="node"><i class="fas fa-check"></i></span>
+          <div class="txt"><h3>Pen-Testing Challenge (1st place)</h3><p>UWA, team of 5</p></div>
+          <div class="detail">
+            <div class="d-sum"><div><span>Served at</span><b>UWA, team of 5</b></div><div><span>Result</span><b>1st place</b></div></div>
+            <h5>What I did</h5><ul><li>Built a vulnerable server with a full attack path.</li><li>Solved 25+ web, network, crypto and AI prompt-injection challenges.</li></ul>
+            <div class="d-chips"><span>Kali Linux</span><span>Web</span><span>Network</span><span>Crypto</span><span>Prompt injection</span></div>
+          </div>
+        </li>
+        <li class="step done" tabindex="0" data-badge="Client approved">
+          <span class="when">2026</span>
+          <span class="node"><i class="fas fa-check"></i></span>
+          <div class="txt"><h3>HiRo Wellbeing Platform</h3><p>Client project, UWA</p></div>
+          <div class="detail">
+            <div class="d-sum"><div><span>Served at</span><b>Client project, UWA</b></div><div><span>Status</span><b>Being piloted in a school</b></div></div>
+            <h5>What I did</h5><ul><li>Role-restricted review actions with full audit logging.</li><li>Wrote the OWASP-based threat model that scoped the client's penetration test.</li></ul>
+            <div class="d-chips"><span>OWASP</span><span>Audit logging</span><span>Access control</span><span>Threat modelling</span></div>
+          </div>
+        </li>
+        <li class="step now" tabindex="0" data-badge="On shift now">
+          <span class="when">Dec 2026</span>
+          <span class="node"><i class="fas fa-bolt"></i></span>
+          <div class="txt"><h3>Software &amp; Web Development Intern</h3><p>Tenaga Kenari Sdn Bhd</p></div>
+          <div class="detail">
+            <div class="d-sum"><div><span>Served at</span><b>Tenaga Kenari Sdn Bhd</b></div><div><span>Duration</span><b>Dec 2026 – now</b></div></div>
+            <h5>What I did</h5><ul><li>Rebuilding a switchboard manufacturer's website in PHP and MySQL with a secure quote form.</li><li>Reporting risks on the live site.</li></ul>
+            <div class="d-chips"><span>PHP</span><span>MySQL</span><span>Secure forms</span></div>
+          </div>
+        </li>
+        <li class="step next" tabindex="0" data-badge="Next order">
+          <span class="when">Jul 2027</span>
+          <span class="node"></span>
+          <div class="txt"><h3>Graduate role</h3><p>Cyber security, technology risk or data</p></div>
+          <div class="detail">
+            <div class="d-sum"><div><span>Table for</span><b>One, please</b></div><div><span>Where</span><b>Perth, WA</b></div><div><span>Ready from</span><b>Jul 2027</b></div></div>
+            <h5>What I did</h5><ul><li>Open to cyber security, technology risk and data roles.</li></ul>
+            <div class="d-chips"><span>Cyber security</span><span>Technology risk</span><span>Data</span></div>
+          </div>
+        </li>
+      </ol>
     </div>
-  </div>
 
-    <section class="addons-shelf" id="addons">
+    <aside class="track-panel" id="trackPanel" aria-live="polite">
+      <div class="panel-default">
+        <div class="p-head"><span class="p-icon"><i class="fas fa-receipt"></i></span><h2>Order summary</h2></div>
+        <div class="d-sum big">
+          <div><span>Total orders</span><b>8</b></div>
+          <div><span>Discount</span><b>Student price</b></div>
+          <div><span>Delivery</span><b>Perth, WA</b></div>
+          <div class="total"><span>Total payment</span><b>a lot of coffee</b></div>
+        </div>
+        <p class="p-note"><i class="fas fa-hand-pointer"></i> Hover over a step on the left to see what was served.</p>
+      </div>
+      <div class="panel-live" hidden></div>
+    </aside>
+  </section>
+
+  <section class="addons-shelf" id="addons">
     <h2>Add-ons <em>extras to order</em></h2>
     <p>Fancy something with your meal?</p>
     <div class="addon-grid">
@@ -77,56 +164,9 @@
     </div>
   </section>
 
-  <section id="journey" class="journey">
-    <h2>Prefer a timeline? <em>same orders, scrollable</em></h2>
-
-    <div class="timeline" id="timeline">
-      <article class="tl-item">
-        <div class="card"><span class="when">Jul 2024</span><h4>Started at UWA</h4><p>Bachelor of Science (Cybersecurity), expected July 2027.</p></div>
-        <div class="axis"><span class="year">2024</span></div>
-      </article>
-      <article class="tl-item">
-        <div class="card"><span class="when">Jul 2024 &ndash; May 2026</span><h4>Events Coordinator</h4><p>Malaysia Cultural Society. Led the team behind 3 cultural events with hundreds of attendees.</p></div>
-        <div class="axis"><span class="year">2024</span></div>
-      </article>
-      <article class="tl-item">
-        <div class="card"><span class="when">Aug 2024 &ndash; now</span><h4>Piano, vocal &amp; academic tutor</h4><p>Teaching piano and vocals to 16 students, plus maths, science and coding.</p></div>
-        <div class="axis"><span class="year">2024</span></div>
-      </article>
-      <article class="tl-item">
-        <div class="card"><span class="when">Sep 2024 &ndash; now</span><h4>Youth Leader</h4><p>Kingsway Methodist Church. Leading 16&ndash;20 teens each week.</p></div>
-        <div class="axis"><span class="year">2024</span></div>
-      </article>
-      <article class="tl-item">
-        <div class="card"><span class="when">Jul &ndash; Oct 2025</span><h4>Digital Health Content Intern</h4><p>Fiona Stanley Hospital. AI governance research and staff education resources.</p></div>
-        <div class="axis"><span class="year">2025</span></div>
-      </article>
-      <article class="tl-item">
-        <div class="card"><span class="when">Feb &ndash; May 2026</span><h4>WIL Intern, ESG NLP</h4><p>UWA Business School. Built the ESG pipeline and compared BERT with Llama 3.3.</p></div>
-        <div class="axis"><span class="year">2026</span></div>
-      </article>
-      <article class="tl-item">
-        <div class="card"><span class="when">2026</span><h4>1st place, pen-testing</h4><p>Team of 5 won the unit's capture-the-flag challenge.</p></div>
-        <div class="axis"><span class="year">2026</span></div>
-      </article>
-      <article class="tl-item">
-        <div class="card"><span class="when">Dec 2026 &ndash; now</span><h4>Web Development Intern</h4><p>Tenaga Kenari. Secure PHP and MySQL website rebuild.</p></div>
-        <div class="axis"><span class="year">2026</span></div>
-      </article>
-      <article class="tl-item future">
-        <div class="card"><span class="when">Jul 2027</span><h4>Graduate role?</h4><p>Open to cyber security, technology risk and data roles. Table for one, please.</p></div>
-        <div class="axis"><span class="year">2027</span></div>
-      </article>
-    </div>
-
-    <div class="tl-controls">
-      <button id="tlPrev" aria-label="Earlier">&lsaquo;</button>
-      <button id="tlNext" aria-label="Later">&rsaquo;</button>
-    </div>
-  </section>
 </main>
-<script src="../js/cart.js?v=15"></script>
-<script src="../js/cafe.js?v=15"></script>
-<script>document.querySelectorAll('.stars').forEach(function (p) { p.textContent = '*'.repeat(60); });</script>
+<script src="../js/cart.js?v=18"></script>
+<script src="../js/cafe.js?v=18"></script>
+<script src="../js/history.js?v=18"></script>
 </body>
 </html>
