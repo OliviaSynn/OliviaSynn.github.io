@@ -1018,3 +1018,6 @@ mark.todo { background: #ffe58a; color: var(--ink); padding: 0 4px; border-radiu
 .panel-live .badge-s { margin-left: 0; order: 3; }
 .panel-live .p-head > div { flex: 1 1 calc(100% - 64px); }
 .panel-live .badge-s { margin-left: 58px; margin-top: -4px; }
+
+.track-head h1 em { display: block; margin-top: 2px; font-family: var(--sans); font-style: normal; font-weight: 700; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #b5620b; }
+.next-hint { margin: 0 0 14px; font-size: 17px; font-family: var(--serif); font-style: italic; }

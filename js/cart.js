@@ -4,7 +4,7 @@
 //  - A refresh (or a brand new visit) starts a fresh order.
 //  - "Place order" only works once all four starters are in the order. It opens the receipt,
 //    which links to the order history. Anyone who skips ordering can still
-//    "see what people ordered in the past" (the order history).
+//    "see my work history (past orders)" (the order history).
 (function () {
     // Works from the home page and from /pages/ (finds the site root from this script's own URL)
     const ROOT = new URL('../', document.currentScript.src).href;
@@ -69,7 +69,7 @@
         const done = isComplete();
         let note;
         if (done) note = 'Everything is on your tray. Ready when you are!';
-        else if (order.length === 0) note = 'Your basket is empty. Add a starter from the menu, or see what people ordered in the past.';
+        else if (order.length === 0) note = 'Your basket is empty. Add a starter from the menu, or see my work history (past orders).';
         else note = 'Order all four starters to place your order (' + order.length + '/' + SLUGS.length + ').';
         drawer.innerHTML =
             '<div class="cart-head"><h3><i class="fas fa-shopping-basket"></i> Your order</h3>' +
@@ -83,7 +83,7 @@
             '<p class="cart-note">' + note + '</p>' +
             '<a class="place-order' + (done ? '' : ' disabled') + '" href="' + (done ? ROOT + 'pages/order.html' : '#') + '"' +
             (done ? '' : ' aria-disabled="true"') + '>Place order</a>' +
-            '<a class="cart-history" href="' + ROOT + 'pages/order-history.html"><i class="fas fa-clock-rotate-left"></i> See what people ordered in the past</a>';
+            '<a class="cart-history" href="' + ROOT + 'pages/order-history.html"><i class="fas fa-clock-rotate-left"></i> See my work history (past orders)</a>';
         drawer.querySelector('.cart-close').addEventListener('click', closeDrawer);
         drawer.querySelector('.place-order').addEventListener('click', e => { if (!isComplete()) e.preventDefault(); });
         drawer.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => {
@@ -221,7 +221,7 @@
             receipt.innerHTML = '<div class="receipt-window"><div class="receipt-body"><p class="center">Your tray isn\'t full yet.</p>' +
                 '<p>Still on the menu:</p>' +
                 missing.map(s => '<p>&bull; <a href="' + ROOT + 'index.html?open=' + s + '">' + ITEMS[s].name + '</a></p>').join('') +
-                '<p>Or <a href="order-history.html">see what people ordered in the past</a>.</p></div></div>';
+                '<p>Or <a href="order-history.html">see my work history (past orders)</a>.</p></div></div>';
         } else {
             localStorage.setItem('placed', '1');
             const total = order.reduce((n, s) => n + ITEMS[s].mins, 0);
@@ -240,7 +240,7 @@
                 '<dt>Total Change</dt><dd>1 smile :)</dd></dl>' +
                 '<p>Thank you for your order.</p><p>Sincerely from us<br>Olivia\'s Coffeehouse :D</p>' +
                 '</div></div>' +
-                '<div class="receipt-actions"><a class="place-order big" href="order-history.html">Check order history <i class="fas fa-arrow-right"></i></a>' +
+                '<div class="receipt-actions"><p class="next-hint">Your order is ready. Want to see who\'s been cooking?</p><a class="place-order big" href="order-history.html">Now see where I\'ve worked <i class="fas fa-arrow-right"></i></a>' +
                 '<a class="cart-history" href="../index.html">Back to the menu</a>' +
                 '<a class="cart-history" href="../index.html#find-us"><i class="fas fa-bag-shopping"></i> Takeaway: connect with me</a></div>';
             receipt.querySelectorAll('.stars').forEach(p => p.textContent = '*'.repeat(60));
