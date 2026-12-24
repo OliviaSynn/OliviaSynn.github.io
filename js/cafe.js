@@ -16,12 +16,9 @@ if (flavourLabel && cycleBtn) {
     cycleBtn.addEventListener('click', showFlavour);
 }
 
-// Announcement bar (home page): shown once per visit, dismissible
+// Announcement bar (home page): appears on every load or refresh; the x hides it until then
 const announce = document.getElementById('announce');
 if (announce) {
-    if (!sessionStorage.getItem('announceClosed')) announce.hidden = false;
-    announce.querySelector('button').addEventListener('click', () => {
-        announce.hidden = true;
-        sessionStorage.setItem('announceClosed', '1');
-    });
+    announce.hidden = false;
+    announce.querySelector('button').addEventListener('click', () => { announce.hidden = true; });
 }
