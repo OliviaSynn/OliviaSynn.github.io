@@ -15,3 +15,13 @@ if (flavourLabel && cycleBtn) {
     // script.js changes the theme first, then this runs
     cycleBtn.addEventListener('click', showFlavour);
 }
+
+// Announcement bar (home page): shown once per visit, dismissible
+const announce = document.getElementById('announce');
+if (announce) {
+    if (!sessionStorage.getItem('announceClosed')) announce.hidden = false;
+    announce.querySelector('button').addEventListener('click', () => {
+        announce.hidden = true;
+        sessionStorage.setItem('announceClosed', '1');
+    });
+}

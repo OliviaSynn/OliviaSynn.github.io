@@ -8,11 +8,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=20">
+    <link rel="stylesheet" href="css/styles.css?v=21">
 </head>
 <body>
 
 <div class="awning"></div>
+<div class="announce" id="announce" hidden>
+  <a href="pages/music-room.html"><span class="ping">NEW</span> Our <b>music store</b> is now open. Step inside <i class="fas fa-arrow-right"></i></a>
+  <button type="button" aria-label="Dismiss announcement">&times;</button>
+</div>
 
 <header class="topbar">
   <a class="brand" href="#top">Olivia's Coffeehouse</a>
@@ -198,6 +202,24 @@
     <a class="place-order big" href="pages/order-history.html">Check my order history <i class="fas fa-arrow-right"></i></a>
   </section>
 
+  <section id="stores" class="stores">
+    <h2>Visit our other stores <em>same coffeehouse, more to explore</em></h2>
+    <div class="shop-row">
+      <div class="shop soon" style="--awn:#3f8a4f">
+        <div class="shop-awning"></div>
+        <div class="shop-body"><span class="shop-emoji">&#127859;</span><strong>Olivia's Kitchen</strong><span>Behind the scenes of my projects, served as recipes.</span><b>opening soon</b></div>
+      </div>
+      <a class="shop" href="pages/music-room.html" style="--awn:#d9531e">
+        <div class="shop-awning"></div>
+        <div class="shop-body"><span class="shop-emoji">&#127928;</span><strong>Olivia's Music Store</strong><span>Piano, guitars, violin, drums and more. Try the piano!</span><b class="open">open now</b></div>
+      </a>
+      <div class="shop soon" style="--awn:#7a5aa8">
+        <div class="shop-awning"></div>
+        <div class="shop-body"><span class="shop-emoji">&#127869;</span><strong>Olivia's Table</strong><span>Faith, community, food and the things I love.</span><b>opening soon</b></div>
+      </div>
+    </div>
+  </section>
+
   <section id="find-us" class="takeaway">
     <div class="bag">
       <span class="bag-tag">Takeaway</span>
@@ -346,9 +368,9 @@
   </div>
 </template>
 
-<script src="js/songs.js?v=20"></script>
-<script src="js/cart.js?v=20"></script>
-<script src="js/script.js?v=20"></script>
-<script src="js/cafe.js?v=20"></script>
+<script src="js/songs.js?v=21"></script>
+<script src="js/cart.js?v=21"></script>
+<script src="js/script.js?v=21"></script>
+<script src="js/cafe.js?v=21"></script>
 </body>
 </html>

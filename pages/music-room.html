@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The music room | Olivia's Coffeehouse</title>
+    <title>The music store | Olivia's Coffeehouse</title>
     <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green";</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/styles.css?v=20">
+    <link rel="stylesheet" href="../css/styles.css?v=21">
 </head>
 <body>
 <div class="awning"></div>
@@ -27,53 +27,116 @@
 </header>
 
 <main class="page wide">
-  <a class="back-link" href="order-history.html#addons"><i class="fas fa-arrow-left"></i> Back to the add-ons</a>
+  <a class="back-link" href="../index.html#stores"><i class="fas fa-arrow-left"></i> Back to the coffeehouse</a>
 
-  <section class="music-room">
-    <h1><i class="fas fa-music"></i> The music room</h1>
-    <p class="music-intro">Add-on: live music. Every instrument here is a different blend, with its own story. Tap one to see how long it's been brewing, how I picked it up and what it taught me.</p>
-    <div class="inst-grid">
-      <button class="inst" type="button" data-inst="piano">
-        <span class="emoji">🎹</span>
-        <strong>Piano</strong>
-        <span class="line">ATCL Diploma, Level 4. Now I teach it too.</span>
-        <b>tap to open</b>
-      </button>
-      <button class="inst" type="button" data-inst="violin">
-        <span class="emoji">🎻</span>
-        <strong>Violin</strong>
-        <span class="line">Strings Ensemble violinist at St Joseph's, 2023.</span>
-        <b>tap to open</b>
-      </button>
-      <button class="inst" type="button" data-inst="vocals">
-        <span class="emoji">🎤</span>
-        <strong>Vocals &amp; choir</strong>
-        <span class="line">Triple gold: Busan, Bali and the World Virtual Choir Festival.</span>
-        <b>tap to open</b>
-      </button>
-      <button class="inst" type="button" data-inst="worship">
-        <span class="emoji">🙌</span>
-        <strong>Worship band</strong>
-        <span class="line">Playing and leading worship at church.</span>
-        <b>tap to open</b>
-      </button>
+  <div class="store" id="store">
+    <div class="store-top">
+      <div class="store-awning"></div>
+      <div class="store-sign"><span class="neon">Olivia's Music Store</span><span class="open-pill">open</span></div>
     </div>
-    <p class="music-note"><mark class="todo">[Optional: anything else you play, e.g. guitar or ukulele, and I'll add a card.]</mark></p>
-  </section>
+
+    <div class="back-wall" data-depth="-6">
+      <p class="wall-note">Everything on this wall is a different blend. Tap an instrument to read its story.</p>
+      <div class="hang-row">
+        <button class="hang " type="button" data-inst="guitar" aria-label="Guitar">
+          <span class="emoji">🎸</span>
+          <span class="tag"><b>Guitar</b><i><mark class="todo">? yrs</mark></i></span>
+        </button>
+        <button class="hang electric" type="button" data-inst="electric" aria-label="Electric guitar">
+          <span class="emoji">🎸</span>
+          <span class="tag"><b>Electric guitar</b><i><mark class="todo">? yrs</mark></i></span>
+        </button>
+        <button class="hang " type="button" data-inst="ukulele" aria-label="Ukulele">
+          <span class="emoji">🪕</span>
+          <span class="tag"><b>Ukulele</b><i><mark class="todo">? yrs</mark></i></span>
+        </button>
+        <button class="hang " type="button" data-inst="violin" aria-label="Violin">
+          <span class="emoji">🎻</span>
+          <span class="tag"><b>Violin</b><i><mark class="todo">? yrs</mark></i></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="floor">
+      <div class="floor-items" data-depth="5">
+        <div class="rug"></div>
+        <button class="stand big" type="button" data-inst="piano" aria-label="Piano">
+          <span class="emoji">🎹</span>
+          <span class="tag"><b>Piano</b><i><mark class="todo">? yrs</mark></i></span>
+        </button>
+        <button class="stand " type="button" data-inst="drums" aria-label="Drums">
+          <span class="emoji">🥁</span>
+          <span class="tag"><b>Drums</b><i><mark class="todo">? yrs</mark></i></span>
+        </button>
+      </div>
+
+      <div class="stage" data-depth="3">
+        <div class="curtain l"></div><div class="curtain r"></div>
+        <div class="beam"></div>
+        <div class="stage-items">
+        <button class="stand " type="button" data-inst="vocals" aria-label="Vocals &amp; choir">
+          <span class="emoji">🎤</span>
+          <span class="tag"><b>Vocals &amp; choir</b><i><mark class="todo">? yrs</mark></i></span>
+        </button>
+        <button class="stand " type="button" data-inst="worship" aria-label="Worship band">
+          <span class="emoji">🙌</span>
+          <span class="tag"><b>Worship band</b><i><mark class="todo">? yrs</mark></i></span>
+        </button>
+          <span class="trophy" title="Triple gold, choir">🏆<small>3&times; gold</small></span>
+        </div>
+        <div class="stage-lip">the stage</div>
+      </div>
+    </div>
+
+    <div class="try-piano">
+      <p><i class="fas fa-music"></i> <b>Try the piano.</b> Tap the keys, or press <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> (sound on).</p>
+      <div class="keys" id="keys"><button class="key w" type="button" data-n="60" data-k="a"><span>A</span></button><button class="key w" type="button" data-n="62" data-k="s"><span>S</span></button><button class="key w" type="button" data-n="64" data-k="d"><span>D</span></button><button class="key w" type="button" data-n="65" data-k="f"><span>F</span></button><button class="key w" type="button" data-n="67" data-k="g"><span>G</span></button><button class="key w" type="button" data-n="69" data-k="h"><span>H</span></button><button class="key w" type="button" data-n="71" data-k="j"><span>J</span></button><button class="key w" type="button" data-n="72" data-k="k"><span>K</span></button><button class="key b" type="button" data-n="61" data-k="w" style="left:9.1%"><span>W</span></button><button class="key b" type="button" data-n="63" data-k="e" style="left:21.6%"><span>E</span></button><button class="key b" type="button" data-n="66" data-k="t" style="left:46.6%"><span>T</span></button><button class="key b" type="button" data-n="68" data-k="y" style="left:59.1%"><span>Y</span></button><button class="key b" type="button" data-n="70" data-k="u" style="left:71.6%"><span>U</span></button></div>
+    </div>
+  </div>
+
+  <p class="music-note"><mark class="todo">[Yellow = placeholders for your own words and years. Swap the emoji for your own illustrations or photos whenever you like.]</mark></p>
 </main>
 
 <template id="tpl-piano" data-title="Piano" data-emoji="🎹">
   <div class="inst-facts">
     <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
-    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[Who taught you, how you got into it, a small moment you remember.]</mark> Today I teach piano and vocals at Dalkeith Road School of Music.</p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[Who taught you, how you got into it, a moment you remember.]</mark> ATCL Diploma, Level 4. Today I teach piano and vocals at Dalkeith Road School of Music.</p></div>
     <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value, e.g. patience, practising when no one is watching.]</mark></p></div>
+  </div>
+</template>
+<template id="tpl-guitar" data-title="Guitar" data-emoji="🎸">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value.]</mark></p></div>
+  </div>
+</template>
+<template id="tpl-electric" data-title="Electric guitar" data-emoji="🎸">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up, and where you play it, e.g. worship band or just at home.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value.]</mark></p></div>
   </div>
 </template>
 <template id="tpl-violin" data-title="Violin" data-emoji="🎻">
   <div class="inst-facts">
     <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
-    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up and who with.]</mark> I played in the school Strings Ensemble in 2023.</p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up.]</mark> I played in the St Joseph's Strings Ensemble in 2023.</p></div>
     <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[e.g. listening to the people next to you.]</mark></p></div>
+  </div>
+</template>
+<template id="tpl-ukulele" data-title="Ukulele" data-emoji="🪕">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value.]</mark></p></div>
+  </div>
+</template>
+<template id="tpl-drums" data-title="Drums" data-emoji="🥁">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up, and where you play them.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value, e.g. keeping time for the whole band.]</mark></p></div>
   </div>
 </template>
 <template id="tpl-vocals" data-title="Vocals &amp; choir" data-emoji="🎤">
@@ -85,13 +148,13 @@
 </template>
 <template id="tpl-worship" data-title="Worship band" data-emoji="🙌">
   <div class="inst-facts">
-    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year you joined the worship band]</mark></p></div>
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year you joined]</mark></p></div>
     <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[Which instrument(s) you play in the band, when you started leading worship, and what a Sunday looks like.]</mark></p></div>
     <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[e.g. music is for serving others, not performing.]</mark></p></div>
   </div>
 </template>
 
-<script src="../js/cart.js?v=20"></script>
-<script src="../js/music.js?v=20"></script>
+<script src="../js/cart.js?v=21"></script>
+<script src="../js/music.js?v=21"></script>
 </body>
 </html>
