@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=39">
+    <link rel="stylesheet" href="css/styles.css?v=41">
 </head>
 <body>
 
@@ -32,11 +32,14 @@
   </nav>
 </header>
 
-<section class="hero" id="top">
-  <p class="eyebrow">Now serving</p>
-  <h1>Olivia Lau</h1>
-  <p class="subtitle">Cybersecurity student &middot; piano teacher &middot; chicken enthusiast</p>
-
+<section class="hero hero-scene" id="top">
+  <span class="scene-sign" aria-hidden="true">Olivia's</span>
+  <div class="hero-copy">
+    <p class="eyebrow">Now serving</p>
+    <h1>Olivia Lau</h1>
+    <p class="subtitle">Cybersecurity student &middot; piano teacher &middot; chicken enthusiast</p>
+    <h2 id="introText" class="chalk">Don't Think Too Much...</h2>
+  </div>
   <div class="mascot">
     <div class="speech-bubble" id="songBubble" aria-live="polite">
       <p id="bubbleText">Today's special: a song rec! &#9835;</p>
@@ -47,9 +50,9 @@
     </button>
   </div>
 
-  <h2 id="introText" class="chalk">Don't Think Too Much...</h2>
 </section>
 
+<div class="inside">
 <section class="bento">
   <div class="tile"><i class="fas fa-door-open"></i><h4>Open for graduate roles</h4><p>From July 2027<br>Perth, WA</p></div>
   <div class="tile alt"><i class="fas fa-lightbulb"></i><h4>Chef's note</h4><p>Don't think too much.<br>Just do it.</p></div>
@@ -58,6 +61,7 @@
 
 <main class="board">
 
+  <div class="menu-wrap">
   <div class="menu-paper">
     <div class="menu-head">
       <span>&#9733;</span> THE MENU <span>&#9733;</span>
@@ -106,6 +110,19 @@
     </div>
   </div>
 
+  <section id="now-serving" class="now-serving aframe">
+    <div class="chalkboard">
+      <p class="chalk-eyebrow">Now serving <em>work experience</em></p>
+      <ul>
+        <li><b>Software &amp; Web Development Intern</b><span>Tenaga Kenari</span></li>
+        <li><b>Piano, Vocal &amp; Academic Tutor</b><span>Dalkeith Road School of Music</span></li>
+        <li><b>Youth Leader</b><span>Kingsway Methodist Church</span></li>
+      </ul>
+      <a class="place-order" href="pages/order-history.html">See all past orders <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+  </div>
+
   <section id="brew" class="brew" aria-labelledby="brewTitle">
     <div class="brew-head">
       <p class="brew-eyebrow">Sides &middot; skills</p>
@@ -116,13 +133,13 @@
       <div class="brew-stage" aria-hidden="true">
         <div class="brew-cup">
           <div class="pour" id="brewPour"></div>
-          <div class="liquid" id="brewLiquid">
+          <div class="liquid" id="brewLiquid"><div class="liquid-in">
             <div class="layer" data-l="1" style="--c1:#2a170d;--c2:#4a2a17;--h:34%"><span>Security</span></div>
             <div class="layer" data-l="2" style="--c1:#c99a6b;--c2:#e2c29c;--h:30%"><span>Data &amp; AI</span></div>
             <div class="layer" data-l="3" style="--c1:#b8661f;--c2:#e0973f;--h:12%"><span>Web &amp; tools</span></div>
             <div class="layer foam" data-l="4" style="--c1:#f3e6d0;--c2:#fffaf0;--h:16%"><span>Languages</span></div>
-          </div>
-          <svg class="glass" viewBox="0 0 260 360"><path d="M8 6 L38 332 Q41 352 62 352 L198 352 Q219 352 222 332 L252 6"/><path class="shine" d="M34 30 L58 300"/></svg>
+          </div></div>
+          <svg class="glass" viewBox="0 0 230 290"><path class="handle" d="M214 70 C268 64 270 200 206 212"/><path d="M6 4 L22 252 Q25 282 56 284 L174 284 Q205 282 208 252 L224 4"/><path class="inner" d="M16 8 L30 248 Q33 274 60 276 L170 276 Q197 274 200 248 L214 8"/><path class="shine" d="M36 30 Q40 120 50 220"/><path class="shine2" d="M196 40 L190 160"/></svg>
         </div>
         <div class="saucer"></div>
         <p class="brew-ticket">Now brewing: <b id="brewName">an empty glass</b></p>
@@ -156,17 +173,6 @@
     </div>
   </section>
 
-  <section id="now-serving" class="now-serving">
-    <div class="chalkboard">
-      <p class="chalk-eyebrow">Now serving <em>work experience</em></p>
-      <ul>
-        <li><b>Software &amp; Web Development Intern</b><span>Tenaga Kenari</span></li>
-        <li><b>Piano, Vocal &amp; Academic Tutor</b><span>Dalkeith Road School of Music</span></li>
-        <li><b>Youth Leader</b><span>Kingsway Methodist Church</span></li>
-      </ul>
-      <a class="place-order" href="pages/order-history.html">See all past orders <i class="fas fa-arrow-right"></i></a>
-    </div>
-  </section>
 
   <section id="community" class="community">
     <h2>The community table <em>faith, volunteering &amp; giving back</em></h2>
@@ -262,6 +268,7 @@
   </section>
 
 </main>
+</div>
 
 <!-- Corner chicken: each click changes the café flavour (theme) -->
 <div class="flavour">
@@ -395,10 +402,10 @@
   </div>
 </template>
 
-<script src="js/songs.js?v=39"></script>
-<script src="js/cart.js?v=39"></script>
-<script src="js/script.js?v=39"></script>
-<script src="js/brew.js?v=39"></script>
-<script src="js/cafe.js?v=39"></script>
+<script src="js/songs.js?v=41"></script>
+<script src="js/cart.js?v=41"></script>
+<script src="js/script.js?v=41"></script>
+<script src="js/brew.js?v=41"></script>
+<script src="js/cafe.js?v=41"></script>
 </body>
 </html>
