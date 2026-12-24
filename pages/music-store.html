@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The music store | Olivia's Coffeehouse</title>
+    <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green";</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css?v=26">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <filter id="paint" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>
+  </filter>
+  <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0a050"/><stop offset="1" stop-color="#b8672b"/></linearGradient>
+  <linearGradient id="gNavy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a6a9c"/><stop offset="1" stop-color="#244566"/></linearGradient>
+  <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3e9a9a"/><stop offset="1" stop-color="#235f63"/></linearGradient>
+  <linearGradient id="gViolin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c46a32"/><stop offset="1" stop-color="#7a3414"/></linearGradient>
+  <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2cf6a"/><stop offset="1" stop-color="#c8932a"/></linearGradient>
+  <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4604a"/><stop offset="1" stop-color="#93291d"/></linearGradient>
+
+  <symbol id="s-piano" viewBox="0 0 220 200"><g filter="url(#paint)" stroke="#3a2314" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="16" y="172" width="14" height="24" fill="#1d3550"/><rect x="190" y="172" width="14" height="24" fill="#1d3550"/>
+    <rect x="12" y="30" width="196" height="146" rx="6" fill="url(#gNavy)"/>
+    <rect x="5" y="18" width="210" height="18" rx="5" fill="#1d3550"/>
+    <rect x="68" y="42" width="84" height="46" rx="3" fill="#f6e6c0" stroke-width="2"/>
+    <path d="M78 54h64M78 63h64M78 72h50" stroke="#8b6a3a" stroke-width="1.6" fill="none"/>
+    <rect x="22" y="100" width="176" height="34" fill="#f6e6c0" stroke-width="2"/>
+    <line x1="33.0" y1="100" x2="33.0" y2="134" stroke="#3a2314" stroke-width="1.4"/><line x1="44.0" y1="100" x2="44.0" y2="134" stroke="#3a2314" stroke-width="1.4"/><line x1="55.0" y1="100" x2="55.0" y2="134" stroke="#3a2314" stroke-width="1.4"/><line x1="66.0" y1="100" x2="66.0" y2="134" stroke="#3a2314" stroke-width="1.4"/><line x1="77.0" y1="100" x2="77.0" y2="134" stroke="#3a2314" stroke-width="1.4"/><line x1="88.0" y1="100" x2="88.0" y2="134" stroke="#3a2314" stroke-width="1.4"/><line x1="99.0" y1="100" x2="99.0" y2="134" stroke="#3a2314" stroke-width="1.4"/><line x1="110.0" y1="100" x2="110.0" y2="134" stroke="#3a2314" stroke-width="1.4"/><line x1="121.0" y1="100" x2="121.0" y2="134" stroke="#3a2314" stroke-width="1.4"/><line x1="132.0" y1="100" x2="132.0" y2="134" stroke="#3a2314" stroke-width="1.4"/><line x1="143.0" y1="100" x2="143.0" y2="134" stroke="#3a2314" stroke-width="1.4"/><line x1="154.0" y1="100" x2="154.0" y2="134" stroke="#3a2314" stroke-width="1.4"/><line x1="165.0" y1="100" x2="165.0" y2="134" stroke="#3a2314" stroke-width="1.4"/><line x1="176.0" y1="100" x2="176.0" y2="134" stroke="#3a2314" stroke-width="1.4"/><line x1="187.0" y1="100" x2="187.0" y2="134" stroke="#3a2314" stroke-width="1.4"/><rect x="29.9" y="100" width="6.2" height="20.4" rx="1.5" fill="#3a2314"/><rect x="40.9" y="100" width="6.2" height="20.4" rx="1.5" fill="#3a2314"/><rect x="62.9" y="100" width="6.2" height="20.4" rx="1.5" fill="#3a2314"/><rect x="73.9" y="100" width="6.2" height="20.4" rx="1.5" fill="#3a2314"/><rect x="84.9" y="100" width="6.2" height="20.4" rx="1.5" fill="#3a2314"/><rect x="106.9" y="100" width="6.2" height="20.4" rx="1.5" fill="#3a2314"/><rect x="117.9" y="100" width="6.2" height="20.4" rx="1.5" fill="#3a2314"/><rect x="139.9" y="100" width="6.2" height="20.4" rx="1.5" fill="#3a2314"/><rect x="150.9" y="100" width="6.2" height="20.4" rx="1.5" fill="#3a2314"/><rect x="161.9" y="100" width="6.2" height="20.4" rx="1.5" fill="#3a2314"/><rect x="183.9" y="100" width="6.2" height="20.4" rx="1.5" fill="#3a2314"/>
+    <rect x="14" y="134" width="192" height="12" rx="3" fill="#1d3550"/>
+    <circle cx="110" cy="158" r="5" fill="url(#gGold)" stroke-width="2"/>
+  </g></symbol>
+
+  <symbol id="s-keys" viewBox="0 0 220 110"><g filter="url(#paint)" stroke="#3a2314" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M40 60 L28 106 M180 60 L192 106 M40 60 L192 106 M180 60 L28 106" stroke-width="4" fill="none"/>
+    <rect x="6" y="16" width="208" height="46" rx="6" fill="#2a2a38"/>
+    <rect x="14" y="26" width="192" height="32" fill="#f6e6c0" stroke-width="2"/>
+    <line x1="26.0" y1="26" x2="26.0" y2="58" stroke="#3a2314" stroke-width="1.4"/><line x1="38.0" y1="26" x2="38.0" y2="58" stroke="#3a2314" stroke-width="1.4"/><line x1="50.0" y1="26" x2="50.0" y2="58" stroke="#3a2314" stroke-width="1.4"/><line x1="62.0" y1="26" x2="62.0" y2="58" stroke="#3a2314" stroke-width="1.4"/><line x1="74.0" y1="26" x2="74.0" y2="58" stroke="#3a2314" stroke-width="1.4"/><line x1="86.0" y1="26" x2="86.0" y2="58" stroke="#3a2314" stroke-width="1.4"/><line x1="98.0" y1="26" x2="98.0" y2="58" stroke="#3a2314" stroke-width="1.4"/><line x1="110.0" y1="26" x2="110.0" y2="58" stroke="#3a2314" stroke-width="1.4"/><line x1="122.0" y1="26" x2="122.0" y2="58" stroke="#3a2314" stroke-width="1.4"/><line x1="134.0" y1="26" x2="134.0" y2="58" stroke="#3a2314" stroke-width="1.4"/><line x1="146.0" y1="26" x2="146.0" y2="58" stroke="#3a2314" stroke-width="1.4"/><line x1="158.0" y1="26" x2="158.0" y2="58" stroke="#3a2314" stroke-width="1.4"/><line x1="170.0" y1="26" x2="170.0" y2="58" stroke="#3a2314" stroke-width="1.4"/><line x1="182.0" y1="26" x2="182.0" y2="58" stroke="#3a2314" stroke-width="1.4"/><line x1="194.0" y1="26" x2="194.0" y2="58" stroke="#3a2314" stroke-width="1.4"/><rect x="22.6" y="26" width="6.7" height="19.2" rx="1.5" fill="#3a2314"/><rect x="34.6" y="26" width="6.7" height="19.2" rx="1.5" fill="#3a2314"/><rect x="58.6" y="26" width="6.7" height="19.2" rx="1.5" fill="#3a2314"/><rect x="70.6" y="26" width="6.7" height="19.2" rx="1.5" fill="#3a2314"/><rect x="82.6" y="26" width="6.7" height="19.2" rx="1.5" fill="#3a2314"/><rect x="106.6" y="26" width="6.7" height="19.2" rx="1.5" fill="#3a2314"/><rect x="118.6" y="26" width="6.7" height="19.2" rx="1.5" fill="#3a2314"/><rect x="142.6" y="26" width="6.7" height="19.2" rx="1.5" fill="#3a2314"/><rect x="154.6" y="26" width="6.7" height="19.2" rx="1.5" fill="#3a2314"/><rect x="166.6" y="26" width="6.7" height="19.2" rx="1.5" fill="#3a2314"/><rect x="190.6" y="26" width="6.7" height="19.2" rx="1.5" fill="#3a2314"/>
+    <circle cx="26" cy="21" r="2.5" fill="#e0a93a" stroke="none"/><circle cx="40" cy="21" r="2.5" fill="#5ee38a" stroke="none"/>
+  </g></symbol>
+
+  <symbol id="s-drums" viewBox="0 0 250 210"><g filter="url(#paint)" stroke="#3a2314" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 56v100M222 62v94M70 118v60M180 118v60" fill="none"/>
+    <ellipse cx="32" cy="52" rx="34" ry="8" fill="url(#gGold)"/><ellipse cx="220" cy="58" rx="36" ry="8" fill="url(#gGold)"/>
+    <path d="M96 76h58" /> 
+    <path d="M58 118 L48 176 M84 118 L96 176 M168 118 L178 176 M194 118 L206 176" fill="none"/>
+    <path d="M44 124v18c0 7 12 12 26 12s26-5 26-12v-18z" fill="#c9c2b0"/><ellipse cx="70" cy="124" rx="26" ry="10" fill="#f6e6c0"/>
+    <path d="M96 66v26c0 8 13 14 29 14s29-6 29-14V66z" fill="url(#gRed)"/><ellipse cx="125" cy="66" rx="29" ry="11" fill="#f6e6c0"/>
+    <path d="M160 82v22c0 7 11 12 25 12s25-5 25-12V82z" fill="url(#gRed)"/><ellipse cx="185" cy="82" rx="25" ry="10" fill="#f6e6c0"/>
+    <circle cx="125" cy="148" r="56" fill="url(#gRed)"/><circle cx="125" cy="148" r="42" fill="#f6e6c0" stroke-width="2.4"/>
+    <circle cx="125" cy="148" r="9" fill="url(#gRed)" stroke-width="2.4"/>
+    <path d="M60 40l18 62M104 28l16 54" stroke="#e8d5a8" stroke-width="5" fill="none"/>
+  </g></symbol>
+
+  <symbol id="s-guitar" viewBox="0 0 100 250"><g filter="url(#paint)" stroke="#3a2314" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="44" y="26" width="12" height="118" rx="2" fill="#5a3418"/>
+    <path d="M40 4h20l3 28H37z" fill="#3a2314"/><circle cx="35" cy="12" r="3" fill="#e8d5a8" stroke-width="1.6"/><circle cx="65" cy="12" r="3" fill="#e8d5a8" stroke-width="1.6"/><circle cx="35" cy="24" r="3" fill="#e8d5a8" stroke-width="1.6"/><circle cx="65" cy="24" r="3" fill="#e8d5a8" stroke-width="1.6"/>
+    <path d="M50 118c-22 0-30 14-30 28 0 10 6 14 6 20 0 8-12 14-12 30 0 20 18 30 36 30s36-10 36-30c0-16-12-22-12-30 0-6 6-10 6-20 0-14-8-28-30-28z" fill="url(#gWood)"/>
+    <circle cx="50" cy="168" r="12" fill="#3a2314"/><circle cx="50" cy="168" r="14.5" fill="none" stroke="#e8d5a8" stroke-width="2"/>
+    <rect x="36" y="206" width="28" height="7" rx="2" fill="#3a2314"/>
+    <path d="M50 28v184" stroke="#f6e6c0" stroke-width="1.2" fill="none"/>
+  </g></symbol>
+
+  <symbol id="s-electric" viewBox="0 0 110 250"><g filter="url(#paint)" stroke="#3a2314" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="49" y="26" width="12" height="116" rx="2" fill="#5a3418"/>
+    <path d="M45 4h20l3 28H42z" fill="url(#gRed)"/><circle cx="40" cy="12" r="3" fill="#e8d5a8" stroke-width="1.6"/><circle cx="70" cy="12" r="3" fill="#e8d5a8" stroke-width="1.6"/><circle cx="40" cy="24" r="3" fill="#e8d5a8" stroke-width="1.6"/><circle cx="70" cy="24" r="3" fill="#e8d5a8" stroke-width="1.6"/>
+    <path d="M55 126c-10-6-34-6-36 12-2 12 8 16 4 28-6 14-12 24-6 40 6 20 26 24 38 24s34-6 36-26c2-16-6-24-4-36 2-12 8-20-2-30-8-8-22-10-30-12z" fill="url(#gTeal)"/>
+    <path d="M30 150c6-8 18-10 28-8" stroke="#e8d5a8" stroke-width="2" fill="none" opacity=".7"/>
+    <rect x="40" y="170" width="30" height="8" rx="2" fill="#f6e6c0"/><rect x="40" y="188" width="30" height="8" rx="2" fill="#f6e6c0"/>
+    <circle cx="78" cy="214" r="5" fill="url(#gGold)" stroke-width="2"/><circle cx="62" cy="222" r="5" fill="url(#gGold)" stroke-width="2"/>
+    <path d="M55 30v176" stroke="#f6e6c0" stroke-width="1.2" fill="none"/>
+  </g></symbol>
+
+  <symbol id="s-ukulele" viewBox="0 0 90 200"><g filter="url(#paint)" stroke="#3a2314" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="39" y="22" width="12" height="82" rx="2" fill="#5a3418"/>
+    <path d="M35 4h20l3 24H32z" fill="#3a2314"/><circle cx="30" cy="12" r="2.6" fill="#e8d5a8" stroke-width="1.5"/><circle cx="60" cy="12" r="2.6" fill="#e8d5a8" stroke-width="1.5"/>
+    <path d="M45 96c-16 0-22 10-22 20 0 8 5 11 5 15 0 6-9 11-9 22 0 14 12 22 26 22s26-8 26-22c0-11-9-16-9-22 0-4 5-7 5-15 0-10-6-20-22-20z" fill="url(#gGold)"/>
+    <circle cx="45" cy="132" r="9" fill="#3a2314"/>
+    <rect x="34" y="158" width="22" height="6" rx="2" fill="#3a2314"/>
+    <path d="M45 26v136" stroke="#f6e6c0" stroke-width="1.1" fill="none"/>
+  </g></symbol>
+
+  <symbol id="s-violin" viewBox="0 0 110 250"><g filter="url(#paint)" stroke="#3a2314" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="49" y="38" width="10" height="88" rx="2" fill="#2a1a10"/>
+    <circle cx="54" cy="26" r="11" fill="url(#gViolin)"/><rect x="46" y="12" width="16" height="10" rx="2" fill="#2a1a10"/>
+    <path d="M54 112c-18 0-26 10-26 22 0 8 6 11 6 16 0 4-5 6-5 12 0 12 10 18 25 18s25-6 25-18c0-6-5-8-5-12 0-5 6-8 6-16 0-12-8-22-26-22z" fill="url(#gViolin)"/>
+    <path d="M54 150c-20 0-28 12-28 26 0 16 12 26 28 26s28-10 28-26c0-14-8-26-28-26z" fill="url(#gViolin)" stroke="none"/>
+    <path d="M42 140c-4 6-3 14 2 18M66 140c4 6 3 14-2 18" stroke="#3a2314" stroke-width="3" fill="none"/>
+    <rect x="42" y="198" width="24" height="6" rx="2" fill="#2a1a10"/>
+    <path d="M54 40v160" stroke="#e8d5a8" stroke-width="1" fill="none"/>
+    <path d="M96 70L22 232" stroke="#5a3418" stroke-width="3.5" fill="none"/><path d="M92 76L26 226" stroke="#f6e6c0" stroke-width="1.6" fill="none"/>
+  </g></symbol>
+
+  <symbol id="s-mic" viewBox="0 0 90 230"><g filter="url(#paint)" stroke="#3a2314" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M45 70v128M45 198L14 226M45 198l31 28M45 198v28" fill="none" stroke-width="4"/>
+    <rect x="38" y="52" width="14" height="30" rx="4" fill="#3a3a48"/>
+    <rect x="30" y="14" width="30" height="40" rx="15" fill="#b9b3a2"/>
+    <path d="M30 28h30M30 36h30M32 44h26" stroke="#3a2314" stroke-width="1.8" fill="none"/>
+  </g></symbol>
+
+  <symbol id="s-stand" viewBox="0 0 110 220"><g filter="url(#paint)" stroke="#3a2314" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M55 86v108M55 194L22 216M55 194l33 22M55 194v24" fill="none" stroke-width="4"/>
+    <path d="M12 12l86-4 4 74-90 4z" fill="#f6e6c0"/><path d="M16 84h82" stroke-width="5"/>
+    <path d="M24 28l66-3M24 42l66-3M24 56l66-3M24 70l50-2" stroke="#8b6a3a" stroke-width="1.6" fill="none"/>
+    <circle cx="36" cy="38" r="3" fill="#3a2314" stroke="none"/><circle cx="62" cy="52" r="3" fill="#3a2314" stroke="none"/><circle cx="78" cy="34" r="3" fill="#3a2314" stroke="none"/>
+  </g></symbol>
+
+  <symbol id="s-chair" viewBox="0 0 100 150"><g filter="url(#paint)" stroke="#3a2314" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M22 78L14 144M78 78l8 66M26 100L20 146M74 100l6 46" fill="none" stroke-width="4"/>
+    <rect x="20" y="8" width="60" height="62" rx="5" fill="url(#gWood)"/>
+    <path d="M30 20v40M40 20v40M50 20v40M60 20v40M70 20v40" stroke="#7a4b1f" stroke-width="2" fill="none"/>
+    <rect x="12" y="70" width="76" height="16" rx="4" fill="url(#gRed)"/>
+  </g></symbol>
+
+  <symbol id="s-vinyl" viewBox="0 0 100 100"><g filter="url(#paint)" stroke="#3a2314" stroke-width="2.6">
+    <circle cx="50" cy="50" r="46" fill="#26262e"/><circle cx="50" cy="50" r="36" fill="none" stroke="#4a4a58" stroke-width="1.4"/><circle cx="50" cy="50" r="28" fill="none" stroke="#4a4a58" stroke-width="1.4"/>
+    <circle cx="50" cy="50" r="15" fill="url(#gGold)"/><circle cx="50" cy="50" r="3" fill="#3a2314"/>
+  </g></symbol>
+
+  <symbol id="s-turntable" viewBox="0 0 220 120"><g filter="url(#paint)" stroke="#3a2314" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="8" y="30" width="204" height="82" rx="8" fill="url(#gWood)"/>
+    <circle cx="96" cy="68" r="38" fill="#26262e"/><circle cx="96" cy="68" r="26" fill="none" stroke="#4a4a58" stroke-width="1.4"/><circle cx="96" cy="68" r="12" fill="url(#gRed)" stroke-width="2"/>
+    <circle cx="186" cy="48" r="9" fill="#c9c2b0"/><path d="M186 48L150 60l-14 24" fill="none" stroke-width="4"/><rect x="128" y="80" width="14" height="8" rx="2" fill="#3a3a48"/>
+    <circle cx="190" cy="98" r="5" fill="url(#gGold)" stroke-width="2"/>
+  </g></symbol>
+
+  <symbol id="s-radio" viewBox="0 0 130 100"><g filter="url(#paint)" stroke="#3a2314" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="6" y="12" width="118" height="82" rx="14" fill="url(#gTeal)"/>
+    <rect x="16" y="24" width="52" height="58" rx="6" fill="#f6e6c0" stroke-width="2"/>
+    <path d="M24 36h36M24 46h36M24 56h36M24 66h36" stroke="#8b6a3a" stroke-width="2" fill="none"/>
+    <circle cx="96" cy="40" r="14" fill="url(#gGold)"/><circle cx="96" cy="72" r="9" fill="url(#gGold)"/>
+    <path d="M30 12L18 0M100 12l12-12" stroke-width="3" fill="none"/>
+  </g></symbol>
+
+  <symbol id="s-lamp" viewBox="0 0 80 120"><g filter="url(#paint)" stroke="#3a2314" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M40 0v52" fill="none"/><path d="M8 94c0-26 14-44 32-44s32 18 32 44z" fill="url(#gGold)"/>
+    <ellipse cx="40" cy="96" rx="32" ry="6" fill="#fff0b0" stroke-width="2"/>
+  </g></symbol>
+</defs></svg>
+<div class="awning"></div>
+<header class="topbar">
+  <a class="brand" href="../index.html">Olivia's Coffeehouse</a>
+  <nav>
+    <a href="../index.html#starters">Starters</a>
+    <a href="../index.html#mains">Mains</a>
+    <a href="../index.html#sides">Sides</a>
+    <a href="../index.html#specials">Specials</a>
+    <a href="../index.html#wall">On the wall</a>
+    <a href="../pages/order-history.html">Order history</a>
+    <a href="../index.html#find-us">Takeaway</a>
+    <button class="cart-btn" id="cartBtn" aria-label="Your order"><i class="fas fa-shopping-basket"></i><span id="cartCount">0</span></button>
+  </nav>
+</header>
+
+<main class="page wide">
+  <a class="back-link" href="../index.html#stores"><i class="fas fa-arrow-left"></i> Back to the coffeehouse</a>
+
+  <div class="store pstore" id="store">
+    <div class="store-top">
+      <div class="store-awning"></div>
+      <div class="store-sign"><span class="neon">Olivia's Music Store</span><span class="open-pill">open</span></div>
+    </div>
+
+    <div class="hint-bar" id="hintBar">Look around with your mouse. <b>Tap the stage</b> instruments, or step up to a <b>wall</b> to browse it.</div>
+
+    <div class="scene3d" id="scene3d">
+      <div class="tilt" id="tilt">
+        <div class="room">
+          <div class="face ceiling"></div>
+          <div class="face floor3"></div>
+
+          <div class="face wall-l">
+            <div class="wall-sign">The Wall <small>price tag = years played</small></div>
+            <div class="peg-items"><div class="wi" style="left:28px;--w:70px"><svg class="art " viewBox="0 0 100 250" aria-hidden="true"><use href="#s-guitar"/></svg><span class="tag "><b>Guitar</b><i><mark class="todo">? yrs</mark></i></span></div><div class="wi" style="left:124px;--w:76px"><svg class="art " viewBox="0 0 110 250" aria-hidden="true"><use href="#s-electric"/></svg><span class="tag "><b>Electric guitar</b><i><mark class="todo">? yrs</mark></i></span></div><div class="wi" style="left:230px;--w:62px"><svg class="art " viewBox="0 0 90 200" aria-hidden="true"><use href="#s-ukulele"/></svg><span class="tag "><b>Ukulele</b><i><mark class="todo">? yrs</mark></i></span></div><div class="wi" style="left:320px;--w:74px"><svg class="art " viewBox="0 0 110 250" aria-hidden="true"><use href="#s-violin"/></svg><span class="tag "><b>Violin</b><i><mark class="todo">? yrs</mark></i></span></div></div>
+            <button class="wall-go" type="button" data-view="view-wall"><span>Browse the wall <i class="fas fa-arrow-right"></i></span></button>
+          </div>
+
+          <div class="face wall-r">
+            <div class="wall-sign">Song Recs <small>vintage corner</small></div>
+            <div class="slv-row" style="top:120px"><span class="slv" style="background:#c8553d;height:64px"><i></i></span><span class="slv" style="background:#4a6fa5;height:72px"><i></i></span><span class="slv" style="background:#d98a3a;height:80px"><i></i></span><span class="slv" style="background:#2e7d80;height:64px"><i></i></span><span class="slv" style="background:#8b5e83;height:72px"><i></i></span><span class="slv" style="background:#3d5a80;height:80px"><i></i></span><span class="slv" style="background:#e0a93a;height:64px"><i></i></span><span class="slv" style="background:#6a994e;height:72px"><i></i></span><span class="slv" style="background:#c8553d;height:80px"><i></i></span></div><div class="slv-row" style="top:236px"><span class="slv" style="background:#e0a93a;height:80px"><i></i></span><span class="slv" style="background:#6a994e;height:64px"><i></i></span><span class="slv" style="background:#c8553d;height:72px"><i></i></span><span class="slv" style="background:#4a6fa5;height:80px"><i></i></span><span class="slv" style="background:#d98a3a;height:64px"><i></i></span><span class="slv" style="background:#2e7d80;height:72px"><i></i></span><span class="slv" style="background:#8b5e83;height:80px"><i></i></span><span class="slv" style="background:#3d5a80;height:64px"><i></i></span><span class="slv" style="background:#e0a93a;height:72px"><i></i></span></div>
+            <div class="decks"><div class="deck-art"><svg class="art " viewBox="0 0 220 120" aria-hidden="true"><use href="#s-turntable"/></svg></div><div class="radio-art"><svg class="art " viewBox="0 0 130 100" aria-hidden="true"><use href="#s-radio"/></svg></div></div>
+            <button class="wall-go" type="button" data-view="view-records"><span>Browse the records <i class="fas fa-arrow-right"></i></span></button>
+          </div>
+
+          <div class="face back3">
+            <div class="lamp-glow" style="left:150px"></div><div class="lamp-glow" style="left:690px"></div>
+            <div class="lamp" style="left:130px"><svg class="art " viewBox="0 0 80 120" aria-hidden="true"><use href="#s-lamp"/></svg></div><div class="lamp" style="left:670px"><svg class="art " viewBox="0 0 80 120" aria-hidden="true"><use href="#s-lamp"/></svg></div>
+            <div class="back-sign">Olivia's Music Store</div>
+            <div class="best-board">&#9733; Best seller: <b>piano &amp; keys</b></div>
+            <div class="poster-p pa"><span>&#127932;</span></div><div class="poster-p pb"><span>&#127926;</span></div>
+          </div>
+
+          <div class="stage-top"></div>
+          <div class="stage-f front"><span>the stage</span></div>
+          <div class="stage-f sidel"></div><div class="stage-f sider"></div>
+      <button class="b3 " type="button" data-inst="piano" aria-label="Piano &amp; keys" style="--x:198px;--z:-385px;--w:260px;bottom:40px"><span class="ribbon">&#9733; Best seller</span><svg class="art " viewBox="0 0 220 200" aria-hidden="true"><use href="#s-piano"/></svg><span class="tag small"><b>Piano &amp; keys</b><i><mark class="todo">? yrs</mark></i></span></button>
+      <button class="b3 " type="button" data-inst="drums" aria-label="Drums" style="--x:470px;--z:-350px;--w:240px;bottom:40px"><svg class="art " viewBox="0 0 250 210" aria-hidden="true"><use href="#s-drums"/></svg><span class="tag small"><b>Drums</b><i><mark class="todo">? yrs</mark></i></span></button>
+      <button class="b3 " type="button" data-inst="vocals" aria-label="Vocals &amp; choir" style="--x:545px;--z:-215px;--w:84px;bottom:40px"><svg class="art " viewBox="0 0 90 230" aria-hidden="true"><use href="#s-mic"/></svg><span class="tag small"><b>Vocals &amp; choir</b><i><mark class="todo">? yrs</mark></i></span></button>
+      <button class="b3 " type="button" data-inst="guitar" aria-label="Guitar" style="--x:650px;--z:-225px;--w:96px;bottom:40px"><svg class="art " viewBox="0 0 100 250" aria-hidden="true"><use href="#s-guitar"/></svg><span class="tag small"><b>Guitar</b><i><mark class="todo">? yrs</mark></i></span></button>
+      <button class="b3 " type="button" data-inst="worship" aria-label="Worship band" style="--x:318px;--z:-225px;--w:108px;bottom:40px"><svg class="art " viewBox="0 0 110 220" aria-hidden="true"><use href="#s-stand"/></svg><span class="tag small"><b>Worship band</b><i><mark class="todo">? yrs</mark></i></span></button>
+      <span class="b3 deco" style="--x:405px;--z:-310px;--w:96px;bottom:40px"><svg class="art " viewBox="0 0 100 150" aria-hidden="true"><use href="#s-chair"/></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2D shelf views -->
+    <section class="shelf-view" id="view-wall" hidden>
+      <div class="sv-head"><button class="sv-back" type="button" data-back><i class="fas fa-arrow-left"></i> Back to the store</button><h2>The Wall <em>every tag shows years played</em></h2></div>
+
+      <div class="sv-row best">
+        <button class="sv-item big" type="button" data-inst="piano"><span class="ribbon">&#9733; Best seller</span><svg class="art " viewBox="0 0 220 110" aria-hidden="true"><use href="#s-keys"/></svg><span class="tag "><b>Piano &amp; keys</b><i><mark class="todo">? yrs</mark></i></span></button>
+        <p class="sv-note"><b>Best seller.</b> Piano and keys are what I'm best at (ATCL Diploma, Level 4). Tap to read the story, then try the keys below the store.</p>
+      </div>
+
+      <div class="sv-label">Hanging on the wall</div>
+      <div class="sv-row pegs">
+        <button class="sv-item hang2" type="button" data-inst="guitar"><svg class="art " viewBox="0 0 100 250" aria-hidden="true"><use href="#s-guitar"/></svg><span class="tag "><b>Guitar</b><i><mark class="todo">? yrs</mark></i></span></button>
+        <button class="sv-item hang2" type="button" data-inst="electric"><svg class="art " viewBox="0 0 110 250" aria-hidden="true"><use href="#s-electric"/></svg><span class="tag "><b>Electric guitar</b><i><mark class="todo">? yrs</mark></i></span></button>
+        <button class="sv-item hang2" type="button" data-inst="ukulele"><svg class="art " viewBox="0 0 90 200" aria-hidden="true"><use href="#s-ukulele"/></svg><span class="tag "><b>Ukulele</b><i><mark class="todo">? yrs</mark></i></span></button>
+        <button class="sv-item hang2" type="button" data-inst="violin"><svg class="art " viewBox="0 0 110 250" aria-hidden="true"><use href="#s-violin"/></svg><span class="tag "><b>Violin</b><i><mark class="todo">? yrs</mark></i></span></button>
+      </div>
+
+      <div class="sv-label">On the stage</div>
+      <div class="sv-row shelf">
+        <button class="sv-item" type="button" data-inst="drums"><svg class="art " viewBox="0 0 250 210" aria-hidden="true"><use href="#s-drums"/></svg><span class="tag "><b>Drums</b><i><mark class="todo">? yrs</mark></i></span></button>
+        <button class="sv-item" type="button" data-inst="vocals"><svg class="art " viewBox="0 0 90 230" aria-hidden="true"><use href="#s-mic"/></svg><span class="tag "><b>Vocals &amp; choir</b><i><mark class="todo">? yrs</mark></i></span></button>
+        <button class="sv-item" type="button" data-inst="worship"><svg class="art " viewBox="0 0 110 220" aria-hidden="true"><use href="#s-stand"/></svg><span class="tag "><b>Worship band</b><i><mark class="todo">? yrs</mark></i></span></button>
+      </div>
+    </section>
+
+    <section class="shelf-view" id="view-records" hidden>
+      <div class="sv-head"><button class="sv-back" type="button" data-back><i class="fas fa-arrow-left"></i> Back to the store</button><h2>Song Recs <em>pull a record from the crate</em></h2></div>
+      <div class="rec-layout">
+        <div class="crate" id="crate"></div>
+        <div class="spin">
+          <div class="spin-art"><svg class="art " viewBox="0 0 220 120" aria-hidden="true"><use href="#s-turntable"/></svg></div>
+          <p class="now" id="nowSpin">Pick a record to hear it.</p>
+          <iframe id="recEmbed" title="Song rec" width="100%" height="152" frameborder="0" allow="encrypted-media" loading="lazy" hidden></iframe>
+          <button class="shuffle" type="button" id="shuffleRecs"><i class="fas fa-shuffle"></i> New crate</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="try-piano">
+      <p><i class="fas fa-music"></i> <b>Try the piano.</b> Tap the keys, or press <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> (sound on).</p>
+      <div class="keys" id="keys"><button class="key w" type="button" data-n="60" data-k="a"><span>A</span></button><button class="key w" type="button" data-n="62" data-k="s"><span>S</span></button><button class="key w" type="button" data-n="64" data-k="d"><span>D</span></button><button class="key w" type="button" data-n="65" data-k="f"><span>F</span></button><button class="key w" type="button" data-n="67" data-k="g"><span>G</span></button><button class="key w" type="button" data-n="69" data-k="h"><span>H</span></button><button class="key w" type="button" data-n="71" data-k="j"><span>J</span></button><button class="key w" type="button" data-n="72" data-k="k"><span>K</span></button><button class="key b" type="button" data-n="61" data-k="w" style="left:9.1%"><span>W</span></button><button class="key b" type="button" data-n="63" data-k="e" style="left:21.6%"><span>E</span></button><button class="key b" type="button" data-n="66" data-k="t" style="left:46.6%"><span>T</span></button><button class="key b" type="button" data-n="68" data-k="y" style="left:59.1%"><span>Y</span></button><button class="key b" type="button" data-n="70" data-k="u" style="left:71.6%"><span>U</span></button></div>
+    </div>
+  </div>
+
+  <p class="music-note"><mark class="todo">[Yellow = placeholders for your own words and years. The instruments are hand-coded drawings. Painted illustrations of your own would look even better here.]</mark></p>
+</main>
+
+<template id="tpl-piano" data-title="Piano &amp; keys" data-emoji="🎹">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[Who taught you, how you got into it, a moment you remember.]</mark> ATCL Diploma, Level 4. Today I teach piano and vocals at Dalkeith Road School of Music.</p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value, e.g. patience, practising when no one is watching.]</mark></p></div>
+  </div>
+</template>
+<template id="tpl-guitar" data-title="Guitar" data-emoji="🎸">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value.]</mark></p></div>
+  </div>
+</template>
+<template id="tpl-electric" data-title="Electric guitar" data-emoji="🎸">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up, and where you play it, e.g. worship band or at home.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value.]</mark></p></div>
+  </div>
+</template>
+<template id="tpl-violin" data-title="Violin" data-emoji="🎻">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up.]</mark> I played in the St Joseph's Strings Ensemble in 2023.</p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[e.g. listening to the people next to you.]</mark></p></div>
+  </div>
+</template>
+<template id="tpl-ukulele" data-title="Ukulele" data-emoji="🎶">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value.]</mark></p></div>
+  </div>
+</template>
+<template id="tpl-drums" data-title="Drums" data-emoji="🥁">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up, and where you play them.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value, e.g. keeping time for the whole band.]</mark></p></div>
+  </div>
+</template>
+<template id="tpl-vocals" data-title="Vocals &amp; choir" data-emoji="🎤">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p>Choir took me to gold at the World Virtual Choir Festival (2020), Busan (2021) and Bali (2022). <mark class="todo">[How you got started singing.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[e.g. blending your voice with others.]</mark></p></div>
+  </div>
+</template>
+<template id="tpl-worship" data-title="Worship band" data-emoji="🙌">
+  <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year you joined]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[Which instrument(s) you play in the band, when you started leading worship, and what a Sunday looks like.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[e.g. music is for serving others, not performing.]</mark></p></div>
+  </div>
+</template>
+<script src="../js/songs.js?v=26"></script>
+<script src="../js/cart.js?v=26"></script>
+<script src="../js/music.js?v=26"></script>
+<script src="../js/store.js?v=26"></script>
+</body>
+</html>
