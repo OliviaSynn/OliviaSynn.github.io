@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=30">
+    <link rel="stylesheet" href="css/styles.css?v=31">
 </head>
 <body>
 
@@ -22,11 +22,11 @@
   <a class="brand" href="#top">Olivia's Coffeehouse</a>
   <nav>
     <a href="#starters">Starters</a>
-    <a href="#mains">Mains</a>
     <a href="#sides">Sides</a>
-    <a href="#specials">Specials</a>
-    <a href="#wall">On the wall</a>
+    <a href="#mains">Mains</a>
     <a href="pages/order-history.html">Order history</a>
+    <a href="#community">Community</a>
+    <a href="pages/music-store.html">Music store</a>
     <a href="#find-us">Takeaway</a>
     <button class="cart-btn" id="cartBtn" aria-label="Your order"><i class="fas fa-shopping-basket"></i><span id="cartCount">0</span></button>
   </nav>
@@ -95,19 +95,6 @@
               <p class="desc">English, Mandarin and Malay.</p></li>
           </ul>
         </section>
-
-        <section id="specials" class="menu-section">
-          <h3><i class="fas fa-bolt"></i>Today's specials <em>on shift now</em></h3>
-          <ul class="items">
-            <li><div class="row"><span class="name">Software &amp; Web Development Intern<span class="badge new">fresh</span></span><span class="dots"></span><span class="price">now</span></div>
-              <p class="desc">Tenaga Kenari Sdn Bhd. Building and securing a manufacturer's website, from the PHP and MySQL back end to a safe quote form.</p></li>
-            <li><div class="row"><span class="name">Piano, Vocal &amp; Academic Tutor</span><span class="dots"></span><span class="price">now</span></div>
-              <p class="desc">Dalkeith Road School of Music. Teaching piano and vocals, plus academic subjects, since Aug 2024.</p></li>
-            <li><div class="row"><span class="name">Youth Leader</span><span class="dots"></span><span class="price">now</span></div>
-              <p class="desc">Kingsway Methodist Church. Teaching, planning weekly activities and emceeing the 2026 Mid-Autumn Festival.</p></li>
-          </ul>
-          <p class="tip"><i class="fas fa-circle-info"></i> Past roles are on the <a href="pages/order-history.html">order history</a>.</p>
-        </section>
       </div>
 
       <div class="col">
@@ -127,21 +114,33 @@
           </ul>
         </section>
 
-        <section id="community" class="menu-section">
-          <h3><i class="fas fa-hand-holding-heart"></i>Community kitchen <em>volunteering</em></h3>
-          <ul class="items">
-            <li><div class="row"><span class="name">Dream Builders Care</span><span class="dots"></span><span class="price">volunteer</span></div>
-              <p class="desc">Preparing and serving food for people sleeping rough.</p></li>
-            <li><div class="row"><span class="name">Soup Pertiwi Kitchen</span><span class="dots"></span><span class="price">volunteer</span></div>
-              <p class="desc">Kitchen volunteer during my AUSMAT year in Kuala Lumpur.</p></li>
-            <li><div class="row"><span class="name">My Pets Haven</span><span class="dots"></span><span class="price">volunteer</span></div>
-              <p class="desc">Animal shelter volunteer in Kuala Lumpur.</p></li>
-          </ul>
-        </section>
       </div>
 
     </div>
   </div>
+
+  <section id="now-serving" class="now-serving">
+    <div class="chalkboard">
+      <p class="chalk-eyebrow">Now serving <em>work experience</em></p>
+      <ul>
+        <li><b>Software &amp; Web Development Intern</b><span>Tenaga Kenari</span></li>
+        <li><b>Piano, Vocal &amp; Academic Tutor</b><span>Dalkeith Road School of Music</span></li>
+        <li><b>Youth Leader</b><span>Kingsway Methodist Church</span></li>
+      </ul>
+      <a class="place-order" href="pages/order-history.html">See all past orders <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <section id="community" class="community">
+    <h2>The community table <em>faith, volunteering &amp; giving back</em></h2>
+    <p class="community-intro">The best meals are shared. Pull up a chair.</p>
+    <div class="table-top">
+      <figure class="setting"><span class="plate">&#129379;</span><h4>Dream Builders Care</h4><p>Preparing and serving food for people sleeping rough.</p></figure>
+      <figure class="setting"><span class="plate">&#127858;</span><h4>Soup Pertiwi Kitchen</h4><p>Kitchen volunteer during my AUSMAT year in Kuala Lumpur.</p></figure>
+      <figure class="setting"><span class="plate">&#128062;</span><h4>My Pets Haven</h4><p>Animal shelter volunteer in Kuala Lumpur.</p></figure>
+      <figure class="setting"><span class="plate">&#127908;</span><h4>Worship band</h4><p>Playing in the band and leading worship.</p></figure>
+    </div>
+  </section>
 
   <section id="wall" class="wall">
     <h2>On the wall <em>awards &amp; certificates</em></h2>
@@ -196,11 +195,6 @@
     </div>
   </section>
 
-  <section class="history-cta">
-    <h2>Finished your meal?</h2>
-    <p>See where I've cooked before: my work experience, served as an order history.</p>
-    <a class="place-order big" href="pages/order-history.html">Check my order history <i class="fas fa-arrow-right"></i></a>
-  </section>
 
   <section id="stores" class="stores">
     <h2>Visit our other stores <em>same coffeehouse, more to explore</em></h2>
@@ -213,10 +207,6 @@
         <div class="shop-awning"></div>
         <div class="shop-body"><span class="shop-emoji">&#127928;</span><strong>Olivia's Music Store</strong><span>Piano, guitars, violin, drums and more. Try the piano!</span><b class="open">open now</b></div>
       </a>
-      <div class="shop soon" style="--awn:#7a5aa8">
-        <div class="shop-awning"></div>
-        <div class="shop-body"><span class="shop-emoji">&#127869;</span><strong>Olivia's Table</strong><span>Faith, community, food and the things I love.</span><b>opening soon</b></div>
-      </div>
     </div>
   </section>
 
@@ -368,9 +358,9 @@
   </div>
 </template>
 
-<script src="js/songs.js?v=30"></script>
-<script src="js/cart.js?v=30"></script>
-<script src="js/script.js?v=30"></script>
-<script src="js/cafe.js?v=30"></script>
+<script src="js/songs.js?v=31"></script>
+<script src="js/cart.js?v=31"></script>
+<script src="js/script.js?v=31"></script>
+<script src="js/cafe.js?v=31"></script>
 </body>
 </html>
