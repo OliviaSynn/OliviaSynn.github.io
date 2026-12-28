@@ -1,6 +1,8 @@
 // Milk-pour page transition: clicking through to another page of the site pours milk up the screen,
-// then the next page opens under the milk and it drains away. The little running chick sits in the
-// middle like a loading icon; heading to the music corner, the three dancing chicks ride the milk instead. The <head> of each page adds "pouring-in" early so there's no flash.
+// then the next page opens under the milk and it drains away. Once the milk is up, the little chick
+// dashes in from the left and runs on the spot in the middle while the page loads; on the new page it
+// dashes off to the right and the milk drains. Heading to the music corner, the three dancing chicks
+// ride the milk instead. The <head> of each page adds "pouring-in" early so there's no flash.
 (function () {
     var html = document.documentElement;
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -33,15 +35,24 @@
     var arriving = sessionStorage.getItem('pour');
     sessionStorage.removeItem('pour');
     if (arriving && !still) {
-        var cover = makeMilk(arriving === 'music');
+        var music = arriving === 'music';
+        var cover = makeMilk(music);
         cover.classList.add('full');
         html.classList.remove('pouring-in');
         void cover.offsetWidth;
-        setTimeout(function () {
+        var drain = function () {
             cover.classList.remove('full');
             cover.classList.add('drain');
             setTimeout(function () { cover.remove(); }, 900);
-        }, arriving === 'music' ? 650 : 400);
+        };
+        if (music) {
+            setTimeout(drain, 650);
+        } else {
+            // keep running a moment, dash off to the right, then the milk pulls down
+            var runner = cover.querySelector('.pour-runner');
+            setTimeout(function () { runner.classList.add('dash-out'); }, 450);
+            setTimeout(drain, 800);
+        }
     } else {
         html.classList.remove('pouring-in');
     }
@@ -63,7 +74,14 @@
         var milk = makeMilk(music);
         void milk.offsetWidth;
         milk.classList.add('rise');
-        setTimeout(function () { location.href = url.href; }, music ? 900 : 650);
+        if (music) {
+            setTimeout(function () { location.href = url.href; }, 900);
+        } else {
+            // the milk is up; the chick dashes in from the left, runs a moment, and the next page loads
+            var runner = milk.querySelector('.pour-runner');
+            setTimeout(function () { runner.classList.add('dash-in'); }, 480);
+            setTimeout(function () { location.href = url.href; }, 1100);
+        }
     });
 
     // Coming back with the browser's back button can restore a page still covered in milk

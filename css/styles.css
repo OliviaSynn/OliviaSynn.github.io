@@ -940,6 +940,11 @@ html.pouring-in::after { content: ""; position: fixed; inset: 0; z-index: 300; b
 .pour-screen .milk-wave { fill: var(--milk, #f4e9d6); }
 .pour-chicks { width: min(340px, 70vw); height: auto; }
 .pour-runner { width: min(150px, 34vw); height: auto; }
+/* leaving: waits off to the left, then dashes into the middle (leaning into the run, then settling) */
+.pour-screen.rise .pour-runner { transform: translateX(-70vw) skewX(-10deg); }
+.pour-screen.rise .pour-runner.dash-in { transform: none; transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.08); }
+/* arriving: already running in the middle, then dashes off to the right */
+.pour-runner.dash-out { transform: translateX(75vw) skewX(-12deg); transition: transform 0.38s cubic-bezier(0.55, 0, 0.85, 0.4); }
 .pour-note { margin: 0; font: italic 600 22px var(--serif); color: #6d5a4b; }
 
 /* =====================================================================
