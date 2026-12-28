@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/styles.css?v=43">
-    <link rel="stylesheet" href="../css/music-store.css?v=43">
+    <link rel="stylesheet" href="../css/styles.css?v=46">
+    <link rel="stylesheet" href="../css/music-store.css?v=46">
 </head>
 <body>
 <div class="awning"></div>
@@ -27,163 +27,170 @@
   </nav>
 </header>
 
-<main class="ms-main">
-<div class="ms" id="msRoot">
+<main class="shop" id="shop">
+  <div class="sh-scene" id="shScene">
+    <a class="sh-back" href="../index.html#stores"><i class="fas fa-arrow-left"></i> Back to the coffeehouse</a>
+    <div class="sh-head"><h1>Olivia's Music Store</h1><p>Tap anything in the shop. Price tags show years played.</p></div>
+      <button class="sh-hot edge-t" type="button" data-open="guitar" style="left:1%;top:3%;width:16%;height:49%"><span>Guitars</span></button>
+      <button class="sh-hot edge-t" type="button" data-open="electric" style="left:17%;top:7%;width:5.5%;height:42%"><span>Electric guitar</span></button>
+      <button class="sh-hot" type="button" data-open="ukulele" style="left:22.5%;top:18%;width:4%;height:25%"><span>Ukulele</span></button>
+      <button class="sh-hot" type="button" data-open="violin" style="left:26.5%;top:18%;width:4.5%;height:24%"><span>Violin</span></button>
+      <button class="sh-hot" type="button" data-open="piano" style="left:30%;top:41%;width:25%;height:37%"><span>Piano &amp; keys &middot; best seller</span></button>
+      <button class="sh-hot" type="button" data-open="drums" style="left:55%;top:39%;width:12.5%;height:24%"><span>Drums</span></button>
+      <button class="sh-hot" type="button" data-open="vocals" style="left:67.5%;top:33%;width:3.5%;height:33%"><span>Vocals &amp; choir</span></button>
+      <button class="sh-hot edge-r" type="button" data-open="worship" style="left:71%;top:41%;width:7%;height:25%"><span>Worship band</span></button>
+      <button class="sh-hot edge-r edge-t" type="button" data-open="records" style="left:79%;top:4%;width:21%;height:52%"><span>Song recs</span></button>
+      <button class="sh-hot edge-r" type="button" data-open="records" style="left:76%;top:64%;width:24%;height:36%"><span>Song recs</span></button>
+  </div>
 
-  <div class="ms-wrap" id="msWrap" style="position:relative">
-    <div class="ms-top"><a href="../index.html#stores"><i class="fas fa-arrow-left"></i> Back to the coffeehouse</a><span class="ms-open">open</span></div>
-    <div class="ms-hint">Tap an instrument on the stage, or <b>step up to a wall</b> to browse it.</div>
+  <nav class="sh-list" aria-label="In the shop">
+    <button type="button" data-open="piano">&#127929; Piano (best seller)</button>
+    <button type="button" data-open="guitar">&#127928; Instruments</button>
+    <button type="button" data-open="records">&#128191; Song recs</button>
+  </nav>
 
-    <div class="ms-scene" id="msScene"><div class="ms-dark" aria-hidden="true"></div>
-      <div class="ms-room" id="msRoom">
-        <div class="ms-face ms-ceiling"></div>
-        <div class="ms-face ms-floor"></div>
-
-        <div class="ms-face ms-wallL">
-          <div class="ms-sign">The Wall<small>PRICE TAG = YEARS PLAYED</small></div>
-          <div class="ms-accent" style="top:112px"></div>
-          <div class="ms-hang" style="left:70px;width:120px"><img src="../images/music/guitar.webp" alt="" style="width:120px"><span class="ms-tag"><b>Guitar</b><i><mark class="todo">? yrs</mark></i></span></div><div class="ms-hang" style="left:215px;width:118px"><img src="../images/music/electric.webp" alt="" style="width:118px"><span class="ms-tag"><b>Electric guitar</b><i><mark class="todo">? yrs</mark></i></span></div><div class="ms-hang" style="left:362px;width:112px"><img src="../images/music/ukulele.webp" alt="" style="width:112px"><span class="ms-tag"><b>Ukulele</b><i><mark class="todo">? yrs</mark></i></span></div><div class="ms-hang" style="left:510px;width:175px"><img src="../images/music/violin.webp" alt="" style="width:175px"><span class="ms-tag"><b>Violin</b><i><mark class="todo">? yrs</mark></i></span></div>
-          <div class="ms-accent" style="top:680px"></div>
-          <button class="ms-go" type="button" data-view="view-wall"><span>Browse the wall &rarr;</span></button>
-        </div>
-
-        <div class="ms-face ms-wallR">
-          <div class="ms-sign">Song Recs<small>VINTAGE CORNER</small></div>
-          <div class="ms-accent" style="top:112px"></div>
-          <div class="ms-shelf" style="top:330px"></div>
-          <div class="ms-sleeves" style="left:60px;bottom:430px"><i style="--c:#8c3b2c;height:150px"></i><i style="--c:#3d5a80;height:186px"></i><i style="--c:#a8632a;height:174px"></i><i style="--c:#2b6670;height:162px"></i><i style="--c:#6e4a6b;height:150px"></i><i style="--c:#2f4a63;height:186px"></i><i style="--c:#b7872a;height:174px"></i><i style="--c:#4f7a3c;height:162px"></i><i style="--c:#8c3b2c;height:150px"></i><i style="--c:#3d5a80;height:186px"></i><i style="--c:#a8632a;height:174px"></i><i style="--c:#2b6670;height:162px"></i><i style="--c:#6e4a6b;height:150px"></i></div><span class="ms-prop" style="left:560px;bottom:430px;width:150px"><img src="../images/music/vinyl.webp" alt=""></span>
-          <div class="ms-shelf" style="top:560px"></div>
-          <span class="ms-prop" style="left:50px;bottom:200px;width:205px"><img src="../images/music/turntable.webp" alt=""></span><span class="ms-prop" style="left:282px;bottom:200px;width:135px"><img src="../images/music/cassette.webp" alt=""></span><span class="ms-prop" style="left:440px;bottom:200px;width:190px"><img src="../images/music/boombox.webp" alt=""></span><span class="ms-prop" style="left:650px;bottom:200px;width:80px"><img src="../images/music/headphones.webp" alt=""></span>
-          <button class="ms-go" type="button" data-view="view-records"><span>Browse the records &rarr;</span></button>
-        </div>
-
-        <div class="ms-face ms-back">
-          <div class="ms-accent" style="top:200px;left:120px;right:120px"></div>
-          <div class="ms-neon">Olivia's Music Store<small>Open daily</small></div>
-          <div class="ms-frame fl"><img src="../images/music/sheet.webp" alt=""></div>
-          <div class="ms-frame fr"><img src="../images/music/vinyl.webp" alt=""></div>
-        </div>
-
-        <div class="ms-beam b1" style="left:375px;transform:translateZ(-420px)"><i class="ms-dust"></i></div>
-        <div class="ms-beam b2" style="left:560px;transform:translateZ(-420px)"><i class="ms-dust"></i></div>
-        <div class="ms-beam b3" style="left:735px;transform:translateZ(-420px)"><i class="ms-dust"></i></div>
-        <div class="ms-spot" id="msSpot"></div>
-
-        <div class="ms-stage-top"></div>
-        <div class="ms-stage-f front"></div><div class="ms-stage-f sl"></div><div class="ms-stage-f sr"></div>
-      <button class="ms-stand" type="button" data-inst="piano" aria-label="Piano &amp; keys" style="--x:350px;--z:-600px;--w:330px;bottom:56px"><span class="ms-best">&#9733; Best seller</span><img src="../images/music/piano.webp" alt=""><span class="ms-tag"><b>Piano &amp; keys</b><i><mark class="todo">? yrs</mark></i></span></button>
-      <button class="ms-stand" type="button" data-inst="drums" aria-label="Drums" style="--x:720px;--z:-570px;--w:300px;bottom:56px"><img src="../images/music/drums.webp" alt=""><span class="ms-tag"><b>Drums</b><i><mark class="todo">? yrs</mark></i></span></button>
-      <span class="ms-stand" style="--x:915px;--z:-470px;--w:140px;bottom:56px;pointer-events:none;cursor:default"><img src="../images/music/amp.webp" alt=""></span>
-      <button class="ms-stand" type="button" data-inst="worship" aria-label="Worship band" style="--x:470px;--z:-330px;--w:130px;bottom:56px"><img src="../images/music/stand.webp" alt=""><span class="ms-tag"><b>Worship band</b><i><mark class="todo">? yrs</mark></i></span></button>
-      <button class="ms-stand" type="button" data-inst="vocals" aria-label="Vocals &amp; choir" style="--x:650px;--z:-310px;--w:78px;bottom:56px"><img src="../images/music/mic.webp" alt=""><span class="ms-tag"><b>Vocals &amp; choir</b><i><mark class="todo">? yrs</mark></i></span></button>
-      <button class="ms-stand" type="button" data-inst="guitar" aria-label="Guitar" style="--x:780px;--z:-340px;--w:84px;bottom:56px"><img src="../images/music/guitar.webp" alt=""><span class="ms-tag"><b>Guitar</b><i><mark class="todo">? yrs</mark></i></span></button>
+  <!-- Instruments: one sideways-scrolling carousel; tapping an object opens it at that instrument -->
+  <div class="sh-overlay" id="panel-inst" hidden>
+    <div class="sh-panel" role="dialog" aria-modal="true" aria-label="Instruments">
+      <button class="sh-x" type="button" aria-label="Close">&times;</button>
+      <div class="sh-track" id="shTrack">
+        <article class="sh-card" id="card-piano" aria-label="Piano &amp; keys">
+          <div class="sh-art"><span class="sh-best">&#9733; Best seller</span><img src="../images/music/piano.webp" alt="" loading="lazy"></div>
+          <div class="sh-text">
+            <p class="sh-count">1 of 8</p>
+            <h2>Piano &amp; keys</h2>
+            <span class="sh-tag"><mark class="todo">? yrs</mark> played</span>
+            <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[Who taught you, how you got into it, a moment you remember.]</mark> ATCL Diploma, Level 4. Today I teach piano and vocals at Dalkeith Road School of Music.</p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value, e.g. patience, practising when no one is watching.]</mark></p></div>
+  </div>
+            <div class="try-piano"><p><b>Play it.</b> Tap the keys, or press <kbd>A</kbd>&ndash;<kbd>K</kbd> (sound on).</p>
+            <div class="keys" id="keys"><button class="key w" type="button" data-n="60" data-k="a"><span>A</span></button><button class="key w" type="button" data-n="62" data-k="s"><span>S</span></button><button class="key w" type="button" data-n="64" data-k="d"><span>D</span></button><button class="key w" type="button" data-n="65" data-k="f"><span>F</span></button><button class="key w" type="button" data-n="67" data-k="g"><span>G</span></button><button class="key w" type="button" data-n="69" data-k="h"><span>H</span></button><button class="key w" type="button" data-n="71" data-k="j"><span>J</span></button><button class="key w" type="button" data-n="72" data-k="k"><span>K</span></button><button class="key b" type="button" data-n="61" data-k="w" style="left:9.1%"><span>W</span></button><button class="key b" type="button" data-n="63" data-k="e" style="left:21.6%"><span>E</span></button><button class="key b" type="button" data-n="66" data-k="t" style="left:46.6%"><span>T</span></button><button class="key b" type="button" data-n="68" data-k="y" style="left:59.1%"><span>Y</span></button><button class="key b" type="button" data-n="70" data-k="u" style="left:71.6%"><span>U</span></button></div></div>
+          </div>
+        </article>
+        <article class="sh-card" id="card-guitar" aria-label="Acoustic guitar">
+          <div class="sh-art"><img src="../images/music/guitar.webp" alt="" loading="lazy"></div>
+          <div class="sh-text">
+            <p class="sh-count">2 of 8</p>
+            <h2>Acoustic guitar</h2>
+            <span class="sh-tag"><mark class="todo">? yrs</mark> played</span>
+            <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value.]</mark></p></div>
+  </div>
+          </div>
+        </article>
+        <article class="sh-card" id="card-electric" aria-label="Electric guitar">
+          <div class="sh-art"><img src="../images/music/electric.webp" alt="" loading="lazy"></div>
+          <div class="sh-text">
+            <p class="sh-count">3 of 8</p>
+            <h2>Electric guitar</h2>
+            <span class="sh-tag"><mark class="todo">? yrs</mark> played</span>
+            <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up, and where you play it, e.g. worship band or at home.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value.]</mark></p></div>
+  </div>
+          </div>
+        </article>
+        <article class="sh-card" id="card-violin" aria-label="Violin">
+          <div class="sh-art"><img src="../images/music/violin.webp" alt="" loading="lazy"></div>
+          <div class="sh-text">
+            <p class="sh-count">4 of 8</p>
+            <h2>Violin</h2>
+            <span class="sh-tag"><mark class="todo">? yrs</mark> played</span>
+            <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up.]</mark> I played in the St Joseph's Strings Ensemble in 2023.</p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[e.g. listening to the people next to you.]</mark></p></div>
+  </div>
+          </div>
+        </article>
+        <article class="sh-card" id="card-ukulele" aria-label="Ukulele">
+          <div class="sh-art"><img src="../images/music/ukulele.webp" alt="" loading="lazy"></div>
+          <div class="sh-text">
+            <p class="sh-count">5 of 8</p>
+            <h2>Ukulele</h2>
+            <span class="sh-tag"><mark class="todo">? yrs</mark> played</span>
+            <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value.]</mark></p></div>
+  </div>
+          </div>
+        </article>
+        <article class="sh-card" id="card-drums" aria-label="Drums">
+          <div class="sh-art"><img src="../images/music/drums.webp" alt="" loading="lazy"></div>
+          <div class="sh-text">
+            <p class="sh-count">6 of 8</p>
+            <h2>Drums</h2>
+            <span class="sh-tag"><mark class="todo">? yrs</mark> played</span>
+            <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up, and where you play them.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value, e.g. keeping time for the whole band.]</mark></p></div>
+  </div>
+          </div>
+        </article>
+        <article class="sh-card" id="card-vocals" aria-label="Vocals &amp; choir">
+          <div class="sh-art"><img src="../images/music/mic.webp" alt="" loading="lazy"></div>
+          <div class="sh-text">
+            <p class="sh-count">7 of 8</p>
+            <h2>Vocals &amp; choir</h2>
+            <span class="sh-tag"><mark class="todo">? yrs</mark> played</span>
+            <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p>Choir took me to gold at the World Virtual Choir Festival (2020), Busan (2021) and Bali (2022). <mark class="todo">[How you got started singing.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[e.g. blending your voice with others.]</mark></p></div>
+  </div>
+          </div>
+        </article>
+        <article class="sh-card" id="card-worship" aria-label="Worship band">
+          <div class="sh-art"><img src="../images/music/stand.webp" alt="" loading="lazy"></div>
+          <div class="sh-text">
+            <p class="sh-count">8 of 8</p>
+            <h2>Worship band</h2>
+            <span class="sh-tag"><mark class="todo">? yrs</mark> played</span>
+            <div class="inst-facts">
+    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year you joined]</mark></p></div>
+    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[Which instrument(s) you play in the band, when you started leading worship, and what a Sunday looks like.]</mark></p></div>
+    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[e.g. music is for serving others, not performing.]</mark></p></div>
+  </div>
+          </div>
+        </article>
+      </div>
+      <div class="sh-nav">
+        <button class="sh-arrow" type="button" data-step="-1" aria-label="Previous instrument"><i class="fas fa-arrow-left"></i></button>
+        <div class="sh-dots" id="shDots"></div>
+        <button class="sh-arrow" type="button" data-step="1" aria-label="Next instrument"><i class="fas fa-arrow-right"></i></button>
       </div>
     </div>
   </div>
 
-  <section class="ms-mobile" id="msMobile">
-    <h1>Olivia's Music Store</h1>
-    <p>Come on in. The full stage is best on a bigger screen, so here are the doors.</p>
-    <button type="button" data-view="view-wall">The Wall: every instrument</button>
-    <button type="button" data-view="view-records">Song recs: the record crate</button>
-  </section>
-
-  <section class="ms-view" id="view-wall" hidden>
-    <div class="ms-vhead"><button class="ms-back-btn" type="button" data-back><i class="fas fa-arrow-left"></i> Back to the store</button><h2>The Wall<em>every tag shows years played</em></h2></div>
-    <div class="ms-row ms-best-row">
-      <button class="ms-it" type="button" data-inst="piano" style="--w:320px"><span class="ms-best">&#9733; Best seller</span><img src="../images/music/piano.webp" alt=""><span class="ms-tag"><b>Piano &amp; keys</b><i><mark class="todo">? yrs</mark></i></span></button>
-      <p class="ms-note"><b>Best seller.</b> Piano and keys are what I'm best at (ATCL Diploma, Level 4). Tap it to read the story, then try the keys on the piano below.</p>
-    </div>
-    <div class="ms-label">Hanging on the wall</div>
-    <div class="ms-row pegs"><button class="ms-it hung" type="button" data-inst="guitar" style="--w:104px"><img src="../images/music/guitar.webp" alt=""><span class="ms-tag"><b>Guitar</b><i><mark class="todo">? yrs</mark></i></span></button><button class="ms-it hung" type="button" data-inst="electric" style="--w:104px"><img src="../images/music/electric.webp" alt=""><span class="ms-tag"><b>Electric guitar</b><i><mark class="todo">? yrs</mark></i></span></button><button class="ms-it hung" type="button" data-inst="ukulele" style="--w:98px"><img src="../images/music/ukulele.webp" alt=""><span class="ms-tag"><b>Ukulele</b><i><mark class="todo">? yrs</mark></i></span></button><button class="ms-it hung" type="button" data-inst="violin" style="--w:150px"><img src="../images/music/violin.webp" alt=""><span class="ms-tag"><b>Violin</b><i><mark class="todo">? yrs</mark></i></span></button></div>
-    <div class="ms-label">On the stage</div>
-    <div class="ms-row"><button class="ms-it" type="button" data-inst="drums" style="--w:250px"><img src="../images/music/drums.webp" alt=""><span class="ms-tag"><b>Drums</b><i><mark class="todo">? yrs</mark></i></span></button><button class="ms-it" type="button" data-inst="vocals" style="--w:84px"><img src="../images/music/mic.webp" alt=""><span class="ms-tag"><b>Vocals &amp; choir</b><i><mark class="todo">? yrs</mark></i></span></button><button class="ms-it" type="button" data-inst="worship" style="--w:150px"><img src="../images/music/stand.webp" alt=""><span class="ms-tag"><b>Worship band</b><i><mark class="todo">? yrs</mark></i></span></button></div>
-  </section>
-
-  <section class="ms-view" id="view-records" hidden>
-    <div class="ms-vhead"><button class="ms-back-btn" type="button" data-back><i class="fas fa-arrow-left"></i> Back to the store</button><h2>Song Recs<em>pull a record from the crate</em></h2></div>
-    <div class="ms-vintage">
-      <img src="../images/music/boombox.webp" alt="" style="--w:220px"><img src="../images/music/cassette.webp" alt="" style="--w:160px"><img src="../images/music/headphones.webp" alt="" style="--w:120px"><img src="../images/music/coffee.webp" alt="" style="--w:150px"><img src="../images/music/sheet.webp" alt="" style="--w:170px">
-    </div>
-    <div class="ms-rec">
+  <!-- Song recs: the record crate -->
+  <div class="sh-overlay" id="panel-records" hidden>
+    <div class="sh-panel sh-rec" role="dialog" aria-modal="true" aria-label="Song recs">
+      <button class="sh-x" type="button" aria-label="Close">&times;</button>
+      <p class="sh-count">Song recs</p>
+      <h2>Pull a record from the crate</h2>
+      <div class="sh-rec-grid">
       <div class="ms-crate" id="crate"></div>
       <div class="ms-spin">
         <img src="../images/music/turntable.webp" alt="">
         <p class="now" id="nowSpin">Pick a record to hear it.</p>
         <iframe id="recEmbed" title="Song rec" width="100%" height="152" frameborder="0" allow="encrypted-media" loading="lazy" hidden></iframe>
         <button class="ms-shuffle" type="button" id="shuffleRecs"><i class="fas fa-shuffle"></i> New crate</button>
+        </div>
       </div>
     </div>
-  </section>
-
-  <section class="ms-piano" id="msPiano">
-    <div class="try-piano">
-      <p><i class="fas fa-music"></i> <b>Try the piano.</b> Tap the keys, or press <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> (sound on).</p>
-      <div class="keys" id="keys"><button class="key w" type="button" data-n="60" data-k="a"><span>A</span></button><button class="key w" type="button" data-n="62" data-k="s"><span>S</span></button><button class="key w" type="button" data-n="64" data-k="d"><span>D</span></button><button class="key w" type="button" data-n="65" data-k="f"><span>F</span></button><button class="key w" type="button" data-n="67" data-k="g"><span>G</span></button><button class="key w" type="button" data-n="69" data-k="h"><span>H</span></button><button class="key w" type="button" data-n="71" data-k="j"><span>J</span></button><button class="key w" type="button" data-n="72" data-k="k"><span>K</span></button><button class="key b" type="button" data-n="61" data-k="w" style="left:9.1%"><span>W</span></button><button class="key b" type="button" data-n="63" data-k="e" style="left:21.6%"><span>E</span></button><button class="key b" type="button" data-n="66" data-k="t" style="left:46.6%"><span>T</span></button><button class="key b" type="button" data-n="68" data-k="y" style="left:59.1%"><span>Y</span></button><button class="key b" type="button" data-n="70" data-k="u" style="left:71.6%"><span>U</span></button></div>
-    </div>
-  </section>
-</div>
+  </div>
 </main>
 
-<template id="tpl-piano" data-title="Piano &amp; keys" data-emoji="🎹">
-  <div class="inst-facts">
-    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
-    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[Who taught you, how you got into it, a moment you remember.]</mark> ATCL Diploma, Level 4. Today I teach piano and vocals at Dalkeith Road School of Music.</p></div>
-    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value, e.g. patience, practising when no one is watching.]</mark></p></div>
-  </div>
-</template>
-<template id="tpl-guitar" data-title="Guitar" data-emoji="🎸">
-  <div class="inst-facts">
-    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
-    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up.]</mark></p></div>
-    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value.]</mark></p></div>
-  </div>
-</template>
-<template id="tpl-electric" data-title="Electric guitar" data-emoji="🎸">
-  <div class="inst-facts">
-    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
-    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up, and where you play it, e.g. worship band or at home.]</mark></p></div>
-    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value.]</mark></p></div>
-  </div>
-</template>
-<template id="tpl-violin" data-title="Violin" data-emoji="🎻">
-  <div class="inst-facts">
-    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
-    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up.]</mark> I played in the St Joseph's Strings Ensemble in 2023.</p></div>
-    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[e.g. listening to the people next to you.]</mark></p></div>
-  </div>
-</template>
-<template id="tpl-ukulele" data-title="Ukulele" data-emoji="🎶">
-  <div class="inst-facts">
-    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
-    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up.]</mark></p></div>
-    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value.]</mark></p></div>
-  </div>
-</template>
-<template id="tpl-drums" data-title="Drums" data-emoji="🥁">
-  <div class="inst-facts">
-    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
-    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[How you picked it up, and where you play them.]</mark></p></div>
-    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[One lesson or value, e.g. keeping time for the whole band.]</mark></p></div>
-  </div>
-</template>
-<template id="tpl-vocals" data-title="Vocals &amp; choir" data-emoji="🎤">
-  <div class="inst-facts">
-    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year / age you started]</mark></p></div>
-    <div class="fact"><h4>How I picked it up</h4><p>Choir took me to gold at the World Virtual Choir Festival (2020), Busan (2021) and Bali (2022). <mark class="todo">[How you got started singing.]</mark></p></div>
-    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[e.g. blending your voice with others.]</mark></p></div>
-  </div>
-</template>
-<template id="tpl-worship" data-title="Worship band" data-emoji="🙌">
-  <div class="inst-facts">
-    <div class="fact"><h4>Since when</h4><p><mark class="todo">[year you joined]</mark></p></div>
-    <div class="fact"><h4>How I picked it up</h4><p><mark class="todo">[Which instrument(s) you play in the band, when you started leading worship, and what a Sunday looks like.]</mark></p></div>
-    <div class="fact"><h4>What it taught me</h4><p><mark class="todo">[e.g. music is for serving others, not performing.]</mark></p></div>
-  </div>
-</template>
-<script src="../js/songs.js?v=43"></script>
-<script src="../js/cart.js?v=43"></script>
-<script src="../js/music.js?v=43"></script>
-<script src="../js/store.js?v=43"></script>
+<script src="../js/songs.js?v=46"></script>
+<script src="../js/cart.js?v=46"></script>
+<script src="../js/cafe.js?v=46"></script>
+<script src="../js/store.js?v=46"></script>
 </body>
 </html>
