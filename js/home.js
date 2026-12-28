@@ -1,8 +1,5 @@
-// Home page: milk rises over the street café as you scroll into the shop,
-// and the dancing chicks hop in to point the way to the kitchen.
+// Home page: milk rises over the street café as you scroll into the shop.
 (function () {
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     /* ---------- milk wave over the hero ---------- */
     var hero = document.querySelector('.hero-scene');
     var milk = document.getElementById('milk');
@@ -20,21 +17,4 @@
         rise();
     }
 
-    /* ---------- chicks hop in when they come into view ---------- */
-    var guide = document.getElementById('chickGuide');
-    if (guide) {
-        if (still) {
-            guide.classList.add('in');
-        } else {
-            // they hop in once the sign is well inside the screen, then stay
-            var check = function () {
-                if (guide.getBoundingClientRect().top < window.innerHeight * 0.75) {
-                    guide.classList.add('in');
-                    window.removeEventListener('scroll', check);
-                }
-            };
-            window.addEventListener('scroll', check, { passive: true });
-            check();
-        }
-    }
 })();
