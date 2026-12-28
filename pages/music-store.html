@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Live at the Coffeehouse | Olivia's Coffeehouse</title>
-    <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green"; if (sessionStorage.getItem("pour")) document.documentElement.classList.add("pouring-in");</script>
+    <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green"; var pour = sessionStorage.getItem("pour"); if (pour) document.documentElement.classList.add("pouring-in", pour === "music" ? "pour-music" : "pour-run");</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/styles.css?v=60">
-    <link rel="stylesheet" href="../css/music-store.css?v=60">
+    <link rel="stylesheet" href="../css/styles.css?v=61">
+    <link rel="stylesheet" href="../css/music-store.css?v=61">
 </head>
 <body>
 <div class="awning"></div>
@@ -188,10 +188,10 @@
   </div>
 </main>
 
-<script src="../js/songs.js?v=60"></script>
-<script src="../js/cart.js?v=60"></script>
-<script src="../js/cafe.js?v=60"></script>
-<script src="../js/store.js?v=60"></script>
-<script src="../js/transition.js?v=60"></script>
+<script src="../js/songs.js?v=61"></script>
+<script src="../js/cart.js?v=61"></script>
+<script src="../js/cafe.js?v=61"></script>
+<script src="../js/store.js?v=61"></script>
+<script src="../js/transition.js?v=61"></script>
 </body>
 </html>

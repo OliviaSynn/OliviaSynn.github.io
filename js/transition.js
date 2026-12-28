@@ -1,13 +1,27 @@
-// Milk-pour page transition: clicking through to another page of the site pours milk up the screen,
-// then the next page opens under the milk and it drains away. Once the milk is up, the little chick
-// dashes in from the left and runs on the spot in the middle while the page loads; on the new page it
-// dashes off to the right and the milk drains. Heading to the music corner, the three dancing chicks
-// ride the milk instead. The <head> of each page adds "pouring-in" early so there's no flash.
+// Milk-pour page transition, one continuous sequence across two pages:
+//   1. the milk rises up the screen            (0.55s)
+//   2. the little chick dashes in from the left (0.4s), then runs on the spot in the middle
+//   3. the next page opens: its <head> paints the same milk and the same running chick from the
+//      very first frame (html.pour-run in styles.css), so nothing blinks while it loads
+//   4. the chick runs a moment longer, dashes off to the right (0.35s)
+//   5. the milk pulls down and the page is there (0.7s)
+// Heading to the music corner, the three dancing chicks ride the milk instead of the runner.
 (function () {
     var html = document.documentElement;
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var me = document.querySelector('script[src*="js/transition.js"]');
     var root = me ? me.src.replace(/js\/transition\.js.*$/, '') : '';
+    var RUNNER = root + 'images/gifs/chicken-right.gif';
+    var CHICKS = root + 'images/gifs/chicken-left.gif';
+
+    var T = {
+        rise: 550,      // matches .pour-screen.rise
+        dashIn: 400,    // matches .dash-in
+        runHere: 200,   // running in the middle before the page changes
+        runThere: 350,  // running in the middle once the new page is ready
+        dashOut: 350,   // matches .dash-out
+        drain: 700      // matches .pour-screen.drain
+    };
 
     function wave(amp, period) {
         var d = 'M0 40';
@@ -17,48 +31,63 @@
         return d + ' V80 H0 Z';
     }
 
-    function makeMilk(withChicks) {
+    function makeMilk(music) {
         var el = document.createElement('div');
         el.className = 'pour-screen';
         el.setAttribute('aria-hidden', 'true');
         el.innerHTML =
             '<svg class="milk-wave back" viewBox="0 0 2880 80" preserveAspectRatio="none"><path d="' + wave(22, 720) + '"/></svg>' +
             '<svg class="milk-wave" viewBox="0 0 2880 80" preserveAspectRatio="none"><path d="' + wave(16, 480) + '"/></svg>' +
-            (withChicks ? '<img class="pour-chicks" src="' + root + 'images/gifs/chicken-left.gif" alt="">' +
-                          '<p class="pour-note">To the music corner&hellip;</p>'
-                        : '<img class="pour-runner" src="' + root + 'images/gifs/chicken-right.gif" alt="">');
+            (music ? '<img class="pour-chicks" src="' + CHICKS + '" alt=""><p class="pour-note">To the music corner&hellip;</p>'
+                   : '<img class="pour-runner" src="' + RUNNER + '" alt="">');
         document.body.appendChild(el);
         return el;
     }
 
-    /* ---------- arriving: start covered, then drain ---------- */
+    // Resolves once the image can be shown (or straight away if it can't be checked)
+    function ready(img) {
+        if (img.decode) return img.decode().catch(function () {});
+        return Promise.resolve();
+    }
+
+    function uncover() { html.classList.remove('pouring-in', 'pour-run', 'pour-music'); }
+
+    /* ---------- arriving: already covered by the <head>; take over, then drain ---------- */
     var arriving = sessionStorage.getItem('pour');
     sessionStorage.removeItem('pour');
     if (arriving && !still) {
         var music = arriving === 'music';
         var cover = makeMilk(music);
         cover.classList.add('full');
-        html.classList.remove('pouring-in');
-        void cover.offsetWidth;
         var drain = function () {
             cover.classList.remove('full');
             cover.classList.add('drain');
-            setTimeout(function () { cover.remove(); }, 900);
+            setTimeout(function () { cover.remove(); }, T.drain + 100);
         };
-        if (music) {
-            setTimeout(drain, 650);
-        } else {
-            // keep running a moment, dash off to the right, then the milk pulls down
-            var runner = cover.querySelector('.pour-runner');
-            setTimeout(function () { runner.classList.add('dash-out'); }, 450);
-            setTimeout(drain, 800);
-        }
+        // Swap the head's painted cover for the real one only once its image is decoded
+        ready(cover.querySelector('img')).then(function () {
+            uncover();
+            if (music) {
+                setTimeout(drain, 650);
+            } else {
+                var runner = cover.querySelector('.pour-runner');
+                setTimeout(function () {
+                    runner.classList.add('dash-out');
+                    setTimeout(drain, T.dashOut);
+                }, T.runThere);
+            }
+        });
     } else {
-        html.classList.remove('pouring-in');
+        uncover();
     }
 
-    /* ---------- leaving: pour, then go ---------- */
     if (still) return;
+
+    // Have both GIFs ready before anyone clicks
+    [RUNNER, CHICKS].forEach(function (src) { var i = new Image(); i.src = src; });
+
+    /* ---------- leaving: rise, dash in, run, go ---------- */
+    var leaving = false;
     document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href]');
         if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -69,23 +98,31 @@
         if (url.pathname === location.pathname) return;           // same page (e.g. #starters): just scroll
         if (!/\.html$|\/$/.test(url.pathname)) return;            // files like PDFs or images
         e.preventDefault();
+        if (leaving) return;                                      // a second click mid-pour changes nothing
+        leaving = true;
         var music = /music-store\.html$/.test(url.pathname);
-        sessionStorage.setItem('pour', music ? 'music' : '1');
+        sessionStorage.setItem('pour', music ? 'music' : 'run');
         var milk = makeMilk(music);
         void milk.offsetWidth;
         milk.classList.add('rise');
+        var go = function () { location.href = url.href; };
         if (music) {
-            setTimeout(function () { location.href = url.href; }, 900);
-        } else {
-            // the milk is up; the chick dashes in from the left, runs a moment, and the next page loads
-            var runner = milk.querySelector('.pour-runner');
-            setTimeout(function () { runner.classList.add('dash-in'); }, 480);
-            setTimeout(function () { location.href = url.href; }, 1100);
+            setTimeout(go, T.rise + 350);
+            return;
         }
+        var runner = milk.querySelector('.pour-runner');
+        setTimeout(function () {                                  // milk is fully up
+            runner.classList.add('dash-in');
+            setTimeout(go, T.dashIn + T.runHere);                 // in the middle, running, then away
+        }, T.rise);
     });
 
     // Coming back with the browser's back button can restore a page still covered in milk
     window.addEventListener('pageshow', function (e) {
-        if (e.persisted) document.querySelectorAll('.pour-screen').forEach(function (m) { m.remove(); });
+        if (e.persisted) {
+            leaving = false;
+            uncover();
+            document.querySelectorAll('.pour-screen').forEach(function (m) { m.remove(); });
+        }
     });
 })();
