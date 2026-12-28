@@ -58,6 +58,13 @@
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 
+    // Arriving from a "Used in" link on the menu (kitchen.html#esg): open that recipe
+    var wanted = location.hash.slice(1);
+    if (/^[a-z]+$/.test(wanted)) {
+        var t = kitchen.querySelector('.ticket[data-recipe="' + wanted + '"]');
+        if (t) setTimeout(function () { open(t); }, 700);
+    }
+
     /* ---------- the service bell ---------- */
     var bell = document.createElement('button');
     bell.type = 'button';

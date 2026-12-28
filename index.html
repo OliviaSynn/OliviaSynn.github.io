@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=52">
+    <link rel="stylesheet" href="css/styles.css?v=53">
 </head>
 <body>
 
@@ -22,8 +22,8 @@
   <a class="brand" href="#top">Olivia's Coffeehouse</a>
   <nav>
     <a href="#starters">Starters</a>
-    <a href="#brew">Brew</a>
     <a href="#mains">Mains</a>
+    <a href="#specials">Specials</a>
     <a href="pages/order-history.html">Order history</a>
     <a href="#community">Community</a>
     <a href="pages/music-store.html">Music store</a>
@@ -48,134 +48,120 @@
 </section>
 
 <div class="inside">
-<section class="bento">
-  <div class="tile"><i class="fas fa-door-open"></i><h4>Open for graduate roles</h4><p>From July 2027<br>Perth, WA</p></div>
-  <div class="tile alt"><i class="fas fa-lightbulb"></i><h4>Chef's note</h4><p>Don't think too much.<br>Just do it.</p></div>
-  <div class="tile"><i class="fas fa-language"></i><h4>We speak</h4><p>English &middot; Mandarin &middot; Malay</p></div>
-</section>
+<section class="counter" id="menu" aria-label="The counter: menu, now serving and the kitchen">
 
-<main class="board">
+  <div class="wall-notes">
+    <div class="tile"><i class="fas fa-briefcase"></i><h4>Available for graduate roles</h4><p>From July 2027 &middot; Perth, WA</p></div>
+    <div class="tile alt"><i class="fas fa-lightbulb"></i><h4>Chef's note</h4><p>Don't think too much. Just do it.</p></div>
+    <div class="tile"><i class="fas fa-globe"></i><h4>Languages</h4><p>English &middot; Mandarin &middot; Malay</p></div>
+  </div>
 
-  <div class="menu-wrap">
-  <div class="menu-paper">
-    <div class="menu-head">
-      <span>&#9733;</span> THE MENU <span>&#9733;</span>
-      <small>Freshly baked since 2024</small>
-    </div>
+  <div class="counter-top">
 
-    <div class="menu-cols">
+    <a class="chick-guide" id="chickGuide" href="pages/kitchen.html">
+      <span class="guide-sign">Psst&hellip; the kitchen's this way <i class="fas fa-arrow-right"></i></span>
+      <img src="images/gifs/chicken-right.gif" alt="A little chick pointing to the kitchen" width="317" height="337" loading="lazy">
+    </a>
 
-      <div class="col">
-        <section id="starters" class="menu-section">
-          <h3><i class="fas fa-bell-concierge"></i>Starters <em>about me &middot; order all four</em></h3>
+    <div class="book" id="book" data-view="cover">
+      <div class="book-tabs" role="tablist" aria-label="Menu pages">
+        <button type="button" role="tab" data-view="starters"><span class="wide">Starters &amp; Mains</span><span class="narrow">Starters</span></button>
+        <button type="button" role="tab" data-view="mains" class="narrow-only">Mains</button>
+        <button type="button" role="tab" data-view="specials">House specials</button>
+      </div>
+
+      <button type="button" class="book-cover" aria-label="Open the menu">
+        <span class="cover-inner">
+          <span class="cover-small">Olivia's Coffeehouse</span>
+          <span class="cover-title">Menu</span>
+          <span class="cover-rule"><i class="fas fa-mug-hot"></i></span>
+          <span class="cover-small">Freshly baked since 2024</span>
+          <span class="cover-open">Tap to open <i class="fas fa-arrow-right"></i></span>
+        </span>
+      </button>
+
+      <div class="spread" data-spread="menu">
+        <section id="starters" class="bk-page menu-section" data-page="starters">
+          <p class="running">Olivia's Coffeehouse &middot; Menu</p>
+          <h3><i class="fas fa-bell-concierge"></i>Starters <em>meet the chef</em></h3>
           <ul class="items">
             <li><a class="row" data-item-link="my-story" href="#starters"><span class="name"><i class="fas fa-book-open"></i>My Story</span><span class="dots"></span><span class="price">view</span></a>
               <p class="desc">Where I'm from and how I got here. 2 min read.</p></li>
             <li><a class="row" data-item-link="education" href="#starters"><span class="name"><i class="fas fa-graduation-cap"></i>Education</span><span class="dots"></span><span class="price">view</span></a>
               <p class="desc">BSc Cybersecurity at UWA, with a side of Python. 2 min read.</p></li>
-            <li><a class="row" data-item-link="interests" href="#starters"><span class="name"><i class="fas fa-heart"></i>Interests</span><span class="dots"></span><span class="price">view</span></a>
+            <li><a class="row" data-item-link="interests" href="#starters"><span class="name"><i class="fas fa-music"></i>Interests</span><span class="dots"></span><span class="price">view</span></a>
               <p class="desc">Piano, vocals, teaching and good food. 1 min read.</p></li>
-            <li><a class="row" data-item-link="fun-facts" href="#starters"><span class="name"><i class="fas fa-star"></i>Fun Facts</span><span class="dots"></span><span class="price">view</span></a>
-              <p class="desc">Little things about me. Allergen: bad puns. 1 min read.</p></li>
+            <li><a class="row" data-item-link="fun-facts" href="#starters"><span class="name"><i class="fas fa-star"></i>Off the menu</span><span class="dots"></span><span class="price">view</span></a>
+              <p class="desc">A little peek into my world. Allergen: bad puns. 1 min read.</p></li>
           </ul>
-          <p class="tip"><i class="fas fa-circle-info"></i> Tap a starter to read it, then add it to your cart. Add all four, then place your order from the basket.</p>
+          <p class="tip"><i class="fas fa-circle-info"></i> Tap a starter to read it, then add it to your basket. Add all four, then place your order.</p>
         </section>
-        <img class="menu-art" src="images/music/coffee.webp" alt="" loading="lazy">
-      </div>
-
-      <div class="col">
-        <section id="mains" class="menu-section">
-          <h3><i class="fas fa-utensils"></i>Mains <em>projects &middot; 3 of 5</em></h3>
+        <section id="mains" class="bk-page menu-section" data-page="mains">
+          <p class="running">Projects &middot; 3 of 5</p>
+          <h3><i class="fas fa-utensils"></i>Mains <em>what I've built</em></h3>
           <ul class="items">
             <li><div class="row"><span class="name">Pen-Testing Challenge<span class="badge">chef's pick</span></span><span class="dots"></span><span class="price">2026</span></div>
-              <p class="desc">Team of 5. Ranked 1st in a capture-the-flag challenge after building a vulnerable server with a full attack path and solving 25+ web, network, crypto and AI prompt-injection challenges.</p></li>
+              <p class="desc">Ranked 1st with a team of five, solving 25+ challenges across web, network, crypto and AI.</p></li>
             <li><div class="row"><span class="name">HiRo Wellbeing Platform</span><span class="dots"></span><span class="price">2026</span></div>
-              <p class="desc">Client project. Role-restricted review actions with full audit logging, plus the OWASP-based threat model that scoped the client's penetration test. Being piloted in a school.</p></li>
+              <p class="desc">Role-restricted reviews and audit logging for a school wellbeing platform.</p></li>
             <li><div class="row"><span class="name">ESG NLP Pipeline</span><span class="dots"></span><span class="price">2026</span></div>
-              <p class="desc">UWA Business School. A Python pipeline filtering ESG statements from 300+ reports by 10 ASX companies, comparing BERT and Llama 3.3 on specificity and sentiment.</p></li>
+              <p class="desc">ESG statements from 300+ reports by 10 ASX companies, analysed with BERT and Llama 3.3.</p></li>
           </ul>
           <a class="kitchen-link" href="pages/kitchen.html">See all five in the kitchen <i class="fas fa-arrow-right"></i></a>
         </section>
-
       </div>
 
+      <div class="spread" data-spread="specials">
+        <section id="specials" class="bk-page menu-section" data-page="specials">
+          <p class="running">Olivia's Coffeehouse &middot; Specials</p>
+          <h3 class="sp-title"><i class="fas fa-mortar-pestle"></i>House specials <em>skills</em></h3>
+          <article class="special" style="--band:#5b3a26">
+            <h4>Security &amp; Risk</h4>
+            <p>Threat modelling (OWASP) &middot; access control &amp; audit logging &middot; penetration testing (Kali Linux) &middot; secure web development &middot; NIST CSF &middot; ISO 27001 &middot; Essential Eight</p>
+            <p class="used">Used in: <a href="pages/kitchen.html#pentest">Pen-Testing Challenge</a>, <a href="pages/kitchen.html#hiro">HiRo Wellbeing Platform</a></p>
+          </article>
+          <article class="special" style="--band:#6f7d5c">
+            <h4>Data &amp; AI</h4>
+            <p>Python &middot; SQL &amp; MySQL &middot; Excel pivot tables &middot; Hugging Face Transformers &middot; LLM APIs</p>
+            <p class="used">Used in: <a href="pages/kitchen.html#esg">ESG NLP Pipeline</a></p>
+          </article>
+        </section>
+        <section class="bk-page menu-section" data-page="specials">
+          <p class="running">Still cooking, always learning</p>
+          <article class="special" style="--band:#b0694a">
+            <h4>Web &amp; Tools</h4>
+            <p>PHP &middot; Flask &middot; HTML, CSS &amp; JavaScript &middot; Git &amp; GitHub &middot; Figma &middot; Canva</p>
+            <p class="used">Used in: <a href="pages/kitchen.html#plate">Plate Theory</a>, and this website</p>
+          </article>
+          <article class="special" style="--band:#a8812f">
+            <h4>Languages</h4>
+            <p>English &middot; Mandarin &middot; Malay</p>
+            <p class="used">Used in: <mark class="todo">[where you use them, e.g. teaching, church, family]</mark></p>
+          </article>
+          <img class="menu-art" src="images/music/coffee.webp" alt="" loading="lazy">
+        </section>
+      </div>
     </div>
+
+    <section id="now-serving" class="now-serving aframe">
+      <div class="chalkboard">
+        <p class="chalk-eyebrow">Now serving <em>work experience</em></p>
+        <ul>
+          <li><b>Software &amp; Web Development Intern</b><span>Tenaga Kenari</span></li>
+          <li><b>Piano, Vocal &amp; Academic Tutor</b><span>Dalkeith Road School of Music</span></li>
+          <li><b>Youth Leader</b><span>Kingsway Methodist Church</span></li>
+        </ul>
+        <a class="place-order" href="pages/order-history.html">See all past orders <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </section>
+
   </div>
+</section>
 
-  <section id="now-serving" class="now-serving aframe">
-    <div class="chalkboard">
-      <p class="chalk-eyebrow">Now serving <em>work experience</em></p>
-      <ul>
-        <li><b>Software &amp; Web Development Intern</b><span>Tenaga Kenari</span></li>
-        <li><b>Piano, Vocal &amp; Academic Tutor</b><span>Dalkeith Road School of Music</span></li>
-        <li><b>Youth Leader</b><span>Kingsway Methodist Church</span></li>
-      </ul>
-      <a class="place-order" href="pages/order-history.html">See all past orders <i class="fas fa-arrow-right"></i></a>
-    </div>
-  </section>
-  </div>
+<main class="board">
 
-  <a class="chick-guide" id="chickGuide" href="pages/kitchen.html">
-    <img src="images/gifs/chicken-right.gif" alt="A little chick running to the kitchen" width="317" height="337" loading="lazy">
-    <span class="guide-sign">Psst&hellip; the kitchen's this way <i class="fas fa-arrow-right"></i></span>
-  </a>
-
-  <section id="brew" class="beans" aria-labelledby="brewTitle">
-    <div class="beans-head">
-      <p class="brew-eyebrow">Sides &middot; skills</p>
-      <h2 id="brewTitle">The house blends</h2>
-      <p>Four blends I work with every day.</p>
-    </div>
-    <div class="bag-shelf">
-      <article class="bean-bag" style="--band:#4a2c1d">
-        <div class="bag-top" aria-hidden="true"></div>
-        <div class="bag-label">
-          <p class="bag-house">House blend &middot; No. 01</p>
-          <h3>Security &amp; Risk</h3>
-          <p class="bag-roast">Dark roast</p>
-          <div class="roast-meter" aria-label="Roast 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-          <p class="bag-notes-h">Tasting notes</p>
-          <ul class="bag-notes"><li>Threat modelling (OWASP)</li><li>Access control &amp; audit logging</li><li>Penetration testing (Kali Linux)</li><li>Secure web development</li><li>NIST CSF</li><li>ISO 27001</li><li>Essential Eight</li></ul>
-        </div>
-      </article>
-      <article class="bean-bag" style="--band:#788568">
-        <div class="bag-top" aria-hidden="true"></div>
-        <div class="bag-label">
-          <p class="bag-house">House blend &middot; No. 02</p>
-          <h3>Data &amp; AI</h3>
-          <p class="bag-roast">Medium roast</p>
-          <div class="roast-meter" aria-label="Roast 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
-          <p class="bag-notes-h">Tasting notes</p>
-          <ul class="bag-notes"><li>Python</li><li>SQL &amp; MySQL</li><li>Excel pivot tables</li><li>Hugging Face Transformers</li><li>LLM APIs</li></ul>
-        </div>
-      </article>
-      <article class="bean-bag" style="--band:#c77d5b">
-        <div class="bag-top" aria-hidden="true"></div>
-        <div class="bag-label">
-          <p class="bag-house">House blend &middot; No. 03</p>
-          <h3>Web &amp; Tools</h3>
-          <p class="bag-roast">Light roast</p>
-          <div class="roast-meter" aria-label="Roast 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-          <p class="bag-notes-h">Tasting notes</p>
-          <ul class="bag-notes"><li>PHP</li><li>Flask</li><li>HTML, CSS &amp; JavaScript</li><li>Git &amp; GitHub</li><li>Figma</li><li>Canva</li></ul>
-        </div>
-      </article>
-      <article class="bean-bag" style="--band:#b8892f">
-        <div class="bag-top" aria-hidden="true"></div>
-        <div class="bag-label">
-          <p class="bag-house">House blend &middot; No. 04</p>
-          <h3>Languages</h3>
-          <p class="bag-roast">Single origin, all fluent</p>
-          <div class="roast-meter" aria-label="Roast 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-          <p class="bag-notes-h">Tasting notes</p>
-          <ul class="bag-notes"><li>English</li><li>Mandarin</li><li>Malay</li></ul>
-        </div>
-      </article>
-    </div>
-  </section>
-
-
-  <section id="community" class="community">
+  
+<section id="community" class="community">
     <h2>The community table <em>faith, volunteering &amp; giving back</em></h2>
     <p class="community-intro">The best meals are shared. Pull up a chair.</p>
     <div class="table-top">
@@ -440,10 +426,11 @@
   </div>
 </template>
 
-<script src="js/cart.js?v=52"></script>
-<script src="js/script.js?v=52"></script>
-<script src="js/home.js?v=52"></script>
-<script src="js/cafe.js?v=52"></script>
-<script src="js/transition.js?v=52"></script>
+<script src="js/cart.js?v=53"></script>
+<script src="js/script.js?v=53"></script>
+<script src="js/home.js?v=53"></script>
+<script src="js/book.js?v=53"></script>
+<script src="js/cafe.js?v=53"></script>
+<script src="js/transition.js?v=53"></script>
 </body>
 </html>
