@@ -1,4 +1,4 @@
-// Music store: tap an object in the painted shop and its panel grows out of it while the shop blurs.
+// Music corner: tap an object in the painted corner and its panel grows out of it while the shop blurs.
 // Instruments share one sideways carousel; the records open the song-rec crate. Also runs the piano keys.
 (function () {
     const shop = document.getElementById('shop');

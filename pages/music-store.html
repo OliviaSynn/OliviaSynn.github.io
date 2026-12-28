@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The music store | Olivia's Coffeehouse</title>
+    <title>Live at the Coffeehouse | Olivia's Coffeehouse</title>
     <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green"; if (sessionStorage.getItem("pour")) document.documentElement.classList.add("pouring-in");</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/styles.css?v=54">
-    <link rel="stylesheet" href="../css/music-store.css?v=54">
+    <link rel="stylesheet" href="../css/styles.css?v=57">
+    <link rel="stylesheet" href="../css/music-store.css?v=57">
 </head>
 <body>
 <div class="awning"></div>
@@ -21,7 +21,7 @@
     <a href="../index.html#specials">Specials</a>
     <a href="../pages/order-history.html">Order history</a>
     <a href="../index.html#community">Community</a>
-    <a href="music-store.html" class="active">Music store</a>
+    <a href="music-store.html" class="active">Live music</a>
     <a href="../index.html#find-us">Takeaway</a>
     <button class="cart-btn" id="cartBtn" aria-label="Your order"><i class="fas fa-shopping-basket"></i><span id="cartCount">0</span></button>
   </nav>
@@ -30,20 +30,20 @@
 <main class="shop" id="shop">
   <div class="sh-scene" id="shScene">
     <a class="sh-back" href="../index.html#stores"><i class="fas fa-arrow-left"></i> Back to the coffeehouse</a>
-    <div class="sh-head"><h1>Olivia's Music Store</h1><p>Tap anything in the shop. Price tags show years played.</p></div>
-      <button class="sh-hot edge-t" type="button" data-open="guitar" style="left:1%;top:3%;width:16%;height:49%"><span>Guitars</span></button>
-      <button class="sh-hot edge-t" type="button" data-open="electric" style="left:17%;top:7%;width:5.5%;height:42%"><span>Electric guitar</span></button>
-      <button class="sh-hot" type="button" data-open="ukulele" style="left:22.5%;top:18%;width:4%;height:25%"><span>Ukulele</span></button>
-      <button class="sh-hot" type="button" data-open="violin" style="left:26.5%;top:18%;width:4.5%;height:24%"><span>Violin</span></button>
-      <button class="sh-hot" type="button" data-open="piano" style="left:30%;top:41%;width:25%;height:37%"><span>Piano &amp; keys &middot; best seller</span></button>
-      <button class="sh-hot" type="button" data-open="drums" style="left:55%;top:39%;width:12.5%;height:24%"><span>Drums</span></button>
-      <button class="sh-hot" type="button" data-open="vocals" style="left:67.5%;top:33%;width:3.5%;height:33%"><span>Vocals &amp; choir</span></button>
-      <button class="sh-hot edge-r" type="button" data-open="worship" style="left:71%;top:41%;width:7%;height:25%"><span>Worship band</span></button>
-      <button class="sh-hot edge-r edge-t" type="button" data-open="records" style="left:79%;top:4%;width:21%;height:52%"><span>Song recs</span></button>
-      <button class="sh-hot edge-r" type="button" data-open="records" style="left:76%;top:64%;width:24%;height:36%"><span>Song recs</span></button>
+    <div class="sh-head"><h1>Live at the Coffeehouse</h1><p>The music corner. Tap anything; the tags show years played.</p></div>
+      <button class="sh-hot edge-t" type="button" data-open="guitar" style="left:21.5%;top:12%;width:7.6%;height:38%"><span>Guitars</span></button>
+      <button class="sh-hot edge-t" type="button" data-open="electric" style="left:29.6%;top:12.5%;width:6.6%;height:36%"><span>Electric guitar</span></button>
+      <button class="sh-hot edge-t" type="button" data-open="guitar" style="left:36.4%;top:14%;width:5.2%;height:31%"><span>Guitars</span></button>
+      <button class="sh-hot" type="button" data-open="piano" style="left:35%;top:44%;width:13.5%;height:38%"><span>Piano &amp; keys &middot; best seller</span></button>
+      <button class="sh-hot" type="button" data-open="piano" style="left:53.5%;top:44%;width:9.5%;height:16%"><span>Piano &amp; keys &middot; best seller</span></button>
+      <button class="sh-hot" type="button" data-open="vocals" style="left:48.5%;top:39%;width:5%;height:53%"><span>Vocals &amp; choir</span></button>
+      <button class="sh-hot" type="button" data-open="worship" style="left:62.5%;top:48%;width:10%;height:15%"><span>Worship band</span></button>
+      <button class="sh-hot" type="button" data-open="drums" style="left:56%;top:63%;width:17.5%;height:28%"><span>Drums</span></button>
+      <button class="sh-hot edge-r edge-t" type="button" data-open="records" style="left:68%;top:4%;width:30%;height:32%"><span>Song recs</span></button>
+      <button class="sh-hot edge-r" type="button" data-open="records" style="left:74%;top:58%;width:21%;height:42%"><span>Song recs</span></button>
   </div>
 
-  <nav class="sh-list" aria-label="In the shop">
+  <nav class="sh-list" aria-label="In the music corner">
     <button type="button" data-open="piano">&#127929; Piano (best seller)</button>
     <button type="button" data-open="guitar">&#127928; Instruments</button>
     <button type="button" data-open="records">&#128191; Song recs</button>
@@ -188,10 +188,10 @@
   </div>
 </main>
 
-<script src="../js/songs.js?v=54"></script>
-<script src="../js/cart.js?v=54"></script>
-<script src="../js/cafe.js?v=54"></script>
-<script src="../js/store.js?v=54"></script>
-<script src="../js/transition.js?v=54"></script>
+<script src="../js/songs.js?v=57"></script>
+<script src="../js/cart.js?v=57"></script>
+<script src="../js/cafe.js?v=57"></script>
+<script src="../js/store.js?v=57"></script>
+<script src="../js/transition.js?v=57"></script>
 </body>
 </html>

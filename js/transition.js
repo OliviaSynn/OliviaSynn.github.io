@@ -1,5 +1,5 @@
 // Milk-pour page transition: clicking through to another page of the site pours milk up the screen,
-// then the next page opens under the milk and it drains away. Heading to the music store, the three
+// then the next page opens under the milk and it drains away. Heading to the music corner, the three
 // dancing chicks ride the milk. The <head> of each page adds "pouring-in" early so there's no flash.
 (function () {
     var html = document.documentElement;
@@ -23,7 +23,7 @@
             '<svg class="milk-wave back" viewBox="0 0 2880 80" preserveAspectRatio="none"><path d="' + wave(22, 720) + '"/></svg>' +
             '<svg class="milk-wave" viewBox="0 0 2880 80" preserveAspectRatio="none"><path d="' + wave(16, 480) + '"/></svg>' +
             (withChicks ? '<img class="pour-chicks" src="' + root + 'images/gifs/chicken-left.gif" alt="">' +
-                          '<p class="pour-note">To the music store&hellip;</p>' : '');
+                          '<p class="pour-note">To the music corner&hellip;</p>' : '');
         document.body.appendChild(el);
         return el;
     }

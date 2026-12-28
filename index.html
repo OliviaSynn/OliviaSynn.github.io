@@ -8,13 +8,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=54">
+    <link rel="stylesheet" href="css/styles.css?v=57">
 </head>
 <body>
 
 <div class="awning"></div>
 <div class="announce" id="announce" hidden>
-  <a href="pages/music-store.html"><span class="ping">NEW</span> Our <b>music store</b> is now open. Step inside <i class="fas fa-arrow-right"></i></a>
+  <a href="pages/music-store.html"><span class="ping">NEW</span> <b>Live music</b> in the back corner. Come and listen <i class="fas fa-arrow-right"></i></a>
   <button type="button" aria-label="Dismiss announcement">&times;</button>
 </div>
 
@@ -26,7 +26,7 @@
     <a href="#specials">Specials</a>
     <a href="pages/order-history.html">Order history</a>
     <a href="#community">Community</a>
-    <a href="pages/music-store.html">Music store</a>
+    <a href="pages/music-store.html">Live music</a>
     <a href="#find-us">Takeaway</a>
     <button class="cart-btn" id="cartBtn" aria-label="Your order"><i class="fas fa-shopping-basket"></i><span id="cartCount">0</span></button>
   </nav>
@@ -165,55 +165,44 @@
 <main class="board">
 
   
-<section id="community" class="community">
-    <h2>The community table <em>faith, volunteering &amp; giving back</em></h2>
-    <p class="community-intro">The best meals are shared. Pull up a chair.</p>
-    <div class="table-top">
-      <figure class="setting"><span class="plate">&#129379;</span><h4>Dream Builders Care</h4><p>Preparing and serving food for people sleeping rough.</p></figure>
-      <figure class="setting"><span class="plate">&#127858;</span><h4>Soup Pertiwi Kitchen</h4><p>Kitchen volunteer during my AUSMAT year in Kuala Lumpur.</p></figure>
-      <figure class="setting"><span class="plate">&#128062;</span><h4>My Pets Haven</h4><p>Animal shelter volunteer in Kuala Lumpur.</p></figure>
-      <figure class="setting"><span class="plate">&#127908;</span><h4>Worship band</h4><p>Playing in the band and leading worship.</p></figure>
-    </div>
+<section id="community" class="community scrapbook">
+    <div class="torn-paper">
+      <header class="sb-head">
+        <h2>Pull up a chair</h2>
+        <p class="sb-hand">The community table</p>
+      </header>
 
-    <div class="grace-row">
-      <figure class="grace-card">
-        <p class="grace-eyebrow">Grace before the meal</p>
-        <blockquote><mark class="todo">[A verse that means a lot to you]</mark></blockquote>
-        <figcaption><mark class="todo">[Book chapter:verse]</mark></figcaption>
-        <p class="grace-why"><mark class="todo">[Optional: one line on why it matters to you]</mark></p>
-      </figure>
-      <!-- Photos: put files in images/photos/community/ and swap each photo-slot div for
+      <!-- Photos: put files in images/photos/community/ and swap a photo-slot div for
            <img src="images/photos/community/NAME.jpg" alt="what's in the photo"> -->
-      <div class="photo-wall">
-        <figure class="polaroid" style="--r:-3deg">
-          <div class="photo-slot"><i class="fas fa-camera"></i><span>photo 1</span></div>
-          <figcaption><mark class="todo">[caption]</mark></figcaption>
+      <div class="sb-entries">
+        <figure class="snap" style="--r:-2.5deg">
+          <div class="photo-slot"><i class="fas fa-camera"></i><span>Dream Builders Care</span></div>
+          <figcaption><b>Dream Builders Care</b><span>Preparing and serving food for people sleeping rough.</span><span class="memory"><mark class="todo">[one real memory from it]</mark></span></figcaption>
         </figure>
-        <figure class="polaroid" style="--r:2deg">
-          <div class="photo-slot"><i class="fas fa-camera"></i><span>photo 2</span></div>
-          <figcaption><mark class="todo">[caption]</mark></figcaption>
+        <figure class="snap" style="--r:1.8deg">
+          <div class="photo-slot"><i class="fas fa-camera"></i><span>Soup Pertiwi Kitchen</span></div>
+          <figcaption><b>Soup Pertiwi Kitchen</b><span>Kitchen volunteer during my AUSMAT year in Kuala Lumpur.</span><span class="memory"><mark class="todo">[one real memory from it]</mark></span></figcaption>
         </figure>
-        <figure class="polaroid" style="--r:-1.5deg">
-          <div class="photo-slot"><i class="fas fa-camera"></i><span>photo 3</span></div>
-          <figcaption><mark class="todo">[caption]</mark></figcaption>
+        <figure class="snap" style="--r:-1.2deg">
+          <div class="photo-slot"><i class="fas fa-camera"></i><span>My Pets Haven</span></div>
+          <figcaption><b>My Pets Haven</b><span>Animal shelter volunteer in Kuala Lumpur.</span><span class="memory"><mark class="todo">[one real memory from it]</mark></span></figcaption>
         </figure>
-        <figure class="polaroid" style="--r:3deg">
-          <div class="photo-slot"><i class="fas fa-camera"></i><span>photo 4</span></div>
-          <figcaption><mark class="todo">[caption]</mark></figcaption>
-        </figure>
-        <figure class="polaroid" style="--r:-2deg">
-          <div class="photo-slot"><i class="fas fa-camera"></i><span>photo 5</span></div>
-          <figcaption><mark class="todo">[caption]</mark></figcaption>
-        </figure>
-        <figure class="polaroid" style="--r:1.5deg">
-          <div class="photo-slot"><i class="fas fa-camera"></i><span>photo 6</span></div>
-          <figcaption><mark class="todo">[caption]</mark></figcaption>
-        </figure>
+        <p class="sb-note">Give back,<br>always <i class="fas fa-heart"></i></p>
+      </div>
+
+      <h3 class="sb-sub">Little moments around the table</h3>
+      <div class="moments">
+        <figure class="snap m1" style="--r:-2deg"><div class="photo-slot"><i class="fas fa-camera"></i><span>a performance</span></div><figcaption><mark class="todo">[caption]</mark></figcaption></figure>
+        <figure class="snap m2" style="--r:2.5deg"><div class="photo-slot"><i class="fas fa-camera"></i><span>uni or a project</span></div><figcaption><mark class="todo">[caption]</mark></figcaption></figure>
+        <figure class="snap m3" style="--r:-1deg"><div class="photo-slot"><i class="fas fa-camera"></i><span>travel</span></div><figcaption><mark class="todo">[caption]</mark></figcaption></figure>
+        <figure class="snap m4" style="--r:1.5deg"><div class="photo-slot"><i class="fas fa-camera"></i><span>teaching</span></div><figcaption><mark class="todo">[caption]</mark></figcaption></figure>
+        <figure class="snap m5" style="--r:-2.5deg"><div class="photo-slot"><i class="fas fa-camera"></i><span>something silly</span></div><figcaption><mark class="todo">[caption]</mark></figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section id="wall" class="wall">
+  
+<section id="wall" class="wall">
     <h2>On the wall <em>awards &amp; certificates</em></h2>
     <p class="wall-intro">Every great kitchen has its credentials. Here are mine, Michelin-style.</p>
 
@@ -268,7 +257,7 @@
 
 
   <section id="stores" class="stores">
-    <h2>Visit our other stores <em>same coffeehouse, more to explore</em></h2>
+    <h2>More of the coffeehouse <em>step through to the kitchen or the music corner</em></h2>
     <div class="shop-row">
       <a class="shop" href="pages/kitchen.html" style="--awn:#3f8a4f">
         <div class="shop-awning"></div>
@@ -276,7 +265,7 @@
       </a>
       <a class="shop" href="pages/music-store.html" style="--awn:#d9531e">
         <div class="shop-awning"></div>
-        <div class="shop-body"><span class="shop-emoji">&#127928;</span><strong>Olivia's Music Store</strong><span>Piano, guitars, violin, drums and more. Try the piano!</span><b class="open">open now</b></div>
+        <div class="shop-body"><span class="shop-emoji">&#127928;</span><strong>Live at the Coffeehouse</strong><span>The music corner out the back: instruments, song recs and a piano you can play.</span><b class="open">open now</b></div>
       </a>
     </div>
   </section>
@@ -291,8 +280,14 @@
         <a href="https://github.com/OliviaSynn" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
         <a href="https://instagram.com/oliviasynn" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a>
       </div>
-      <p class="open-sign">Open for graduate roles from July 2027 &middot; Perth, WA</p>
+      <p class="open-sign">Available for graduate roles from July 2027 &middot; Perth, WA</p>
     </div>
+    <aside class="chef-note">
+      <p class="cn-eyebrow">A note from the chef</p>
+      <blockquote><mark class="todo">[A verse that means a lot to you]</mark></blockquote>
+      <p class="cn-ref"><mark class="todo">[Book chapter:verse]</mark></p>
+      <p class="cn-why"><mark class="todo">[Optional: one line on why it matters to you]</mark></p>
+    </aside>
   </section>
 
 </main>
@@ -314,8 +309,6 @@
       <h3>Chef's profile</h3>
       <dl>
         <dt>Name</dt><dd>Olivia Lau Synn</dd>
-        <dt>Born</dt><dd><mark class="todo">[city, country]</mark>, <mark class="todo">[date]</mark></dd>
-        <dt>Age</dt><dd><mark class="todo">[age]</mark></dd>
         <dt>Grew up in</dt><dd><mark class="todo">[Kuching, Sarawak, Malaysia? please confirm]</mark></dd>
         <dt>Home base</dt><dd>Perth, Western Australia</dd>
         <dt>Currently</dt><dd>Final-year Bachelor of Science (Cybersecurity), UWA</dd>
@@ -323,6 +316,7 @@
       </dl>
     </div>
     <p>I'm a final-year Cybersecurity student at the University of Western Australia, due to graduate in July 2027. I like building things that are secure by design, explaining tech to people who don't speak tech, and teaching, which is why I tutor piano, vocals and school subjects on the side.</p>
+    <p><mark class="todo">[Why cybersecurity? One or two sentences in your own words.]</mark></p>
     <p>I spent <strong>8 months in Kuala Lumpur</strong> doing AUSMAT, then <strong>moved to Perth</strong> to start university. <mark class="todo">[Add a sentence or two on what moving to a new country was like.]</mark></p>
     <h3>My path so far</h3>
     <ol class="path">
@@ -331,7 +325,6 @@
       <li><b>Perth</b><span>BSc Cybersecurity at UWA, 2024 to 2027</span></li>
       <li class="next"><b>Next</b><span>Graduate role from July 2027</span></li>
     </ol>
-    <p><mark class="todo">[Why cybersecurity? One or two sentences in your own words.]</mark></p>
   </div>
 </template>
 
@@ -430,11 +423,11 @@
   </div>
 </template>
 
-<script src="js/cart.js?v=54"></script>
-<script src="js/script.js?v=54"></script>
-<script src="js/home.js?v=54"></script>
-<script src="js/book.js?v=54"></script>
-<script src="js/cafe.js?v=54"></script>
-<script src="js/transition.js?v=54"></script>
+<script src="js/cart.js?v=57"></script>
+<script src="js/script.js?v=57"></script>
+<script src="js/home.js?v=57"></script>
+<script src="js/book.js?v=57"></script>
+<script src="js/cafe.js?v=57"></script>
+<script src="js/transition.js?v=57"></script>
 </body>
 </html>

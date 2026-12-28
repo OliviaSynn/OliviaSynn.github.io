@@ -23,7 +23,7 @@
         'my-story':  { name: 'My Story',  mins: 2, icon: 'fa-book-open' },
         'education': { name: 'Education', mins: 2, icon: 'fa-graduation-cap' },
         'interests': { name: 'Interests', mins: 1, icon: 'fa-heart' },
-        'fun-facts': { name: 'Fun Facts', mins: 1, icon: 'fa-star' }
+        'fun-facts': { name: 'Off the menu', mins: 1, icon: 'fa-star' }
     };
     const SLUGS = Object.keys(ITEMS);
     const KEY = 'order';
@@ -162,7 +162,7 @@
         document.body.classList.add('no-scroll');
         modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
         modal.querySelector('.modal-x').addEventListener('click', closeModal);
-        // true / false quiz (Fun Facts)
+        // true / false quiz (Off the menu)
         const quiz = modal.querySelector('.quiz');
         if (quiz) quiz.addEventListener('click', e => {
             const b = e.target.closest('.tf button');
