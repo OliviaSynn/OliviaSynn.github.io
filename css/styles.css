@@ -900,7 +900,11 @@ body {
 }
 .topbar { background-image: linear-gradient(rgba(255, 228, 170, 0.08), rgba(0, 0, 0, 0.06)); box-shadow: 0 6px 16px rgba(30, 18, 8, 0.18); }
 
-/* paper: slightly uneven edges, warm shadows */
+/* paper: soft fibres on the menu and receipt, slightly uneven edges, warm shadows */
+:root {
+  --fibre: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.02 .5' numOctaves='3' seed='11'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .4  0 0 0 0 .2  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+}
+.menu-paper, .receipt-paper { background-image: var(--fibre); }
 .tile, .frame, .menu-paper, .bag { box-shadow: 0 2px 0 rgba(255, 255, 255, 0.35) inset, 0 14px 28px rgba(40, 22, 8, 0.3); }
 .menu-paper { border-radius: 4px 6px 5px 3px; }
 .tile { border-radius: 14px 16px 13px 15px; }
@@ -1140,7 +1144,7 @@ html.pouring-in::after { content: ""; position: fixed; inset: 0; z-index: 300; b
 .receipt-slot { position: relative; z-index: 2; height: 18px; margin: 0 -18px; border-radius: 9px; background: linear-gradient(#3a2a20, #1a120b); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 -3px 0 rgba(255, 255, 255, 0.08); }
 .receipt-feed { overflow: hidden; margin-top: -8px; padding-bottom: 24px; }
 .receipt-paper {
-  position: relative; padding: 34px 30px 40px; color: var(--ink); background: var(--paper);
+  position: relative; padding: 34px 30px 40px; color: var(--ink); background: var(--fibre), var(--paper);
   outline: 2px dashed var(--ink-soft); outline-offset: -10px;
   clip-path: polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%);
   filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.3));
