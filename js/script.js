@@ -46,17 +46,3 @@ document.querySelectorAll('[data-cycle]').forEach(btn => {
         localStorage.setItem('theme', next);
     });
 });
-
-// Main chicken: show a random song from the playlist in its speech bubble
-let lastSong = -1;
-const songChicken = document.getElementById('songChicken');
-if (songChicken) songChicken.addEventListener('click', () => {
-    let n;
-    do { n = Math.floor(Math.random() * SONGS.length); } while (n === lastSong && SONGS.length > 1);
-    lastSong = n;
-    const embed = document.getElementById('songEmbed');
-    embed.src = 'https://open.spotify.com/embed/track/' + SONGS[n].id;
-    embed.title = SONGS[n].title;
-    embed.hidden = false;
-    document.getElementById('songBubble').classList.add('open');
-});
