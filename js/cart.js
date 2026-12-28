@@ -218,32 +218,33 @@
         const order = SLUGS.filter(s => getOrder().includes(s));
         if (!isComplete()) {
             const missing = SLUGS.filter(s => !order.includes(s));
-            receipt.innerHTML = '<div class="receipt-window"><div class="receipt-body"><p class="center">Your tray isn\'t full yet.</p>' +
+            receipt.innerHTML = '<div class="receipt-paper"><p class="r-house">Your tray isn\'t full yet.</p>' +
                 '<p>Still on the menu:</p>' +
                 missing.map(s => '<p>&bull; <a href="' + ROOT + 'index.html?open=' + s + '">' + ITEMS[s].name + '</a></p>').join('') +
-                '<p>Or <a href="order-history.html">see my work history (past orders)</a>.</p></div></div>';
+                '<p>Or <a href="order-history.html">see my work history (past orders)</a>.</p></div>';
         } else {
             localStorage.setItem('placed', '1');
             const total = order.reduce((n, s) => n + ITEMS[s].mins, 0);
+            // A café receipt on the same paper as the menu, printed out of a slot
+            const line = (name, value) => '<li><span>' + name + '</span><i></i><b>' + value + '</b></li>';
             receipt.innerHTML =
-                '<div class="receipt-window"><div class="receipt-bar"><span>Order - Notepad</span><span>&#8211; &#9633; &times;</span></div>' +
-                '<div class="receipt-menu">File&nbsp;&nbsp;Edit&nbsp;&nbsp;Format&nbsp;&nbsp;View&nbsp;&nbsp;Help</div>' +
-                '<div class="receipt-body">' +
-                '<p class="center">Olivia\'s Coffeehouse :D</p><p class="stars"></p>' +
-                '<p class="center">Order Summary</p><p class="stars"></p>' +
-                '<table><thead><tr><th>Bil</th><th>Item(s)</th><th>Quantity</th><th>Read (min)</th></tr></thead><tbody>' +
-                order.map((s, i) => '<tr><td>' + (i + 1) + '.</td><td>' + ITEMS[s].name + '</td><td>1</td><td>' + ITEMS[s].mins + '</td></tr>').join('') +
-                '</tbody></table>' +
-                '<dl class="totals"><dt>Total Items</dt><dd>' + order.length + '</dd>' +
-                '<dt>Total Reading</dt><dd>' + total + ' min</dd>' +
-                '<dt>Total Payment</dt><dd>1 attention span</dd>' +
-                '<dt>Total Change</dt><dd>1 smile :)</dd></dl>' +
-                '<p>Thank you for your order.</p><p>Sincerely from us<br>Olivia\'s Coffeehouse :D</p>' +
-                '</div></div>' +
+                '<div class="receipt-printer"><div class="receipt-slot"></div><div class="receipt-feed"><div class="receipt-paper">' +
+                '<p class="r-house">Olivia\'s Coffeehouse</p>' +
+                '<p class="r-sub">Order summary &middot; table for one</p>' +
+                '<ul class="r-lines">' +
+                order.map(s => line('1 &times; ' + ITEMS[s].name, ITEMS[s].mins + ' min')).join('') +
+                '</ul>' +
+                '<ul class="r-lines r-totals">' +
+                line('Total items', order.length) +
+                line('Total reading', total + ' min') +
+                line('Total payment', '1 attention span') +
+                line('Your change', '1 smile :)') +
+                '</ul>' +
+                '<p class="r-thanks">Thank you for your order.<br>Sincerely from us, Olivia\'s Coffeehouse :D</p>' +
+                '</div></div></div>' +
                 '<div class="receipt-actions"><p class="next-hint">Your order is ready. Want to see who\'s been cooking?</p><a class="place-order big" href="order-history.html">Now see where I\'ve worked <i class="fas fa-arrow-right"></i></a>' +
                 '<a class="cart-history" href="../index.html">Back to the menu</a>' +
                 '<a class="cart-history" href="../index.html#find-us"><i class="fas fa-bag-shopping"></i> Takeaway: connect with me</a></div>';
-            receipt.querySelectorAll('.stars').forEach(p => p.textContent = '*'.repeat(60));
         }
     }
 })();

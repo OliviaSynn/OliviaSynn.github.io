@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Olivia's Coffeehouse | Olivia Lau</title>
-    <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green";</script>
+    <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green"; if (sessionStorage.getItem("pour")) document.documentElement.classList.add("pouring-in");</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=48">
+    <link rel="stylesheet" href="css/styles.css?v=50">
 </head>
 <body>
 
@@ -125,57 +125,61 @@
   </div>
 
   <a class="chick-guide" id="chickGuide" href="pages/kitchen.html">
-    <img src="images/gifs/chicken-left.gif" alt="Three dancing chicks" width="436" height="214" loading="lazy">
+    <img src="images/gifs/chicken-right.gif" alt="A little chick running to the kitchen" width="317" height="337" loading="lazy">
     <span class="guide-sign">Psst&hellip; the kitchen's this way <i class="fas fa-arrow-right"></i></span>
   </a>
 
-  <section id="brew" class="brew" aria-labelledby="brewTitle">
-    <div class="brew-head">
+  <section id="brew" class="beans" aria-labelledby="brewTitle">
+    <div class="beans-head">
       <p class="brew-eyebrow">Sides &middot; skills</p>
-      <h2 id="brewTitle">The house brew</h2>
-      <p>Every good cup is built in layers. Scroll to pour mine.</p>
+      <h2 id="brewTitle">The house blends</h2>
+      <p>Four blends I work with every day.</p>
     </div>
-    <div class="brew-grid">
-      <div class="brew-stage" aria-hidden="true">
-        <div class="brew-cup">
-          <div class="pour" id="brewPour"></div>
-          <div class="liquid" id="brewLiquid"><div class="liquid-in">
-            <div class="layer" data-l="1" style="--c1:#2a170d;--c2:#4a2a17;--h:34%"><span>Security</span></div>
-            <div class="layer" data-l="2" style="--c1:#c99a6b;--c2:#e2c29c;--h:30%"><span>Data &amp; AI</span></div>
-            <div class="layer" data-l="3" style="--c1:#b8661f;--c2:#e0973f;--h:12%"><span>Web &amp; tools</span></div>
-            <div class="layer foam" data-l="4" style="--c1:#f3e6d0;--c2:#fffaf0;--h:16%"><span>Languages</span></div>
-          </div></div>
-          <svg class="glass" viewBox="0 0 230 290"><path class="handle" d="M214 70 C268 64 270 200 206 212"/><path d="M6 4 L22 252 Q25 282 56 284 L174 284 Q205 282 208 252 L224 4"/><path class="inner" d="M16 8 L30 248 Q33 274 60 276 L170 276 Q197 274 200 248 L214 8"/><path class="shine" d="M36 30 Q40 120 50 220"/><path class="shine2" d="M196 40 L190 160"/></svg>
+    <div class="bag-shelf">
+      <article class="bean-bag" style="--band:#4a2c1d">
+        <div class="bag-top" aria-hidden="true"></div>
+        <div class="bag-label">
+          <p class="bag-house">House blend &middot; No. 01</p>
+          <h3>Security &amp; Risk</h3>
+          <p class="bag-roast">Dark roast</p>
+          <div class="roast-meter" aria-label="Roast 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <p class="bag-notes-h">Tasting notes</p>
+          <ul class="bag-notes"><li>Threat modelling (OWASP)</li><li>Access control &amp; audit logging</li><li>Penetration testing (Kali Linux)</li><li>Secure web development</li><li>NIST CSF</li><li>ISO 27001</li><li>Essential Eight</li></ul>
         </div>
-        <div class="saucer"></div>
-        <p class="brew-ticket">Now brewing: <b id="brewName">an empty glass</b></p>
-      </div>
-      <ol class="brew-steps">
-        <li class="brew-step" data-step="1" data-name="a double espresso">
-          <span class="dose">Layer 1 &middot; espresso</span>
-          <h3>Security &amp; risk</h3>
-          <p>The strong base everything else sits on.</p>
-          <ul class="chips"><li>Threat modelling (OWASP)</li><li>Access control &amp; audit logging</li><li>Penetration testing (Kali Linux)</li><li>Secure web development</li><li>NIST CSF</li><li>ISO 27001</li><li>Essential Eight</li></ul>
-        </li>
-        <li class="brew-step" data-step="2" data-name="a flat white">
-          <span class="dose">Layer 2 &middot; steamed milk</span>
+      </article>
+      <article class="bean-bag" style="--band:#788568">
+        <div class="bag-top" aria-hidden="true"></div>
+        <div class="bag-label">
+          <p class="bag-house">House blend &middot; No. 02</p>
           <h3>Data &amp; AI</h3>
-          <p>Smooths the data into something people can drink.</p>
-          <ul class="chips"><li>Python</li><li>SQL &amp; MySQL</li><li>Excel pivot tables</li><li>Hugging Face Transformers</li><li>LLM APIs</li></ul>
-        </li>
-        <li class="brew-step" data-step="3" data-name="a caramel latte">
-          <span class="dose">Layer 3 &middot; caramel syrup</span>
-          <h3>Web &amp; tools</h3>
-          <p>The sweet bit that makes it usable every day.</p>
-          <ul class="chips"><li>PHP</li><li>Flask</li><li>HTML, CSS &amp; JavaScript</li><li>Git &amp; GitHub</li><li>Figma</li><li>Canva</li></ul>
-        </li>
-        <li class="brew-step" data-step="4" data-name="a caramel latte, extra foam">
-          <span class="dose">Layer 4 &middot; milk foam</span>
+          <p class="bag-roast">Medium roast</p>
+          <div class="roast-meter" aria-label="Roast 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          <p class="bag-notes-h">Tasting notes</p>
+          <ul class="bag-notes"><li>Python</li><li>SQL &amp; MySQL</li><li>Excel pivot tables</li><li>Hugging Face Transformers</li><li>LLM APIs</li></ul>
+        </div>
+      </article>
+      <article class="bean-bag" style="--band:#c77d5b">
+        <div class="bag-top" aria-hidden="true"></div>
+        <div class="bag-label">
+          <p class="bag-house">House blend &middot; No. 03</p>
+          <h3>Web &amp; Tools</h3>
+          <p class="bag-roast">Light roast</p>
+          <div class="roast-meter" aria-label="Roast 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+          <p class="bag-notes-h">Tasting notes</p>
+          <ul class="bag-notes"><li>PHP</li><li>Flask</li><li>HTML, CSS &amp; JavaScript</li><li>Git &amp; GitHub</li><li>Figma</li><li>Canva</li></ul>
+        </div>
+      </article>
+      <article class="bean-bag" style="--band:#b8892f">
+        <div class="bag-top" aria-hidden="true"></div>
+        <div class="bag-label">
+          <p class="bag-house">House blend &middot; No. 04</p>
           <h3>Languages</h3>
-          <p>The finishing touch: I can serve it in three languages.</p>
-          <ul class="chips"><li>English</li><li>Mandarin</li><li>Malay</li></ul>
-        </li>
-      </ol>
+          <p class="bag-roast">Single origin, all fluent</p>
+          <div class="roast-meter" aria-label="Roast 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+          <p class="bag-notes-h">Tasting notes</p>
+          <ul class="bag-notes"><li>English</li><li>Mandarin</li><li>Malay</li></ul>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -188,6 +192,43 @@
       <figure class="setting"><span class="plate">&#127858;</span><h4>Soup Pertiwi Kitchen</h4><p>Kitchen volunteer during my AUSMAT year in Kuala Lumpur.</p></figure>
       <figure class="setting"><span class="plate">&#128062;</span><h4>My Pets Haven</h4><p>Animal shelter volunteer in Kuala Lumpur.</p></figure>
       <figure class="setting"><span class="plate">&#127908;</span><h4>Worship band</h4><p>Playing in the band and leading worship.</p></figure>
+    </div>
+
+    <div class="grace-row">
+      <figure class="grace-card">
+        <p class="grace-eyebrow">Grace before the meal</p>
+        <blockquote><mark class="todo">[A verse that means a lot to you]</mark></blockquote>
+        <figcaption><mark class="todo">[Book chapter:verse]</mark></figcaption>
+        <p class="grace-why"><mark class="todo">[Optional: one line on why it matters to you]</mark></p>
+      </figure>
+      <!-- Photos: put files in images/photos/community/ and swap each photo-slot div for
+           <img src="images/photos/community/NAME.jpg" alt="what's in the photo"> -->
+      <div class="photo-wall">
+        <figure class="polaroid" style="--r:-3deg">
+          <div class="photo-slot"><i class="fas fa-camera"></i><span>photo 1</span></div>
+          <figcaption><mark class="todo">[caption]</mark></figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:2deg">
+          <div class="photo-slot"><i class="fas fa-camera"></i><span>photo 2</span></div>
+          <figcaption><mark class="todo">[caption]</mark></figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:-1.5deg">
+          <div class="photo-slot"><i class="fas fa-camera"></i><span>photo 3</span></div>
+          <figcaption><mark class="todo">[caption]</mark></figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:3deg">
+          <div class="photo-slot"><i class="fas fa-camera"></i><span>photo 4</span></div>
+          <figcaption><mark class="todo">[caption]</mark></figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:-2deg">
+          <div class="photo-slot"><i class="fas fa-camera"></i><span>photo 5</span></div>
+          <figcaption><mark class="todo">[caption]</mark></figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:1.5deg">
+          <div class="photo-slot"><i class="fas fa-camera"></i><span>photo 6</span></div>
+          <figcaption><mark class="todo">[caption]</mark></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -280,7 +321,7 @@
 <div class="flavour">
   <span id="flavourLabel">Matcha</span>
   <button class="chicken-btn" data-cycle aria-label="Change flavour" title="Change flavour">
-    <img src="images/gifs/chicken-right.gif" alt="Running chick">
+    <img src="images/gifs/chicken-dancing.gif" alt="Chicken barista">
   </button>
 </div>
 
@@ -408,11 +449,11 @@
   </div>
 </template>
 
-<script src="js/songs.js?v=48"></script>
-<script src="js/cart.js?v=48"></script>
-<script src="js/script.js?v=48"></script>
-<script src="js/home.js?v=48"></script>
-<script src="js/brew.js?v=48"></script>
-<script src="js/cafe.js?v=48"></script>
+<script src="js/songs.js?v=50"></script>
+<script src="js/cart.js?v=50"></script>
+<script src="js/script.js?v=50"></script>
+<script src="js/home.js?v=50"></script>
+<script src="js/cafe.js?v=50"></script>
+<script src="js/transition.js?v=50"></script>
 </body>
 </html>

@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The music store | Olivia's Coffeehouse</title>
-    <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green";</script>
+    <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green"; if (sessionStorage.getItem("pour")) document.documentElement.classList.add("pouring-in");</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/styles.css?v=48">
+    <link rel="stylesheet" href="../css/styles.css?v=50">
 </head>
 <body>
 <div class="awning"></div>
@@ -154,7 +154,8 @@
   </div>
 </template>
 
-<script src="../js/cart.js?v=48"></script>
-<script src="../js/music.js?v=48"></script>
+<script src="../js/cart.js?v=50"></script>
+<script src="../js/music.js?v=50"></script>
+<script src="../js/transition.js?v=50"></script>
 </body>
 </html>
