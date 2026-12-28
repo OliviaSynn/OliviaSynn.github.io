@@ -1642,3 +1642,51 @@ body:not(:has(.ms))::after {
 .saucer { width: 300px; height: 22px; margin-top: -10px; background: radial-gradient(ellipse, rgba(60, 35, 15, 0.28), transparent 70%); box-shadow: none; }
 .kitchen-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 9px 18px; border-radius: 999px; background: #3f8a4f; color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; transition: transform 0.2s, background 0.2s; }
 .kitchen-link:hover { transform: translateX(4px); background: #2f6e3c; }
+
+/* =====================================================================
+   Milk wave: rises over the street as you scroll, then the café
+   interior fades up out of the milk (no hard edge between paintings)
+   ===================================================================== */
+:root { --milk: #f4e9d6; }
+.milk {
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 100%;
+  background: var(--milk); transform: translateY(94%); pointer-events: none; will-change: transform;
+}
+.milk-wave { position: absolute; left: 0; bottom: 100%; width: 200%; height: 70px; margin-bottom: -2px; fill: var(--milk); animation: milkDrift 10s linear infinite; }
+.milk-wave.back { height: 90px; opacity: 0.55; animation-duration: 16s; animation-direction: reverse; }
+@keyframes milkDrift { to { transform: translateX(-50%); } }
+.hero-scene .mascot { z-index: 4; }      /* the chicken barista floats on the milk */
+.inside {
+  background:
+    linear-gradient(var(--milk) 0, rgba(244, 233, 214, 0.85) 90px, rgba(244, 233, 214, 0) 380px),
+    linear-gradient(rgba(28, 16, 6, 0.38), rgba(28, 16, 6, 0.55)),
+    url("../images/cafe/interior.webp") center top / cover fixed no-repeat;
+}
+
+/* the three dancing chicks hop in and point to the kitchen */
+.chick-guide {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; width: max-content; margin: 150px auto 0;
+  text-decoration: none; color: inherit;
+}
+.chick-guide img { width: min(300px, 70vw); height: auto; filter: drop-shadow(0 10px 10px rgba(30, 15, 0, 0.35)); }
+.guide-sign {
+  display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 999px;
+  background: var(--paper); color: var(--ink); font: 600 17px var(--serif); box-shadow: 0 8px 18px rgba(30, 15, 0, 0.3);
+  transition: transform 0.25s;
+}
+.guide-sign i { transition: transform 0.25s; }
+.chick-guide:hover .guide-sign, .chick-guide:focus-visible .guide-sign { transform: translateY(-3px) rotate(-1.5deg); }
+.chick-guide:hover .guide-sign i { transform: translateX(5px); }
+.chick-guide:focus-visible { outline: 3px solid var(--accent); outline-offset: 8px; border-radius: 12px; }
+/* before they're in view: waiting off to the left */
+.chick-guide img { transform: translateX(-55vw); opacity: 0; transition: transform 1.4s cubic-bezier(0.3, 1.2, 0.5, 1), opacity 0.4s; }
+.chick-guide .guide-sign { opacity: 0; transform: scale(0.7); transition: opacity 0.4s 1.1s, transform 0.4s 1.1s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.chick-guide.in img { transform: none; opacity: 1; }
+.chick-guide.in .guide-sign { opacity: 1; transform: none; }
+.chick-guide.in:hover .guide-sign { transform: translateY(-3px) rotate(-1.5deg); transition-delay: 0s; }
+.chick-guide + .brew { margin-top: 70px; }
+@media (max-width: 800px) { .chick-guide { margin-top: 70px; } }
+@media (prefers-reduced-motion: reduce) {
+  .milk-wave { animation: none; }
+  .chick-guide img, .chick-guide .guide-sign { transition: none; }
+}
