@@ -3,7 +3,7 @@
 /* Flavours (colour themes), changed by the coffee cup in the bar: Matcha (the default), Latte, Strawberry.
    --bg is the bar and the page around the café, --accent the awning stripes and the hero button. */
 :root, :root[data-theme="green"] { --bg: #5f6b4a; --accent: #e8c25a; }   /* matcha */
-:root[data-theme="latte"]  { --bg: #8e7058; --accent: #e9d3b5; }         /* light pastel brown */
+:root[data-theme="latte"]  { --bg: #7f624c; --accent: #e9d3b5; }         /* light pastel brown */
 :root[data-theme="pink"]   { --bg: #8a5a5c; --accent: #f0c4bd; }         /* strawberry */
 :root { --gold: #f6cf6a; }                                                /* the hover glow in the bar */
 

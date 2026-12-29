@@ -1,4 +1,4 @@
-// Home page: the café rooms, the About tabs, the "Off the menu" quiz, and the pop-ups behind the drinks' + buttons.
+// Home page: the café rooms (and the next/back links under each), the About tabs, the "Off the menu" quiz, and the drinks' pop-ups.
 (function () {
     /* ---------- rooms: any link to #about, #menu, #experience, #awards, #community or #contact
        shows that room in the café frame (and its name on the menu board), then scrolls to the frame ---------- */
@@ -14,6 +14,36 @@
         strip.querySelector('.rs-title').textContent = board.querySelector('h2').textContent;
         strip.querySelector('.rs-desc').textContent = board.querySelector('h2 + p').textContent;
     }
+    /* the back / next links at the bottom of each room, in the same order as the bar. Names come from the
+       rooms' menu boards, so changing a board's heading changes its link too. The last room leads back to the first. */
+    function roomLink(view, cls, label) {
+        const b = document.querySelector('.menu-board .mb[data-for="' + view.id + '"]');
+        const a = document.createElement('a');
+        a.className = cls;
+        a.href = '#' + view.id;
+        const words = document.createElement('span');
+        const small = document.createElement('small');
+        small.textContent = label + (b ? ' \u00b7 ' + b.querySelector('.mb-kicker').textContent : '');
+        const name = document.createElement('b');
+        name.textContent = b ? b.querySelector('h2').textContent : view.id;
+        words.append(small, name);
+        const arrow = document.createElement('i');
+        arrow.className = 'fas ' + (cls === 'rn-prev' ? 'fa-arrow-left' : 'fa-arrow-right');
+        arrow.setAttribute('aria-hidden', 'true');
+        if (cls === 'rn-prev') a.append(arrow, words); else a.append(words, arrow);
+        return a;
+    }
+    views.forEach((v, i) => {
+        const nav = document.createElement('nav');
+        nav.className = 'room-nav';
+        nav.setAttribute('aria-label', 'More rooms');
+        const row = document.createElement('div');
+        if (i > 0) row.append(roomLink(views[i - 1], 'rn-prev', 'Back'));
+        row.append(i < views.length - 1 ? roomLink(views[i + 1], 'rn-next', 'Next') : roomLink(views[0], 'rn-next', 'Start again'));
+        nav.append(row);
+        v.append(nav);
+    });
+
     function openView(id, scroll) {
         if (!views.some(v => v.id === id)) return false;
         views.forEach(v => { v.hidden = v.id !== id; });
