@@ -3,7 +3,8 @@
 // Scroll down on the street and, once it has moved a little, the milk rises from the wave until it covers the
 // whole screen; under the milk the page jumps to the café, then the milk drains away and the counter and the
 // open room are there.
-// Scroll up past the counter and, once the street starts to show, the same wash takes you back out.
+// Scroll up past the counter and, once the street starts to show, the milk pours down from the top the
+// other way and takes you back out.
 // Room links do it from the street, and "#top" links (the brand, "Back to top") do it from the café.
 (function () {
     var html = document.documentElement;
@@ -29,7 +30,7 @@
     var washing = false;
     var quietUntil = 0;                             // swallows the tail of a trackpad flick once the wash is over
     var NEAR = 4;                                   // px of give either side of "the counter is right under the bar"
-    function move() { return Math.min(120, innerHeight * 0.12); }   // how far the page moves by itself before the milk comes
+    function move() { return Math.min(40, innerHeight * 0.05); }    // how far the page moves by itself before the milk comes (less than one wheel click)
 
     function head() { return parseFloat(getComputedStyle(html).getPropertyValue('--head')) || 0; }
     function cafeTop() { return cafe.getBoundingClientRect().top - head(); }   // 0: the counter is right under the bar
@@ -48,14 +49,14 @@
         fromCafe = false;
         quietUntil = performance.now() + 300;
         var cover = document.createElement('div');
-        cover.className = 'pour-screen wash';
+        // into the café the milk rises from the bottom; back out to the street it pours down from the top
+        cover.className = 'pour-screen wash' + (toCafe ? '' : ' from-top');
         cover.setAttribute('aria-hidden', 'true');
         cover.innerHTML = milk.innerHTML;           // the same two waves as the hero
-        // into the café: start exactly where the hero's milk is, so it's that wave that swells up;
-        // out to the street: the milk comes up from below the screen
-        var top = milk.getBoundingClientRect().top;
-        var from = toCafe && top > 0 && top < innerHeight ? top : innerHeight + 160;
-        cover.style.transform = 'translateY(' + from + 'px)';
+        if (toCafe) {                               // start exactly where the hero's milk is, so it's that wave that swells up
+            var top = milk.getBoundingClientRect().top;
+            cover.style.transform = 'translateY(' + (top > 0 && top < innerHeight ? top : innerHeight + 160) + 'px)';
+        }
         document.body.appendChild(cover);
         void cover.offsetWidth;
         cover.style.transform = '';
@@ -92,7 +93,7 @@
     });
 
     /* ---------- what starts it: the page scrolls by itself for a moment, then the milk takes over.
-       Down: once the street has moved about 100px. Up: once you've gone about 100px back past the counter.
+       Down: once the street has moved about 40px. Up: once you've gone about 40px back past the counter.
        Works the same for a wheel, a trackpad, a finger, the keys or the scrollbar. ---------- */
     var lastY = scrollY, streetTop = scrollY, fromCafe = !onStreet(), ready = false;
     setTimeout(function () { ready = true; lastY = streetTop = scrollY; fromCafe = !onStreet(); }, 600);   // not the browser putting the page back on reload
