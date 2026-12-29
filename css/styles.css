@@ -92,10 +92,6 @@ html { overflow-x: clip; }
 .chicken-btn:hover { transform: scale(1.08); }
 .chicken-btn img { display: block; max-width: 100%; }
 
-/* Menu board */
-.board { max-width: 1080px; margin: 0 auto; padding: 20px 20px 120px; }
-.name { font-weight: 700; font-size: 18px; }
-.dots { flex: 1; border-bottom: 2px dotted var(--ink-soft); transform: translateY(-4px); opacity: 0.6; }
 
 /* Sub pages (About categories) */
 .page { max-width: 780px; margin: 0 auto; padding: 40px 20px 100px; }

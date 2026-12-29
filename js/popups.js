@@ -1,5 +1,37 @@
-// Home page: the About tabs, the "Off the menu" quiz, and the pop-ups behind the drinks' + buttons.
+// Home page: the café rooms, the About tabs, the "Off the menu" quiz, and the pop-ups behind the drinks' + buttons.
 (function () {
+    /* ---------- rooms: any link to #about, #menu, #experience, #awards, #community or #contact
+       shows that room in the café frame (and its name on the menu board), then scrolls to the frame ---------- */
+    const cafe = document.getElementById('cafe');
+    const views = Array.from(document.querySelectorAll('.view'));
+    const boards = document.querySelectorAll('.menu-board .mb');
+    const barLinks = document.querySelectorAll('.cafe-tabs a');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function openView(id, scroll) {
+        if (!views.some(v => v.id === id)) return false;
+        views.forEach(v => { v.hidden = v.id !== id; });
+        boards.forEach(b => { b.hidden = b.dataset.for !== id; });
+        barLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'page' : 'false'));
+        if (scroll && cafe) cafe.scrollIntoView({ behavior: scroll === 'jump' || calm ? 'auto' : 'smooth' });
+        return true;
+    }
+    document.addEventListener('click', e => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const id = a.getAttribute('href').slice(1);
+        if (openView(id, true)) {
+            e.preventDefault();
+            history.replaceState(null, '', '#' + id);
+        }
+    });
+    // arriving with a room in the address (e.g. from the kitchen's "Back to the menu"): open it, and once
+    // the page has finished loading (so nothing above it changes height) bring the café into view
+    if (openView(location.hash.slice(1), false)) {
+        window.addEventListener('load', () => cafe.scrollIntoView({ behavior: 'auto' }));
+    } else {
+        openView('about', false);
+    }
+
     /* ---------- About tabs: only the middle of the panel changes ---------- */
     const tabs = Array.from(document.querySelectorAll('.panel-tabs [role="tab"]'));
     function show(tab, focus) {

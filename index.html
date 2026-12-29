@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=72">
-    <link rel="stylesheet" href="css/home.css?v=72">
+    <link rel="stylesheet" href="css/styles.css?v=73">
+    <link rel="stylesheet" href="css/home.css?v=73">
 </head>
 <body>
 
@@ -52,14 +52,76 @@
 
 <main class="home">
 
-  <!-- ============ 1. About: one framed panel. The tabs change the middle; the photo and buttons stay put. ============ -->
-  <section class="sec about" id="about">
-    <div class="panel">
-      <div class="panel-awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="panel-sign"><b>Meet the chef</b><span>Our story</span></p>
+  <!-- ============ The café: one frame. The bar picks a room, the chalkboard on the counter names it,
+       and the room's contents show underneath. Every link to #about, #menu, #experience, #awards,
+       #community or #contact opens that room (js/popups.js). ============ -->
+  <section class="cafe" id="cafe" aria-label="Inside the coffeehouse">
+    <div class="cafe-frame">
+      <nav class="cafe-bar" aria-label="Rooms">
+        <img class="cafe-avatar" src="images/cafe/chef-avatar.webp" alt="">
+        <div class="cafe-tabs">
+          <a href="#about" aria-current="page">About</a>
+          <a href="#menu">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#awards">Awards</a>
+          <a href="#community">Community</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <span class="cafe-cup" aria-hidden="true"><i class="fas fa-mug-hot"></i></span>
+      </nav>
 
-      <div class="panel-inner">
-        <div class="panel-tabs" role="tablist" aria-label="About Olivia">
+      <!-- the painted counter; the menu board sits over the blank easel in the painting -->
+      <div class="cafe-banner">
+        <img src="images/cafe/counter-banner.webp" alt="" width="1672" height="338">
+        <div class="menu-board">
+          <div class="mb" data-for="about">
+            <p class="mb-kicker">Meet the chef</p>
+            <h2>Hi, I'm Olivia.</h2>
+            <p>Cybersecurity student at UWA. Pull up a chair and have a look around.</p>
+            <ul class="pills"><li class="on"><span class="dot"></span>Open to grad roles</li><li>Perth &middot; from July 2027</li></ul>
+          </div>
+          <div class="mb" data-for="menu" hidden>
+            <p class="mb-kicker">Projects</p>
+            <h2>Our food menu</h2>
+            <p>The things I've built, with a team or for a client. Tap + for the recipe.</p>
+          </div>
+          <div class="mb" data-for="experience" hidden>
+            <p class="mb-kicker">Experience</p>
+            <h2>Our drinks menu</h2>
+            <p>Where I've worked, taught and led. Tap + for the details.</p>
+          </div>
+          <div class="mb" data-for="awards" hidden>
+            <p class="mb-kicker">Awards</p>
+            <h2>Michelin stars</h2>
+            <p>Awards, honours and certificates.</p>
+          </div>
+          <div class="mb" data-for="community" hidden>
+            <p class="mb-kicker">Community</p>
+            <h2>The community table</h2>
+            <p>Volunteering, music and the little moments in between.</p>
+          </div>
+          <div class="mb" data-for="contact" hidden>
+            <p class="mb-kicker">Contact</p>
+            <h2>Visit us</h2>
+            <p>Happy to chat about graduate roles, projects or piano.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cafe-body">
+
+        <!-- ===== About: the sub-tabs change the middle; the buttons and photo stay put ===== -->
+        <section class="view" id="about">
+          <div class="about-grid">
+            <aside class="panel-side">
+            <a class="side-btn" href="https://www.linkedin.com/in/oliviasynn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i><span>LinkedIn</span></a>
+            <a class="side-btn" href="https://github.com/OliviaSynn" target="_blank" rel="noopener"><i class="fab fa-github"></i><span>GitHub</span></a>
+            <a class="side-btn" href="https://instagram.com/oliviasynn" target="_blank" rel="noopener"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+            <a class="side-btn music" href="pages/music-store.html"><i class="fas fa-music"></i><span>Music corner</span></a>
+            <p class="side-motto">Don't think too much.<br>Just do it.</p>
+          </aside>
+            <div class="about-main">
+              <div class="panel-tabs" role="tablist" aria-label="About Olivia">
           <button type="button" role="tab" id="t-hello" aria-controls="p-hello" aria-selected="true"><i class="fas fa-mug-hot"></i> About me</button>
           <button type="button" role="tab" id="t-story" aria-controls="p-story" aria-selected="false"><i class="fas fa-book-open"></i> My story</button>
           <button type="button" role="tab" id="t-edu" aria-controls="p-edu" aria-selected="false"><i class="fas fa-graduation-cap"></i> Education</button>
@@ -67,31 +129,7 @@
           <button type="button" role="tab" id="t-interests" aria-controls="p-interests" aria-selected="false"><i class="fas fa-music"></i> Interests</button>
           <button type="button" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false"><i class="fas fa-star"></i> Off the menu</button>
         </div>
-
-        <header class="panel-head">
-          <div>
-            <h2>Hi, I'm Olivia.</h2>
-            <p>Cybersecurity student at UWA. Pull up a chair and have a look around.</p>
-          </div>
-          <ul class="pills">
-            <li class="on"><span class="dot"></span>Status: open to grad roles</li>
-            <li>Ready from: July 2027</li>
-            <li>Based in: Perth, WA</li>
-          </ul>
-        </header>
-
-        <div class="panel-body">
-          <!-- left: these stay the same on every tab -->
-          <aside class="panel-side">
-            <a class="side-btn" href="https://www.linkedin.com/in/oliviasynn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i><span>LinkedIn</span></a>
-            <a class="side-btn" href="https://github.com/OliviaSynn" target="_blank" rel="noopener"><i class="fab fa-github"></i><span>GitHub</span></a>
-            <a class="side-btn" href="https://instagram.com/oliviasynn" target="_blank" rel="noopener"><i class="fab fa-instagram"></i><span>Instagram</span></a>
-            <a class="side-btn music" href="pages/music-store.html"><i class="fas fa-music"></i><span>Music corner</span></a>
-            <p class="side-motto">Don't think too much.<br>Just do it.</p>
-          </aside>
-
-          <!-- middle: changes with the tabs -->
-          <div class="panes">
+              <div class="panes">
             <div class="pane" role="tabpanel" id="p-hello" aria-labelledby="t-hello">
               <h3 class="pane-title"><span>A</span> About me</h3>
               <div class="box">
@@ -256,29 +294,20 @@
               </div>
             </div>
           </div>
-
-          <!-- right: the arch photo (shape from the café poster). Put the file in images/photos/ and swap the mark for
+            </div>
+            <!-- right: the arch photo (shape from the café poster). Put the file in images/photos/ and swap the mark for
                <img src="images/photos/olivia.jpg" alt="Olivia"> -->
           <figure class="arch">
             <div class="arch-frame"><div class="arch-photo"><mark class="todo">[your photo]</mark></div></div>
             <figcaption><mark class="todo">[a short caption]</mark></figcaption>
           </figure>
-        </div>
-      </div>
-    </div>
-  </section>
+          </div>
+        </section>
 
-  <!-- ============ 2. Food menu = projects ============ -->
-  <!-- Pictures: one matching set, square, plain cream background. Save as images/menu/NAME.webp and swap the
-       plate div for <img src="images/menu/NAME.webp" alt=""> -->
-  <section class="sec food" id="menu">
-    <div class="wrap">
-      <header class="menu-head">
-        <p class="mh-icon"><i class="fas fa-utensils"></i></p>
-        <h2>Our food menu</h2>
-        <p>Projects: the things I've built, cooked up with a team or for a client.</p>
-      </header>
-
+        <!-- ===== Projects = the food menu. Pictures: one matching set, square, plain cream background.
+             Save as images/menu/NAME.webp and swap the plate div for <img src="images/menu/NAME.webp" alt=""> ===== -->
+        <section class="view" id="menu" hidden>
+          <div class="on-shelf">
       <div class="menu-row">
         <article class="item">
           <div class="item-pic"><div class="plate"><span>picture: spicy ramen</span></div><span class="pick">Chef's pick</span></div>
@@ -316,19 +345,13 @@
           <p class="item-foot"><span>2025 &middot; Hospital</span><a class="add" href="pages/kitchen.html#fsh" aria-label="Read the recipe: AI Awareness Resources"><i class="fas fa-plus"></i></a></p>
         </article>
       </div>
-      <p class="center"><a class="btn" href="pages/kitchen.html">View the full menu in the kitchen <i class="fas fa-arrow-right"></i></a></p>
-    </div>
-  </section>
+          </div>
+          <p class="center"><a class="btn" href="pages/kitchen.html">View the full menu in the kitchen <i class="fas fa-arrow-right"></i></a></p>
+        </section>
 
-  <!-- ============ 3. Drinks menu = experience (on the wooden band) ============ -->
-  <section class="sec drinks" id="experience">
-    <div class="wrap">
-      <header class="menu-head">
-        <p class="mh-icon"><i class="fas fa-mug-hot"></i></p>
-        <h2>Our drinks menu</h2>
-        <p>Experience: where I've worked, taught and led. Tap + for the details.</p>
-      </header>
-
+        <!-- ===== Experience = the drinks menu ===== -->
+        <section class="view" id="experience" hidden>
+          <div class="on-shelf">
       <div class="menu-row six">
         <article class="item">
           <div class="item-pic"><div class="glass"><span>picture: iced latte</span></div><span class="pick now">Now</span></div>
@@ -367,19 +390,12 @@
           <p class="item-foot"><span>Jul 2024 &ndash; May 2026</span><button class="add" type="button" data-pop="role-mcs" aria-label="Details: Events Coordinator"><i class="fas fa-plus"></i></button></p>
         </article>
       </div>
+          </div>
+          <p class="next-up"><i class="fas fa-bell-concierge"></i><span><b>Next on the menu:</b> a graduate role in cyber security, technology risk or data. Perth, ready from July 2027.</span></p>
+        </section>
 
-      <p class="next-up"><i class="fas fa-bell-concierge"></i><span><b>Next on the menu:</b> a graduate role in cyber security, technology risk or data. Perth, ready from July 2027.</span></p>
-    </div>
-  </section>
-
-  <!-- ============ 4. Awards: a slim strip ============ -->
-  <section class="sec awards" id="awards">
-    <div class="wrap">
-      <header class="menu-head">
-        <p class="mh-icon"><i class="fas fa-star"></i></p>
-        <h2>Michelin stars</h2>
-        <p>Awards, honours and certificates.</p>
-      </header>
+        <!-- ===== Awards ===== -->
+        <section class="view" id="awards" hidden>
       <div class="stars">
         <article class="star-card"><p class="stars-row">&#9733;&#9733;&#9733;</p><h3>1st place</h3><p>Penetration Testing unit, capture-the-flag challenge. Team of 5, 2026.</p></article>
         <article class="star-card"><p class="stars-row">&#9733;&#9733;&#9733;</p><h3>Client approved</h3><p>HiRo platform accepted by the client, with a school pilot planned. 2026.</p></article>
@@ -392,19 +408,11 @@
         <li><i class="fas fa-child-reaching"></i><span><b>Working With Children Check</b>Cleared</span></li>
         <li><i class="fas fa-user-shield"></i><span><b>National Police Check</b>Cleared</span></li>
       </ul>
-    </div>
-  </section>
+        </section>
 
-  <!-- ============ 5. The community table: a board we pin things to, with the painted table underneath ============ -->
-  <!-- Photos: put files in images/photos/community/ and swap a snap-pic div for <img src="..." alt="what's in the photo"> -->
-  <section class="sec community" id="community">
-    <div class="wrap">
-      <header class="menu-head">
-        <p class="mh-icon"><i class="fas fa-heart"></i></p>
-        <h2>The community table</h2>
-        <p>Volunteering, music and the little moments in between.</p>
-      </header>
-
+        <!-- ===== Community: notes and photos pinned up, the painted table underneath.
+             Photos: put files in images/photos/community/ and swap a snap-pic div for <img src="..." alt="what's in the photo"> ===== -->
+        <section class="view" id="community" hidden>
       <div class="board">
         <div class="note paper value">
           <span class="tape"></span>
@@ -438,8 +446,7 @@
         </div>
 
         <a class="note music" href="pages/music-store.html">
-          <span class="tape"></span>
-          <img src="images/music/piano.webp?v=63" alt="" loading="lazy">
+          <img src="images/cafe/stage.webp" alt="" loading="lazy">
           <span><b>Live music in the back corner</b>Piano teacher, choir and worship band. Song recs and a piano you can play.<span class="dish-link">Step inside <i class="fas fa-arrow-right"></i></span></span>
         </a>
 
@@ -455,20 +462,28 @@
           </ul>
         </div>
       </div>
-    </div>
+          <!-- the painted table and chairs (picture to come): save as images/cafe/table.webp and swap this div for
+               <img class="table-art" src="images/cafe/table.webp" alt=""> -->
+          <div class="table-slot" aria-hidden="true"><span>picture: café table, two chairs, plants and two blank A-frame boards on a plain cream background</span></div>
+        </section>
 
-    <!-- the painted table and chairs (picture to come): save as images/cafe/table.webp and swap this div for
-         <img class="table-art" src="images/cafe/table.webp" alt=""> -->
-    <div class="table-slot" aria-hidden="true"><span>picture: café table, two chairs, plants and two blank A-frame boards on a plain cream background</span></div>
-  </section>
+        <!-- ===== Contact ===== -->
+        <section class="view" id="contact" hidden>
+          <div class="info-row">
+            <div class="info"><i class="far fa-clock"></i><p><b>Opening hours</b>Graduate roles from July 2027</p></div>
+            <div class="info"><i class="fas fa-location-dot"></i><p><b>Our location</b>Perth, Western Australia</p></div>
+            <div class="info"><i class="far fa-calendar-check"></i><p><b>Reservations</b>Message me on LinkedIn and I'll get back to you</p></div>
+            <div class="info"><i class="far fa-heart"></i><p><b>Follow along</b>GitHub and Instagram</p></div>
+          </div>
+          <p class="center contact-links">
+            <a class="btn" href="https://www.linkedin.com/in/oliviasynn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> Message me on LinkedIn</a>
+            <a class="btn ghost" href="https://github.com/OliviaSynn" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+            <a class="btn ghost" href="https://instagram.com/oliviasynn" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a>
+          </p>
+        </section>
 
-  <!-- ============ 6. Contact: the info row ============ -->
-  <section class="contact" id="contact">
-    <div class="info-row">
-      <div class="info"><i class="far fa-clock"></i><p><b>Opening hours</b>Graduate roles<br>from July 2027</p></div>
-      <div class="info"><i class="fas fa-location-dot"></i><p><b>Our location</b>Perth, Western Australia</p></div>
-      <div class="info"><a href="https://www.linkedin.com/in/oliviasynn" target="_blank" rel="noopener"><i class="far fa-calendar-check"></i><p><b>Reservations</b>Message me on LinkedIn<br>I'll get back to you</p></a></div>
-      <div class="info"><i class="far fa-heart"></i><p><b>Follow along</b><a href="https://github.com/OliviaSynn" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://instagram.com/oliviasynn" target="_blank" rel="noopener">Instagram</a></p></div>
+      </div>
+      <img class="cafe-shelf" src="images/cafe/shelf.webp" alt="" width="1672" height="70">
     </div>
   </section>
 
@@ -524,11 +539,11 @@
   <ul class="tags"><li>Leadership</li><li>Event planning</li><li>Teamwork</li></ul>
 </template>
 
-<script src="js/nav.js?v=72"></script>
-<script src="js/popups.js?v=72"></script>
-<script src="js/script.js?v=72"></script>
-<script src="js/home.js?v=72"></script>
-<script src="js/cafe.js?v=72"></script>
-<script src="js/transition.js?v=72"></script>
+<script src="js/nav.js?v=73"></script>
+<script src="js/popups.js?v=73"></script>
+<script src="js/script.js?v=73"></script>
+<script src="js/home.js?v=73"></script>
+<script src="js/cafe.js?v=73"></script>
+<script src="js/transition.js?v=73"></script>
 </body>
 </html>
