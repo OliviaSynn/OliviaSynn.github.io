@@ -47,44 +47,47 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 /* =====================================================================
    The café frame
    ===================================================================== */
-.cafe { padding: 0 24px 80px; }
+/* the café runs the full width of the screen, under its own awning; the contents stay centred */
+.cafe { --side: max(24px, calc((100% - 1240px) / 2)); }
 .cafe-frame {
-  position: relative; width: min(1240px, 100%); margin: 0 auto; overflow: hidden; border-radius: 24px;
+  position: relative; overflow: hidden;
   background:
     radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, 0.55), transparent 55%),
     radial-gradient(ellipse at 90% 100%, rgba(205, 168, 112, 0.22), transparent 55%),
     var(--paper);
-  box-shadow: 0 0 0 1px var(--edge), 0 24px 50px rgba(70, 40, 12, 0.18);
 }
 
 /* the bar of rooms (from the painting: a round chef avatar, pills, a cup) */
-.cafe-bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 16px; margin: 12px 12px 0; padding: 8px 14px 8px 10px; border-radius: 16px; background: #fbf3e3; box-shadow: 0 0 0 1px var(--edge), 0 4px 10px rgba(90, 60, 20, 0.12); }
+.cafe-bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 10px var(--side); background: #fbf3e3; box-shadow: 0 1px 0 var(--edge), 0 4px 10px rgba(90, 60, 20, 0.12); }
 .cafe-avatar { width: 54px; height: 54px; flex: none; border-radius: 50%; box-shadow: 0 0 0 2px #fbf3e3, 0 0 0 3px var(--edge); }
 .cafe-tabs { display: flex; gap: 8px; flex: 1; justify-content: flex-end; flex-wrap: wrap; }
 .cafe-tabs a { padding: 9px 18px; border-radius: 999px; background: #e6d6b9; color: var(--ink); font-weight: 700; font-size: 14.5px; text-decoration: none; transition: background 0.2s, color 0.2s; }
 .cafe-tabs a:hover { background: #dcc8a5; }
 .cafe-tabs a[aria-current="page"] { background: var(--sage); color: #fff; }
-.cafe-cup { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--brown); color: #fbf3e3; font-size: 16px; }
+/* the cup is the flavour switch: it wears the current flavour's colour, and says its name on hover or click */
+.cafe-cup { position: relative; width: 42px; height: 42px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--bg); color: #fff8ec; font-size: 17px; cursor: pointer; box-shadow: 0 0 0 2px #fbf3e3, 0 0 0 3px var(--edge); transition: transform 0.2s, background 0.4s; }
+.cafe-cup:hover { transform: scale(1.08) rotate(-8deg); }
+.cup-label { position: absolute; top: calc(100% + 8px); right: -4px; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: #fff8ec; font: 700 12px var(--sans); white-space: nowrap; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
+.cafe-cup:hover .cup-label, .cafe-cup:focus-visible .cup-label, .cafe-cup.said .cup-label { opacity: 1; transform: none; }
 
 /* the painted counter, with the menu board covering the blank easel in the painting */
-.cafe-banner { position: relative; margin-top: -30px; }   /* the painting starts behind the bar */
+.cafe-banner { position: relative; container-type: inline-size; }   /* sizes on the board follow the painting's width */
 .cafe-banner > img { display: block; width: 100%; height: auto; }
 .menu-board {
-  position: absolute; left: 39.6%; width: 38.9%; top: 15%; bottom: 3%;
-  display: grid; align-content: center; padding: 10px 26px;
+  position: absolute; left: 39.6%; width: 38.9%; top: 5%; bottom: 3%;
+  display: grid; align-content: center; padding: 1cqw 2.2cqw;
   border: 7px solid var(--wood); border-radius: 6px; background: #fcf5e6;
   box-shadow: 0 8px 16px rgba(60, 30, 10, 0.3), inset 0 0 0 1px rgba(160, 120, 70, 0.3);
 }
-.menu-board::before { content: ""; position: absolute; top: -16px; left: 50%; width: 60px; height: 16px; margin-left: -30px; border-radius: 4px 4px 0 0; background: #6e6258; }   /* the clip */
-.mb-kicker { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); }
-.mb h2 { margin: 4px 0 6px; font: 800 clamp(22px, 2.5vw, 34px)/1.1 var(--serif); }
-.mb p:not(.mb-kicker) { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+.mb-kicker { margin: 0; font-size: clamp(11px, 0.85cqw, 16px); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); }
+.mb h2 { margin: 0.3cqw 0 0.5cqw; font: 800 clamp(22px, 2.5cqw, 50px)/1.1 var(--serif); }
+.mb p:not(.mb-kicker) { margin: 0; font-size: clamp(14px, 1.05cqw, 20px); line-height: 1.5; color: var(--ink-soft); }
 .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
-.pills li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px; background: #e6d6b9; font-weight: 700; font-size: 12.5px; }
+.pills li { display: inline-flex; align-items: center; gap: 7px; padding: 0.35em 1em; border-radius: 999px; background: #e6d6b9; font-weight: 700; font-size: clamp(12px, 0.9cqw, 17px); }
 .pills li.on { background: var(--sage); color: #fff; }
 .pills .dot { width: 8px; height: 8px; border-radius: 50%; background: #e6f5d0; }
 
-.cafe-body { min-height: 460px; padding: 30px 34px 40px; }   /* rooms differ in length; this stops the frame jumping much */
+.cafe-body { min-height: 460px; padding: 34px var(--side) 44px; }   /* rooms differ in length; this stops the frame jumping much */
 .cafe-shelf { display: block; width: 100%; height: auto; }
 .view { animation: viewIn 0.35s ease; }
 @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } }
@@ -258,8 +261,7 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 }
 @media (max-width: 960px) {
   /* the board no longer fits on the painted easel: it moves under the painting */
-  .menu-board { position: static; width: auto; margin: 14px 16px 0; padding: 16px 20px; }
-  .menu-board::before { display: none; }
+  .menu-board { position: static; width: auto; margin: 14px var(--side) 0; padding: 16px 20px; }
   .cafe-body { padding-top: 22px; }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
   .about-main, .panel-side { min-width: 0; }
@@ -271,16 +273,13 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
   .site-foot { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
-  .cafe { padding: 0 10px 50px; }
-  .cafe-frame { border-radius: 18px; }
-  .cafe-bar { margin: 8px 8px 0; padding: 6px; gap: 8px; }
+  .cafe { --side: 12px; }
+  .cafe-bar { padding: 8px var(--side); gap: 8px; }
   .cafe-avatar { width: 40px; height: 40px; }
-  .cafe-cup { display: none; }
+  .cafe-cup { width: 36px; height: 36px; font-size: 15px; }
   .cafe-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
   .cafe-tabs a { flex: none; padding: 8px 14px; font-size: 14px; }
-  .cafe-banner { margin-top: -16px; }
-  .menu-board { margin: 12px 12px 0; }
-  .cafe-body { padding: 20px 14px 30px; }
+  .cafe-body { padding: 20px var(--side) 30px; }
   .panel-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .panel-tabs button { flex: none; }
   .menu-row, .menu-row.six { grid-template-columns: 1fr 1fr; gap: 12px; row-gap: 16px; }

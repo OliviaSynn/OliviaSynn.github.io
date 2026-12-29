@@ -32,6 +32,17 @@
         openView('about', false);
     }
 
+    /* ---------- the coffee cup changes the flavour (script.js); show the new flavour's name for a moment ---------- */
+    const cup = document.querySelector('.cafe-cup');
+    if (cup) {
+        let timer;
+        cup.addEventListener('click', () => {
+            cup.classList.add('said');
+            clearTimeout(timer);
+            timer = setTimeout(() => cup.classList.remove('said'), 1400);
+        });
+    }
+
     /* ---------- About tabs: only the middle of the panel changes ---------- */
     const tabs = Array.from(document.querySelectorAll('.panel-tabs [role="tab"]'));
     function show(tab, focus) {
