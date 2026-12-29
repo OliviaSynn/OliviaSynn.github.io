@@ -460,3 +460,9 @@ html.pour-music::after { background: url("../images/gifs/chicken-left.gif") cent
 /* arriving: already running in the middle, then dashes off to the right */
 .pour-runner.dash-out { transform: translateX(75vw) skewX(-12deg); transition: transform 0.27s cubic-bezier(0.55, 0, 0.85, 0.4); }
 .pour-note { margin: 0; font: italic 600 22px var(--serif); color: #6d5a4b; }
+
+/* the wash between the hero and the café (js/home.js): slower than a page change, so the waves can roll */
+.pour-screen.wash-rise { pointer-events: auto; transform: none; transition: transform 0.95s cubic-bezier(0.45, 0, 0.35, 1); }
+.pour-screen.wash-drain { transform: translateY(calc(100% + 160px)); transition: transform 1.05s cubic-bezier(0.5, 0, 0.4, 1); }
+.pour-screen.wash .milk-wave { height: 96px; animation-duration: 4.5s; }
+.pour-screen.wash .milk-wave.back { height: 124px; animation-duration: 7s; }

@@ -1,8 +1,9 @@
 // Home page: the milk wave on the street café, and the wash between the street and the café.
 // The page has two places: the street (the hero) and the café (the painted counter under the bar).
-// Scroll down on the street and the milk rises from the wave until it covers the whole screen; under the
-// milk the page jumps to the café, then the milk drains away and the counter and the open room are there.
-// Scroll up when the counter is right under the bar and the same wash takes you back out to the street.
+// Scroll down on the street and, once it has moved a little, the milk rises from the wave until it covers the
+// whole screen; under the milk the page jumps to the café, then the milk drains away and the counter and the
+// open room are there.
+// Scroll up past the counter and, once the street starts to show, the same wash takes you back out.
 // Room links do it from the street, and "#top" links (the brand, "Back to top") do it from the café.
 (function () {
     var html = document.documentElement;
@@ -24,15 +25,15 @@
 
     if (!cafe || !milk || matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // calm setting: plain scrolling
 
-    var T = { rise: 440, hold: 140, drain: 520 };   // rise and drain match .pour-screen.rise / .drain in styles.css
+    var T = { rise: 950, hold: 220, drain: 1050 }; // match .pour-screen.wash-rise / .wash-drain in styles.css
     var washing = false;
     var quietUntil = 0;                             // swallows the tail of a trackpad flick once the wash is over
     var NEAR = 4;                                   // px of give either side of "the counter is right under the bar"
+    function move() { return Math.min(120, innerHeight * 0.12); }   // how far the page moves by itself before the milk comes
 
     function head() { return parseFloat(getComputedStyle(html).getPropertyValue('--head')) || 0; }
     function cafeTop() { return cafe.getBoundingClientRect().top - head(); }   // 0: the counter is right under the bar
     function onStreet() { return cafeTop() > NEAR; }                            // the café hasn't reached the bar yet
-    function atCounter() { return Math.abs(cafeTop()) <= NEAR; }
     function jump(toCafe) {
         var was = html.style.scrollBehavior;
         html.style.scrollBehavior = 'auto';         // a jump, not the page's usual smooth scroll
@@ -44,27 +45,33 @@
     function wash(toCafe) {
         if (washing) return;
         washing = true;
+        fromCafe = false;
         quietUntil = performance.now() + 300;
         var cover = document.createElement('div');
-        cover.className = 'pour-screen';
+        cover.className = 'pour-screen wash';
         cover.setAttribute('aria-hidden', 'true');
         cover.innerHTML = milk.innerHTML;           // the same two waves as the hero
-        // on the street, start exactly where the hero's milk is, so it's that wave that rises;
-        // in the café the milk comes up from below the screen
+        // into the café: start exactly where the hero's milk is, so it's that wave that swells up;
+        // out to the street: the milk comes up from below the screen
         var top = milk.getBoundingClientRect().top;
-        var from = top > 0 && top < innerHeight ? top : innerHeight + 90;
+        var from = toCafe && top > 0 && top < innerHeight ? top : innerHeight + 160;
         cover.style.transform = 'translateY(' + from + 'px)';
         document.body.appendChild(cover);
         void cover.offsetWidth;
         cover.style.transform = '';
-        cover.classList.add('rise');
+        cover.classList.add('wash-rise');
         setTimeout(function () {                    // the screen is all milk
             jump(toCafe);
-            lastY = scrollY;
+            lastY = streetTop = scrollY;
             setTimeout(function () {
-                cover.classList.remove('rise');
-                cover.classList.add('drain');
-                setTimeout(function () { cover.remove(); washing = false; lastY = scrollY; }, T.drain + 60);
+                cover.classList.remove('wash-rise');
+                cover.classList.add('wash-drain');
+                setTimeout(function () {
+                    cover.remove();
+                    washing = false;
+                    lastY = streetTop = scrollY;
+                    fromCafe = !onStreet();
+                }, T.drain + 60);
             }, T.hold);
         }, T.rise);
     }
@@ -84,46 +91,31 @@
         wash(false);
     });
 
-    /* ---------- what starts it: down on the street, or up with the counter right under the bar ---------- */
-    window.addEventListener('wheel', function (e) {
-        if (e.ctrlKey) return;                      // zooming
-        var now = performance.now();
-        if (washing || now < quietUntil) { e.preventDefault(); quietUntil = now + 250; return; }
-        if (e.deltaY > 0 && onStreet()) { e.preventDefault(); wash(true); }
-        else if (e.deltaY < 0 && atCounter()) { e.preventDefault(); wash(false); }
-    }, { passive: false });
-
-    var touchY = null;
-    window.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; }, { passive: true });
-    window.addEventListener('touchmove', function (e) {
-        if (washing) { e.preventDefault(); return; }
-        if (touchY === null) return;
-        var dy = e.touches[0].clientY - touchY;    // finger moving up = page going down
-        if (dy < -8 && onStreet()) { e.preventDefault(); touchY = null; wash(true); }
-        else if (dy > 8 && atCounter()) { e.preventDefault(); touchY = null; wash(false); }
-    }, { passive: false });
-
-    var DOWN = { ArrowDown: 1, PageDown: 1, End: 1 }, UP = { ArrowUp: 1, PageUp: 1, Home: 1 };
-    document.addEventListener('keydown', function (e) {
-        var down = DOWN[e.key] || (e.key === ' ' && !e.shiftKey);
-        var up = UP[e.key] || (e.key === ' ' && e.shiftKey);
-        if ((!down && !up) || e.altKey || e.ctrlKey || e.metaKey) return;
-        if (washing) { e.preventDefault(); return; }
-        if (e.target.closest && e.target.closest('input, textarea, select, button, a, [contenteditable], [role="tab"]')) return;
-        if (down && onStreet()) { e.preventDefault(); wash(true); }
-        else if (up && atCounter()) { e.preventDefault(); wash(false); }
-    });
-
-    // anything else that moves the page (dragging the scrollbar, a flick that carries up past the counter):
-    // going down on the street, or crossing from the café back onto the street, starts the wash
-    var lastY = scrollY, ready = false;
-    setTimeout(function () { ready = true; lastY = scrollY; }, 600);   // not the browser putting the page back on reload
+    /* ---------- what starts it: the page scrolls by itself for a moment, then the milk takes over.
+       Down: once the street has moved about 100px. Up: once you've gone about 100px back past the counter.
+       Works the same for a wheel, a trackpad, a finger, the keys or the scrollbar. ---------- */
+    var lastY = scrollY, streetTop = scrollY, fromCafe = !onStreet(), ready = false;
+    setTimeout(function () { ready = true; lastY = streetTop = scrollY; fromCafe = !onStreet(); }, 600);   // not the browser putting the page back on reload
     window.addEventListener('scroll', function () {
-        var y = scrollY, cafeY = y + cafeTop();
+        var y = scrollY;
         if (ready && !washing) {
-            if (y > lastY && onStreet()) wash(true);
-            else if (y < lastY && lastY >= cafeY - NEAR && onStreet()) wash(false);
+            if (!onStreet()) { fromCafe = true; streetTop = y; }
+            else {
+                streetTop = Math.min(streetTop, y);
+                if (y > lastY && y - streetTop >= move()) wash(true);                        // going down the street
+                else if (y < lastY && fromCafe && cafeTop() >= move()) wash(false);          // back out past the counter
+            }
         }
         lastY = y;
     }, { passive: true });
+
+    // while the milk is up (and for the tail of a trackpad flick after), the page holds still
+    window.addEventListener('wheel', function (e) {
+        var now = performance.now();
+        if (washing || now < quietUntil) { e.preventDefault(); quietUntil = now + 250; }
+    }, { passive: false });
+    window.addEventListener('touchmove', function (e) { if (washing) e.preventDefault(); }, { passive: false });
+    document.addEventListener('keydown', function (e) {
+        if (washing && /^(ArrowDown|ArrowUp|PageDown|PageUp|Home|End| )$/.test(e.key)) e.preventDefault();
+    });
 })();
