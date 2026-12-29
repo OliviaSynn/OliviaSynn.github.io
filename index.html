@@ -8,17 +8,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=76">
-    <link rel="stylesheet" href="css/home.css?v=76">
+    <link rel="stylesheet" href="css/styles.css?v=77">
+    <link rel="stylesheet" href="css/home.css?v=77">
 </head>
 <body>
 
-<div class="announce" id="announce" hidden>
-  <a href="pages/music-store.html"><span class="ping">NEW</span> <b>Live music</b> in the back corner. Come and listen <i class="fas fa-arrow-right"></i></a>
-  <button type="button" aria-label="Dismiss announcement">&times;</button>
-</div>
 
 <header class="topbar">
+  <!-- the awning sits on top of the bar and goes wherever it goes -->
+  <div class="awning" aria-hidden="true"></div>
   <a class="brand" href="#top"><img class="brand-avatar" src="images/cafe/chef-avatar.webp" alt=""> Olivia's Coffeehouse</a>
   <nav aria-label="Rooms">
     <a href="#about" aria-current="page">About</a>
@@ -32,9 +30,14 @@
   <button class="cafe-cup" type="button" data-cycle aria-label="Change flavour" title="Change flavour">
     <i class="fas fa-mug-hot"></i><span class="cup-label" id="flavourLabel">Matcha</span>
   </button>
-  <!-- the awning hangs from the bar and goes wherever it goes -->
-  <div class="awning" aria-hidden="true"></div>
+  <!-- room strip: once the painted counter has scrolled away, this slides down under the bar with the
+       open room's name and line (copied from its menu board by js/popups.js) -->
+  <div class="room-strip-wrap" aria-hidden="true"><div class="room-strip" id="roomStrip"><div class="rs-in"><span class="rs-kicker"></span><b class="rs-title"></b><span class="rs-desc"></span></div></div></div>
 </header>
+<div class="announce" id="announce" hidden>
+  <a href="pages/music-store.html"><span class="ping">NEW</span> <b>Live music</b> in the back corner. Come and listen <i class="fas fa-arrow-right"></i></a>
+  <button type="button" aria-label="Dismiss announcement">&times;</button>
+</div>
 
 <section class="hero hero-scene" id="top">
   <span class="scene-sign" aria-hidden="true">Olivia's</span>
@@ -65,7 +68,7 @@
 
       <!-- the painted counter; the menu board sits over the blank easel in the painting -->
       <div class="cafe-banner">
-        <img src="images/cafe/counter-banner.webp?v=76" alt="" width="2800" height="533">
+        <img src="images/cafe/counter-banner.webp?v=77" alt="" width="2800" height="533">
         <div class="menu-board">
           <div class="mb" data-for="about">
             <p class="mb-kicker">Meet the chef</p>
@@ -524,11 +527,11 @@
   <ul class="tags"><li>Leadership</li><li>Event planning</li><li>Teamwork</li></ul>
 </template>
 
-<script src="js/nav.js?v=76"></script>
-<script src="js/popups.js?v=76"></script>
-<script src="js/script.js?v=76"></script>
-<script src="js/home.js?v=76"></script>
-<script src="js/cafe.js?v=76"></script>
-<script src="js/transition.js?v=76"></script>
+<script src="js/nav.js?v=77"></script>
+<script src="js/popups.js?v=77"></script>
+<script src="js/script.js?v=77"></script>
+<script src="js/home.js?v=77"></script>
+<script src="js/cafe.js?v=77"></script>
+<script src="js/transition.js?v=77"></script>
 </body>
 </html>

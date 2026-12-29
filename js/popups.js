@@ -7,10 +7,17 @@
     const boards = document.querySelectorAll('.menu-board .mb');
     const barLinks = document.querySelectorAll('.topbar nav a[href^="#"]');
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const strip = document.getElementById('roomStrip');
+    function fillStrip(board) {   // the strip under the bar says the same as the room's menu board
+        if (!strip || !board) return;
+        strip.querySelector('.rs-kicker').textContent = board.querySelector('.mb-kicker').textContent;
+        strip.querySelector('.rs-title').textContent = board.querySelector('h2').textContent;
+        strip.querySelector('.rs-desc').textContent = board.querySelector('h2 + p').textContent;
+    }
     function openView(id, scroll) {
         if (!views.some(v => v.id === id)) return false;
         views.forEach(v => { v.hidden = v.id !== id; });
-        boards.forEach(b => { b.hidden = b.dataset.for !== id; });
+        boards.forEach(b => { b.hidden = b.dataset.for !== id; if (!b.hidden) fillStrip(b); });
         barLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'page' : 'false'));
         if (scroll && cafe) cafe.scrollIntoView({ behavior: scroll === 'jump' || calm ? 'auto' : 'smooth' });
         return true;
@@ -32,17 +39,20 @@
         openView('about', false);
     }
 
-    /* ---------- the painted counter sticks under the bar (CSS); give it a soft shadow while it's stuck ---------- */
+    /* ---------- the room strip slides down once the painted counter has gone up under the bar,
+       and slides away again when the counter comes back or you've scrolled past the café ---------- */
     const banner = document.querySelector('.cafe-banner');
-    if (banner && cafe) {
-        const checkStuck = () => {
+    const body = document.querySelector('.cafe-body');
+    if (strip && banner && body) {
+        const checkStrip = () => {
             const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head')) || 0;
-            const sticky = getComputedStyle(banner).position === 'sticky';
-            banner.classList.toggle('stuck', sticky && cafe.getBoundingClientRect().top < head - 1);
+            const counterGone = banner.getBoundingClientRect().bottom < head + 4;
+            const stillInside = body.getBoundingClientRect().bottom > head + 80;
+            strip.classList.toggle('show', counterGone && stillInside);
         };
-        window.addEventListener('scroll', checkStuck, { passive: true });
-        window.addEventListener('resize', checkStuck);
-        checkStuck();
+        window.addEventListener('scroll', checkStrip, { passive: true });
+        window.addEventListener('resize', checkStrip);
+        checkStrip();
     }
 
     /* ---------- About tabs: only the middle of the panel changes ---------- */

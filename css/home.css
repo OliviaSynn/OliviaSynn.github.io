@@ -58,12 +58,22 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 }
 
 /* the painted counter, with the menu board covering the blank easel in the painting */
-.cafe-banner { position: relative; z-index: 10; container-type: inline-size; transition: box-shadow 0.35s; }   /* sizes on the board follow the painting's width */
-/* on wider screens the painted counter sticks under the bar's awning once it reaches it, for as long as
-   you're in the café, and lets go again when you scroll back up to the hero (js/popups.js adds .stuck) */
-@media (min-width: 961px) {
-  .cafe-banner { position: sticky; top: var(--head, 100px); }
-  .cafe-banner.stuck { box-shadow: 0 12px 22px rgba(60, 30, 10, 0.22); }
+.cafe-banner { position: relative; container-type: inline-size; }   /* sizes on the board follow the painting's width */
+
+/* the room strip: once the painted counter has scrolled away it slides down from under the bar,
+   so you still know which room you're in and what it's about (js/popups.js adds .show) */
+.room-strip-wrap { position: absolute; left: 0; right: 0; top: 100%; height: 90px; overflow: hidden; pointer-events: none; }
+.room-strip { background: #fcf5e6; border-bottom: 4px solid #8b5a33; box-shadow: 0 8px 14px rgba(60, 30, 10, 0.16); transform: translateY(-110%); visibility: hidden; transition: transform 0.35s ease, visibility 0s 0.35s; }
+.room-strip.show { transform: none; visibility: visible; transition: transform 0.35s ease; }
+.rs-in { display: flex; align-items: baseline; gap: 14px; padding: 10px max(24px, calc((100% - 1240px) / 2)); white-space: nowrap; }
+.rs-kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #7d9452; }
+.rs-title { font: 800 19px var(--serif); color: #4a3324; }
+.rs-desc { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 14px; color: #7a604b; }
+@media (prefers-reduced-motion: reduce) { .room-strip, .room-strip.show { transition: none; } }
+@media (max-width: 640px) {
+  .rs-in { flex-wrap: wrap; gap: 0 10px; padding: 8px 14px; white-space: normal; }
+  .rs-title { font-size: 17px; }
+  .rs-desc { flex-basis: 100%; font-size: 13px; white-space: nowrap; }
 }
 .cafe-banner > img { display: block; width: 100%; height: auto; }
 .menu-board {
@@ -80,7 +90,9 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 .pills li.on { background: var(--sage); color: #fff; }
 .pills .dot { width: 8px; height: 8px; border-radius: 50%; background: #e6f5d0; }
 
-.cafe-body { min-height: 460px; padding: 34px var(--side) 44px; }   /* rooms differ in length; this stops the frame jumping much */
+/* tall enough that the café can always scroll right up under the bar, even for a short room
+   (the painting is 19vw tall and the shelf about 4vw) */
+.cafe-body { min-height: max(460px, calc(100vh - var(--head, 100px) - 23vw)); padding: 34px var(--side) 44px; }
 .cafe-shelf { display: block; width: 100%; height: auto; }
 .view { animation: viewIn 0.35s ease; }
 @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } }
