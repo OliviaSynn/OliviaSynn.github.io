@@ -36,8 +36,8 @@ function typeWriter() {
 if (document.getElementById("introText")) typeWriter(); // Start the typing effect (home page only)
 
 
-// Corner chicken: each click moves to the next theme (green > pink > pastel blue > green)
-const THEMES = ['green', 'pink', 'pastel'];
+// The coffee cup in the bar: each click moves to the next flavour (matcha green > latte brown > strawberry pink)
+const THEMES = ['green', 'latte', 'pink'];
 document.querySelectorAll('[data-cycle]').forEach(btn => {
     btn.addEventListener('click', () => {
         const root = document.documentElement;

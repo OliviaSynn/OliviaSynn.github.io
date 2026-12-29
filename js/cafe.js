@@ -9,7 +9,7 @@ if (timeline) {
 const flavourLabel = document.getElementById('flavourLabel');
 const cycleBtn = document.querySelector('[data-cycle]');
 if (flavourLabel && cycleBtn) {
-    const FLAVOURS = { green: 'Matcha', pink: 'Strawberry', pastel: 'Blueberry', blue: 'Midnight' };
+    const FLAVOURS = { green: 'Matcha', latte: 'Latte', pink: 'Strawberry' };
     const showFlavour = () => { flavourLabel.textContent = FLAVOURS[document.documentElement.dataset.theme] || 'Matcha'; };
     showFlavour();
     // script.js changes the theme first, then this runs; the cup says the new name for a moment

@@ -66,7 +66,7 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 .room-strip { background: #fcf5e6; border-bottom: 4px solid #8b5a33; box-shadow: 0 8px 14px rgba(60, 30, 10, 0.16); transform: translateY(-110%); visibility: hidden; transition: transform 0.35s ease, visibility 0s 0.35s; }
 .room-strip.show { transform: none; visibility: visible; transition: transform 0.35s ease; }
 .rs-in { display: flex; align-items: baseline; gap: 14px; padding: 10px max(24px, calc((100% - 1240px) / 2)); white-space: nowrap; }
-.rs-kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #7d9452; }
+.rs-kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bg); }
 .rs-title { font: 800 19px var(--serif); color: #4a3324; }
 .rs-desc { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 14px; color: #7a604b; }
 @media (prefers-reduced-motion: reduce) { .room-strip, .room-strip.show { transition: none; } }
@@ -82,12 +82,12 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
   border: 7px solid var(--wood); border-radius: 6px; background: #fcf5e6;
   box-shadow: 0 8px 16px rgba(60, 30, 10, 0.3), inset 0 0 0 1px rgba(160, 120, 70, 0.3);
 }
-.mb-kicker { margin: 0; font-size: clamp(11px, 0.85cqw, 16px); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); }
+.mb-kicker { margin: 0; font-size: clamp(11px, 0.85cqw, 16px); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bg); transition: color 0.4s; }
 .mb h2 { margin: 0.3cqw 0 0.5cqw; font: 800 clamp(22px, 2.5cqw, 50px)/1.1 var(--serif); }
 .mb p:not(.mb-kicker) { margin: 0; font-size: clamp(14px, 1.05cqw, 20px); line-height: 1.5; color: var(--ink-soft); }
 .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
 .pills li { display: inline-flex; align-items: center; gap: 7px; padding: 0.35em 1em; border-radius: 999px; background: #e6d6b9; font-weight: 700; font-size: clamp(12px, 0.9cqw, 17px); }
-.pills li.on { background: var(--sage); color: #fff; }
+.pills li.on { background: var(--bg); color: #fff; transition: background 0.4s; }
 .pills .dot { width: 8px; height: 8px; border-radius: 50%; background: #e6f5d0; }
 
 /* tall enough that the café can always scroll right up under the bar, even for a short room

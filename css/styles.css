@@ -1,10 +1,11 @@
 /* Olivia's Coffeehouse */
 
-/* Theme colours (same system as the main site) */
-:root, :root[data-theme="green"] { --bg: #5f6b4a; --accent: #e8c25a; }   /* faded vintage versions */
-:root[data-theme="blue"]   { --bg: #4f5468; --accent: #c9dbe0; }
-:root[data-theme="pink"]   { --bg: #7a5450; --accent: #f0c4bd; }
-:root[data-theme="pastel"] { --bg: #56677a; --accent: #f1e2b0; }
+/* Flavours (colour themes), changed by the coffee cup in the bar: Matcha (the default), Latte, Strawberry.
+   --bg is the bar and the page around the café, --accent the awning stripes and the hero button. */
+:root, :root[data-theme="green"] { --bg: #5f6b4a; --accent: #e8c25a; }   /* matcha */
+:root[data-theme="latte"]  { --bg: #8e7058; --accent: #e9d3b5; }         /* light pastel brown */
+:root[data-theme="pink"]   { --bg: #8a5a5c; --accent: #f0c4bd; }         /* strawberry */
+:root { --gold: #f6cf6a; }                                                /* the hover glow in the bar */
 
 :root {
   --paper: #fbf3e2;
@@ -36,23 +37,26 @@ section { scroll-margin-top: var(--head, 100px); }   /* --head = the bar + its a
 }
 
 /* Top bar: the café's one bar on every page (from the painted mock-up): the chef avatar and name,
-   the rooms as pills (the open one is green), and the coffee cup that changes the flavour */
+   the rooms as pills (the open one is cream), and the coffee cup that changes the flavour.
+   The bar wears the current flavour's colour; hovering a room lights it up gold. */
 .topbar {
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: 16px;
   padding: 40px max(24px, calc((100% - 1240px) / 2)) 10px;   /* 30px of the top is the awning */
-  background: #fbf3e3; box-shadow: 0 1px 0 #e4cfa8, 0 4px 12px rgba(90, 60, 20, 0.12);
+  background: var(--bg) linear-gradient(rgba(255, 236, 200, 0.1), rgba(0, 0, 0, 0.06));
+  box-shadow: 0 6px 16px rgba(30, 18, 8, 0.2); transition: background-color 0.4s;
 }
 .topbar > .awning { position: absolute; left: 0; right: 0; top: 0; z-index: 1; pointer-events: none; }   /* the awning is the very top of the page */
-.brand { display: inline-flex; align-items: center; gap: 12px; margin-right: auto; font: 800 20px var(--serif); color: var(--ink); text-decoration: none; white-space: nowrap; }
-.brand-avatar { width: 50px; height: 50px; flex: none; border-radius: 50%; box-shadow: 0 0 0 2px #fbf3e3, 0 0 0 3px #e4cfa8; }
+.brand { display: inline-flex; align-items: center; gap: 12px; margin-right: auto; font: 800 20px var(--serif); color: #fff8ec; text-decoration: none; white-space: nowrap; }
+.brand-avatar { width: 50px; height: 50px; flex: none; border-radius: 50%; box-shadow: 0 0 0 2px #fbf3e3, 0 0 0 3px rgba(0, 0, 0, 0.15); }
 .topbar nav { display: flex; align-items: center; gap: 8px; }
-.topbar nav a { padding: 9px 18px; border-radius: 999px; background: #e6d6b9; color: var(--ink); font-weight: 700; font-size: 14.5px; text-decoration: none; white-space: nowrap; transition: background 0.2s, color 0.2s; }
-.topbar nav a:hover { background: #dcc8a5; }
-.topbar nav a[aria-current="page"] { background: #7d9452; color: #fff; }
+.topbar nav a { padding: 9px 18px; border: 1.5px solid transparent; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #fff8ec; font-weight: 700; font-size: 14.5px; text-decoration: none; white-space: nowrap; transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, text-shadow 0.2s; }
+.topbar nav a:hover, .topbar nav a:focus-visible { color: var(--gold); border-color: var(--gold); text-shadow: 0 0 8px rgba(246, 207, 106, 0.7); box-shadow: 0 0 12px rgba(246, 207, 106, 0.35); outline: none; }
+.topbar nav a[aria-current="page"] { background: #fbf3e3; color: var(--ink); text-shadow: none; }
+.topbar nav a[aria-current="page"]:hover { border-color: var(--gold); }
 /* the cup is the flavour switch: it wears the current flavour's colour, and says its name on hover or click */
-.cafe-cup { position: relative; width: 42px; height: 42px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--bg); color: #fff8ec; font-size: 17px; cursor: pointer; box-shadow: 0 0 0 2px #fbf3e3, 0 0 0 3px #e4cfa8; transition: transform 0.2s, background 0.4s; }
-.cafe-cup:hover { transform: scale(1.08) rotate(-8deg); }
+.cafe-cup { position: relative; width: 42px; height: 42px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: #fbf3e3; color: var(--bg); font-size: 17px; cursor: pointer; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25); transition: transform 0.2s, color 0.4s, box-shadow 0.2s; }
+.cafe-cup:hover { transform: scale(1.08) rotate(-8deg); box-shadow: 0 0 0 2px var(--gold), 0 0 12px rgba(246, 207, 106, 0.5); }
 .cup-label { position: absolute; top: calc(100% + 8px); right: -4px; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: #fff8ec; font: 700 12px var(--sans); white-space: nowrap; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
 .cafe-cup:hover .cup-label, .cafe-cup:focus-visible .cup-label, .cafe-cup.said .cup-label { opacity: 1; transform: none; }
 html { overflow-x: clip; }
@@ -66,9 +70,10 @@ html { overflow-x: clip; }
 @media (max-width: 960px) {
   .topbar { gap: 10px; padding: 38px 14px 8px; }
   .brand-avatar { width: 42px; height: 42px; }
-  .nav-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 0; border-radius: 999px; background: #e6d6b9; color: var(--ink); font: 700 14px var(--sans); cursor: pointer; }
-  .topbar.open .nav-toggle { background: #7d9452; color: #fff; }
-  .nav-links { display: none; position: absolute; z-index: 2; top: 100%; left: 0; right: 0; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 14px 16px; background: #fbf3e3; box-shadow: 0 1px 0 #e4cfa8, 0 14px 24px rgba(60, 35, 10, 0.18); }
+  .nav-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1.5px solid transparent; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #fff8ec; font: 700 14px var(--sans); cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+  .nav-toggle:hover { color: var(--gold); border-color: var(--gold); }
+  .topbar.open .nav-toggle { background: #fbf3e3; color: var(--ink); }
+  .nav-links { display: none; position: absolute; z-index: 2; top: 100%; left: 0; right: 0; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 14px 16px; background: var(--bg); box-shadow: 0 14px 24px rgba(30, 18, 8, 0.3); }
   .topbar.open .nav-links { display: grid; }
   .nav-links a { text-align: center; }
   .cafe-cup { width: 38px; height: 38px; font-size: 15px; }
