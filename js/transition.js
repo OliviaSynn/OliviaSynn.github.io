@@ -1,10 +1,10 @@
 // Milk-pour page transition, one continuous sequence across two pages:
-//   1. the milk rises up the screen            (0.55s)
-//   2. the little chick dashes in from the left (0.4s), then runs on the spot in the middle
+//   1. the milk rises up the screen            (0.42s)
+//   2. the little chick dashes in from the left (0.3s), then runs on the spot in the middle
 //   3. the next page opens: its <head> paints the same milk and the same running chick from the
 //      very first frame (html.pour-run in styles.css), so nothing blinks while it loads
-//   4. the chick runs a moment longer, dashes off to the right (0.35s)
-//   5. the milk pulls down and the page is there (0.7s)
+//   4. the chick runs a moment longer, dashes off to the right (0.27s)
+//   5. the milk pulls down and the page is there (0.52s)
 // Heading to the music corner, the three dancing chicks ride the milk instead of the runner.
 (function () {
     var html = document.documentElement;
@@ -15,12 +15,12 @@
     var CHICKS = root + 'images/gifs/chicken-left.gif';
 
     var T = {
-        rise: 550,      // matches .pour-screen.rise
-        dashIn: 400,    // matches .dash-in
-        runHere: 200,   // running in the middle before the page changes
-        runThere: 350,  // running in the middle once the new page is ready
-        dashOut: 350,   // matches .dash-out
-        drain: 700      // matches .pour-screen.drain
+        rise: 420,      // matches .pour-screen.rise
+        dashIn: 300,    // matches .dash-in
+        runHere: 150,   // running in the middle before the page changes
+        runThere: 250,  // running in the middle once the new page is ready
+        dashOut: 270,   // matches .dash-out
+        drain: 520      // matches .pour-screen.drain
     };
 
     function wave(amp, period) {
@@ -68,7 +68,7 @@
         ready(cover.querySelector('img')).then(function () {
             uncover();
             if (music) {
-                setTimeout(drain, 650);
+                setTimeout(drain, 480);
             } else {
                 var runner = cover.querySelector('.pour-runner');
                 setTimeout(function () {
@@ -107,7 +107,7 @@
         milk.classList.add('rise');
         var go = function () { location.href = url.href; };
         if (music) {
-            setTimeout(go, T.rise + 350);
+            setTimeout(go, T.rise + 260);
             return;
         }
         var runner = milk.querySelector('.pour-runner');
