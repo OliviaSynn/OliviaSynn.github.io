@@ -49,7 +49,8 @@
         views.forEach(v => { v.hidden = v.id !== id; });
         boards.forEach(b => { b.hidden = b.dataset.for !== id; if (!b.hidden) fillStrip(b); });
         barLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'page' : 'false'));
-        if (scroll && cafe) cafe.scrollIntoView({ behavior: scroll === 'jump' || calm ? 'auto' : 'smooth' });
+        // from the hero the milk washes you in (js/home.js); from anywhere else it's a smooth scroll
+        if (scroll && cafe && !(window.cafeWash && window.cafeWash())) cafe.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
         return true;
     }
     document.addEventListener('click', e => {
@@ -64,7 +65,12 @@
     // arriving with a room in the address (e.g. from the kitchen's "Back to the menu"): open it, and once
     // the page has finished loading (so nothing above it changes height) bring the café into view
     if (openView(location.hash.slice(1), false)) {
-        window.addEventListener('load', () => cafe.scrollIntoView({ behavior: 'auto' }));
+        window.addEventListener('load', () => {
+            const was = document.documentElement.style.scrollBehavior;
+            document.documentElement.style.scrollBehavior = 'auto';   // straight there, not a smooth scroll past the hero
+            cafe.scrollIntoView({ block: 'start' });
+            document.documentElement.style.scrollBehavior = was;
+        });
     } else {
         openView('about', false);
     }
