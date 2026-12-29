@@ -5,6 +5,16 @@
     var nav = bar && bar.querySelector('nav');
     if (!nav) return;
 
+    // --head: how far down the bar and its awning reach, so things that stick (the café's painted
+    // counter) and links that jump to a section stop right underneath them
+    var awning = bar.querySelector('.awning');
+    function setHead() {
+        var h = bar.offsetHeight + (awning ? awning.offsetHeight : 0);
+        document.documentElement.style.setProperty('--head', h + 'px');
+    }
+    setHead();
+    window.addEventListener('resize', setHead);
+
     var links = document.createElement('div');
     links.className = 'nav-links';
     links.id = 'navLinks';

@@ -47,10 +47,10 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 /* =====================================================================
    The café frame
    ===================================================================== */
-/* the café runs the full width of the screen, under its own awning; the contents stay centred */
+/* the café runs the full width of the screen; the contents stay centred */
 .cafe { --side: max(24px, calc((100% - 1240px) / 2)); }
 .cafe-frame {
-  position: relative; overflow: hidden;
+  position: relative;
   background:
     radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, 0.55), transparent 55%),
     radial-gradient(ellipse at 90% 100%, rgba(205, 168, 112, 0.22), transparent 55%),
@@ -58,7 +58,13 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 }
 
 /* the painted counter, with the menu board covering the blank easel in the painting */
-.cafe-banner { position: relative; container-type: inline-size; }   /* sizes on the board follow the painting's width */
+.cafe-banner { position: relative; z-index: 10; container-type: inline-size; transition: box-shadow 0.35s; }   /* sizes on the board follow the painting's width */
+/* on wider screens the painted counter sticks under the bar's awning once it reaches it, for as long as
+   you're in the café, and lets go again when you scroll back up to the hero (js/popups.js adds .stuck) */
+@media (min-width: 961px) {
+  .cafe-banner { position: sticky; top: var(--head, 100px); }
+  .cafe-banner.stuck { box-shadow: 0 12px 22px rgba(60, 30, 10, 0.22); }
+}
 .cafe-banner > img { display: block; width: 100%; height: auto; }
 .menu-board {
   position: absolute; left: 39.6%; width: 38.9%; top: 5%; bottom: 3%;

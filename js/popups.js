@@ -32,6 +32,19 @@
         openView('about', false);
     }
 
+    /* ---------- the painted counter sticks under the bar (CSS); give it a soft shadow while it's stuck ---------- */
+    const banner = document.querySelector('.cafe-banner');
+    if (banner && cafe) {
+        const checkStuck = () => {
+            const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head')) || 0;
+            const sticky = getComputedStyle(banner).position === 'sticky';
+            banner.classList.toggle('stuck', sticky && cafe.getBoundingClientRect().top < head - 1);
+        };
+        window.addEventListener('scroll', checkStuck, { passive: true });
+        window.addEventListener('resize', checkStuck);
+        checkStuck();
+    }
+
     /* ---------- About tabs: only the middle of the panel changes ---------- */
     const tabs = Array.from(document.querySelectorAll('.panel-tabs [role="tab"]'));
     function show(tab, focus) {
