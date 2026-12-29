@@ -69,7 +69,7 @@
         const done = isComplete();
         let note;
         if (done) note = 'Everything is on your tray. Ready when you are!';
-        else if (order.length === 0) note = 'Your basket is empty. Add a starter from the menu, or see my work history (past orders).';
+        else if (order.length === 0) note = 'Your basket is empty. Add a starter from Meet the chef, or see my work history (past orders).';
         else note = 'Order all four starters to place your order (' + order.length + '/' + SLUGS.length + ').';
         drawer.innerHTML =
             '<div class="cart-head"><h3><i class="fas fa-shopping-basket"></i> Your order</h3>' +

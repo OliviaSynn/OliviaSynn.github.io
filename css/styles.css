@@ -1035,85 +1035,62 @@ html.pour-music::after { background: url("../images/gifs/chicken-left.gif") cent
 }
 .counter + .board > * { position: relative; z-index: 1; }
 
-/* three notes on the wall, as wide as the menu */
-.wall-notes { position: relative; z-index: 1; width: min(900px, 54vw); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.wall-notes .tile {
-  padding: 16px 14px 14px; border-radius: 4px; text-align: center;
-  background: var(--fibre), var(--paper); outline: 1.5px dashed rgba(58, 42, 32, 0.5); outline-offset: -7px;
-  box-shadow: 0 10px 20px rgba(30, 15, 0, 0.35);
-}
-.wall-notes .tile.alt { background: var(--fibre), #f0c565; }
-.wall-notes .tile i { font-size: 20px; }
-.wall-notes .tile h4 { margin: 6px 0 2px; font-size: 17px; }
-.wall-notes .tile p { font-size: 13px; }
-
-/* on the counter: chick | menu | chalkboard */
+/* on the counter: menu | chalkboard */
 .counter-top {
-  position: relative; z-index: 2; flex: 1; margin-top: 34px;
+  position: relative; z-index: 2; flex: 1;
   display: grid; grid-template-columns: 1fr min(900px, 54vw) 1fr; align-items: end; gap: 0 28px;
 }
 .counter-top .book { grid-column: 2; }
 .counter-top .board-stand { grid-column: 3; }
 
-/* ---------- the menu ---------- */
-.book { position: relative; display: grid; }
+/* ---------- the menu: one open card, projects then skills ---------- */
+.book { position: relative; }
 .book::after {  /* its shadow on the counter */
   content: ""; position: absolute; z-index: -1; left: 2%; right: 2%; bottom: -14px; height: 28px; pointer-events: none;
   background: radial-gradient(closest-side, rgba(20, 10, 0, 0.55), transparent);
 }
 .spread {
-  grid-area: 1 / 1; position: relative; padding: 32px 42px 24px; border-radius: 4px; color: var(--ink);
+  position: relative; padding: 32px 42px 30px; border-radius: 4px; color: var(--ink);
   background: var(--fibre), var(--paper); outline: 2px dashed rgba(58, 42, 32, 0.45); outline-offset: -14px;
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 22px 34px rgba(20, 10, 0, 0.45);
-  visibility: hidden;
 }
-.book[data-view="starters"] .spread[data-spread="menu"],
-.book[data-view="mains"] .spread[data-spread="menu"],
-.book[data-view="specials"] .spread[data-spread="specials"] { visibility: visible; }
-.book.flipping .spread { animation: cardFlip 0.62s ease-in-out; }
-@keyframes cardFlip { 50% { transform: perspective(1600px) rotateY(90deg); } }
-
 .spread-head { margin-bottom: 22px; text-align: center; }
 .menu-title { margin: 0; font: 800 clamp(34px, 3.1vw, 48px)/1 var(--serif); letter-spacing: 0.12em; text-transform: uppercase; }
 .menu-title span { margin: 0 0.4em; color: #c98a1b; font-size: 0.55em; vertical-align: 0.25em; }
 .menu-sub { display: flex; align-items: center; gap: 16px; margin: 12px 0 0; font: 700 13px var(--sans); letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-soft); }
 .menu-sub::before, .menu-sub::after { content: ""; flex: 1; height: 1.5px; background: rgba(58, 42, 32, 0.45); }
 
-.spread-cols { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0 60px; }
-.spread-cols::before { content: ""; position: absolute; left: 50%; top: 4px; bottom: 4px; width: 1.5px; background: rgba(58, 42, 32, 0.3); }
 .bk-page.menu-section { margin: 0; }
+.bk-page + .bk-page { margin-top: 30px; }
 .bk-page h3 {
-  display: flex; align-items: baseline; gap: 10px; margin: 0 0 18px; padding-bottom: 8px; border-bottom: 2px solid var(--ink);
-  font: 800 25px var(--serif); letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 18px; padding-bottom: 8px; border-bottom: 2px solid var(--ink);
+  font: 800 25px var(--serif); letter-spacing: 0.03em; text-transform: uppercase;
 }
 .bk-page h3 i { color: #c98a1b; font-size: 24px; }
 .bk-page h3 em { margin-left: 4px; font: 700 11.5px var(--sans); letter-spacing: 0.2em; color: var(--ink-soft); }
 .bk-page .items li { margin-bottom: 16px; }
 .bk-page .name { font: 700 19px var(--serif); }
 .bk-page .desc { margin-top: 3px; font-size: 14.5px; }
-.icon-items li { display: grid; grid-template-columns: 38px 1fr; gap: 0 12px; align-items: start; }
-.icon-items .ico { padding-top: 2px; text-align: center; font-size: 27px; color: var(--ic); }
 .badge.stamp {
   margin-left: 10px; padding: 2px 8px; border: 2px solid #b8862b; border-radius: 4px; background: #f2c15a; color: var(--ink);
   font: 800 10.5px var(--sans); letter-spacing: 0.1em; text-transform: uppercase; transform: rotate(-6deg); display: inline-block; vertical-align: 3px;
 }
+#mains .kitchen-link { display: flex; width: max-content; margin: 4px auto 0; padding: 10px 22px; font-size: 15px; }
 
-.spread-foot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 30px; margin-top: 6px; }
-.spread-foot .tip { margin: 0; font-size: 12.5px; text-align: center; }
-.spread-foot .kitchen-link { margin: 0; padding: 10px 22px; font-size: 15px; }
-.turn-over { position: absolute; right: -6px; bottom: 0; border: 0; background: none; cursor: pointer; color: #8a5a1f; font: italic 600 14px var(--serif); }
-.turn-over:hover { text-decoration: underline; }
-.turn-over i { margin: 0 4px; font-size: 12px; }
-
-/* house specials: skills as printed menu entries, each linked to where it was used */
-.special { margin: 0 0 20px; padding: 2px 0 2px 14px; border-left: 5px solid var(--band); }
-.special h4 { margin: 0 0 4px; font: 700 20px var(--serif); }
-.special h4 i { margin-right: 8px; color: var(--band); font-size: 17px; }
+/* house specials: the four painted tins carry the names, the skills sit underneath */
+.tin-shelf { position: relative; container-type: inline-size; margin: 0 0 18px; border-radius: 4px; overflow: hidden; box-shadow: 0 6px 14px rgba(30, 15, 0, 0.25); }
+.tin-shelf img { display: block; width: 100%; height: auto; }
+.tin-label {
+  position: absolute; left: var(--x); top: 41.7%; width: 15.3%; height: 32.3%;
+  display: grid; place-items: center; text-align: center; color: #3a2a20;
+  font: 700 2.5cqw/1.08 var(--serif); letter-spacing: 0.01em;
+}
+.specials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 34px; }
+.special { margin: 0; padding: 2px 0 2px 14px; border-left: 5px solid var(--band); }
+.special h4 { margin: 0 0 4px; font: 700 19px var(--serif); }
 .special p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
 .special .used { margin-top: 6px; font-size: 13.5px; font-style: italic; color: var(--ink); }
 .special .used a { color: #3f7a4a; font-weight: 700; }
-
-.book-tabs { display: none; }
 
 /* ---------- the chalkboard: wooden frame, little feet, chalk handwriting ---------- */
 .board-stand { position: relative; justify-self: start; width: min(275px, 100%); margin: 0 0 20px; filter: drop-shadow(0 18px 16px rgba(20, 10, 0, 0.45)); }
@@ -1147,33 +1124,77 @@ html.pour-music::after { background: url("../images/gifs/chicken-left.gif") cent
 
 @media (max-width: 1180px) {
   .counter { min-height: 0; padding-bottom: 110px; }
-  .wall-notes { width: min(900px, 100%); }
   .counter-top { display: flex; flex-direction: column; align-items: center; gap: 50px; }
   .counter-top .book { order: 1; width: min(900px, 100%); }
   .board-stand { order: 2; width: min(340px, 100%); margin-bottom: 24px; }
 }
 @media (max-width: 700px) {
   .counter { padding: 50px 14px 80px; }
-  .wall-notes { grid-template-columns: 1fr; gap: 14px; max-width: 340px; }
-  .book-tabs { display: flex; grid-row: 1; justify-content: center; gap: 6px; }
-  .book-tabs button {
-    padding: 9px 14px; border: 0; border-radius: 8px 8px 0 0; cursor: pointer; transform: translateY(4px);
-    background: #e5d6b6; color: var(--ink); font: 700 11.5px var(--sans); letter-spacing: 0.14em; text-transform: uppercase;
-  }
-  .book-tabs button[aria-selected="true"] { background: #f0c565; transform: none; }
-  .spread { grid-area: 2 / 1; padding: 26px 20px 22px; outline-offset: -9px; }
-  .spread-cols { grid-template-columns: 1fr; }
-  .spread-cols::before { display: none; }
-  .book[data-view="starters"] .bk-page:not([data-page="starters"]),
-  .book[data-view="mains"] .bk-page:not([data-page="mains"]),
-  .book[data-view="specials"] .bk-page:not([data-page="specials"]) { display: none; }
-  .book:not([data-view="specials"]) .spread[data-spread="specials"], .book[data-view="specials"] .spread[data-spread="menu"] { display: none; }
+  .spread { padding: 26px 20px 24px; outline-offset: -9px; }
   .menu-title { font-size: 28px; }
   .menu-sub { font-size: 11px; letter-spacing: 0.2em; }
-  .bk-page h3 { font-size: 21px; white-space: normal; flex-wrap: wrap; }
-  .turn-over { display: none; }
+  .bk-page h3 { font-size: 21px; }
+  .specials-grid { grid-template-columns: 1fr; }
+  .tin-label { font-size: 3.1cqw; }
 }
-@media (prefers-reduced-motion: reduce) { .book.flipping .spread { animation: none; } }
+
+/* =====================================================================
+   Meet the chef: an open journal on the table. The pages are painted;
+   the words sit on top so they stay sharp and easy to edit.
+   ===================================================================== */
+.chef { position: relative; z-index: 1; padding: 0 24px 10px; background: var(--milk, #f4e9d6); }
+.journal {
+  position: relative; container-type: inline-size; width: min(1180px, 100%); margin: 0 auto; aspect-ratio: 3 / 2;
+  background: url("../images/cafe/journal.webp") center / cover no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 78%, transparent 100%);
+  color: var(--ink);
+}
+.jr-page { position: absolute; display: flex; flex-direction: column; }
+.jr-left { left: 15.6%; top: 14%; width: 34.5%; height: 66%; align-items: center; justify-content: space-between; }
+.jr-right { left: 55%; top: 15%; width: 33.5%; height: 68%; }
+
+.polaroid {
+  position: relative; width: 56%; margin: 0 0 0 30%; padding: 3.4% 3.4% 0; background: #fffdf7;
+  box-shadow: 0 6px 14px rgba(40, 22, 6, 0.28);
+}
+.polaroid::before {  /* a strip of tape */
+  content: ""; position: absolute; left: 50%; top: -6%; width: 42%; height: 11%; transform: translateX(-50%);
+  background: rgba(214, 192, 140, 0.75); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+.polaroid .ph { aspect-ratio: 4 / 5; display: grid; place-items: center; padding: 8%; text-align: center; background: #e8dcc4; font-size: clamp(11px, 1.1cqw, 14px); }
+.polaroid .ph img { width: 100%; height: 100%; object-fit: cover; }
+.polaroid figcaption { padding: 6% 4% 8%; text-align: center; font: 600 clamp(14px, 1.7cqw, 21px)/1.1 'Caveat', cursive; }
+.jr-motto { margin: 0; text-align: center; font: 700 clamp(22px, 3cqw, 36px)/1.05 'Caveat', cursive; color: #6b3f1d; }
+
+.jr-eyebrow { margin: 0; font: 700 clamp(10px, 0.95cqw, 12px) var(--sans); letter-spacing: 0.24em; text-transform: uppercase; color: #a8632a; }
+.jr-right h2 { margin: 0.1em 0 0.15em; font: 700 clamp(34px, 4.6cqw, 56px)/1 'Caveat', cursive; color: #3a2a20; }
+.jr-intro { margin: 0 0 4%; font-size: clamp(13px, 1.35cqw, 17px); }
+.jr-list { display: grid; gap: clamp(8px, 1.3cqw, 16px); margin: 0; padding: 0; list-style: none; }
+.jr-list li { display: grid; grid-template-columns: clamp(26px, 2.8cqw, 34px) 1fr; gap: 0 10px; align-items: start; }
+.jr-list li > i { padding-top: 3px; text-align: center; font-size: clamp(18px, 2cqw, 24px); color: var(--ic); }
+.jr-list .row { display: flex; align-items: baseline; gap: 10px; color: inherit; text-decoration: none; }
+.jr-list .name { font: 700 clamp(15px, 1.65cqw, 20px) var(--serif); border-bottom: 1.5px solid transparent; }
+.jr-list .row:hover .name { border-bottom-color: currentColor; }
+.jr-list .price { padding: 1px 9px; border: 1.5px solid #b8862b; border-radius: 999px; font: 700 clamp(10px, 0.95cqw, 12px) var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: #8a5a1f; }
+.jr-list .row.ordered .price { background: #f2c15a; color: var(--ink); }
+.jr-list p { margin: 2px 0 0; font-size: clamp(12px, 1.25cqw, 15px); color: var(--ink-soft); }
+.jr-tip { margin: auto 0 0; font: 600 clamp(15px, 1.65cqw, 20px) 'Caveat', cursive; color: #8a5a1f; }
+
+/* narrow screens: the spread is too small to write on, so the two pages stack as paper cards */
+@media (max-width: 860px) {
+  .chef { padding: 30px 14px 50px; }
+  .journal { aspect-ratio: auto; background: none; -webkit-mask-image: none; mask-image: none; display: grid; gap: 18px; }
+  .jr-page {
+    position: static; width: auto; height: auto; padding: 26px 22px; border-radius: 4px;
+    background: radial-gradient(rgba(120, 90, 60, 0.22) 1px, transparent 1.3px) 0 0 / 16px 16px, #f8efdc;
+    box-shadow: 0 10px 22px rgba(40, 22, 6, 0.22);
+  }
+  .jr-right { order: -1; }
+  .jr-left { gap: 18px; }
+  .polaroid { width: min(240px, 70%); margin: 10px auto 0; }
+  .jr-tip { margin-top: 16px; }
+}
 
 /* =====================================================================
    The community table as a scrapbook page: torn paper, taped photos,

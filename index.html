@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=66">
+    <link rel="stylesheet" href="css/styles.css?v=68">
 </head>
 <body>
 
@@ -21,7 +21,7 @@
 <header class="topbar">
   <a class="brand" href="#top">Olivia's Coffeehouse</a>
   <nav>
-    <a href="#starters"><span>Starters</span><small>About me</small></a>
+    <a href="#chef"><span>Meet the chef</span><small>About me</small></a>
     <a href="#mains"><span>Mains</span><small>Projects</small></a>
     <a href="#specials"><span>Specials</span><small>Skills</small></a>
     <a href="pages/order-history.html"><span>Order history</span><small>Experience</small></a>
@@ -52,96 +52,86 @@
 </section>
 
 <div class="inside">
-<section class="counter" id="menu" aria-label="The counter: menu, now serving and the kitchen">
-
-  <div class="wall-notes">
-    <div class="tile"><i class="fas fa-briefcase"></i><h4>Available for graduate roles</h4><p>From July 2027 &middot; Perth, WA</p></div>
-    <div class="tile alt"><i class="fas fa-lightbulb"></i><h4>Chef's note</h4><p>Don't think too much. Just do it.</p></div>
-    <div class="tile"><i class="fas fa-globe"></i><h4>Languages</h4><p>English &middot; Mandarin &middot; Malay</p></div>
+<section class="chef" id="chef" aria-labelledby="chefTitle">
+  <div class="journal">
+    <div class="jr-page jr-left">
+      <figure class="polaroid">
+        <div class="ph"><mark class="todo">[your photo]</mark></div>
+        <figcaption><mark class="todo">[a short caption]</mark></figcaption>
+      </figure>
+      <p class="jr-motto">Don't think too much.<br>Just do it.</p>
+    </div>
+    <div class="jr-page jr-right">
+      <p class="jr-eyebrow">Starters &middot; about me</p>
+      <h2 id="chefTitle">Meet the chef</h2>
+      <p class="jr-intro">Pull up a chair. Here's the person behind the menu.</p>
+      <ul class="jr-list">
+        <li><i class="fas fa-book-open" style="--ic:#5f7a52"></i><div><a class="row" data-item-link="my-story" href="#chef"><span class="name">My Story</span><span class="price">view</span></a><p>Where I'm from and how I got here.</p></div></li>
+        <li><i class="fas fa-graduation-cap" style="--ic:#5b3a26"></i><div><a class="row" data-item-link="education" href="#chef"><span class="name">Education</span><span class="price">view</span></a><p>BSc Cybersecurity at UWA.</p></div></li>
+        <li><i class="fas fa-music" style="--ic:#4f6b86"></i><div><a class="row" data-item-link="interests" href="#chef"><span class="name">Interests</span><span class="price">view</span></a><p>Piano, vocals, teaching and more.</p></div></li>
+        <li><i class="fas fa-star" style="--ic:#c98a1b"></i><div><a class="row" data-item-link="fun-facts" href="#chef"><span class="name">Off the menu</span><span class="price">view</span></a><p>A little peek into my world.</p></div></li>
+      </ul>
+      <p class="jr-tip">Bonus: open all four and add them to your basket for a receipt.</p>
+    </div>
   </div>
+</section>
+
+<section class="counter" id="menu" aria-label="The counter: the menu and now serving">
 
   <div class="counter-top">
 
-
-    <div class="book" id="book" data-view="starters">
-      <div class="book-tabs" role="tablist" aria-label="Menu pages">
-        <button type="button" role="tab" data-view="starters">Starters</button>
-        <button type="button" role="tab" data-view="mains">Mains</button>
-        <button type="button" role="tab" data-view="specials">Specials</button>
-      </div>
-
-      <div class="spread" data-spread="menu">
+    <div class="book" id="book">
+      <div class="spread">
         <header class="spread-head">
           <p class="menu-title"><span>&#9733;</span> The Menu <span>&#9733;</span></p>
           <p class="menu-sub">Freshly baked since 2024</p>
         </header>
-        <div class="spread-cols">
-          <section id="starters" class="bk-page menu-section" data-page="starters">
-            <h3><i class="fas fa-bell-concierge"></i>Starters <em>meet the chef</em></h3>
-            <ul class="items icon-items">
-              <li><i class="ico fas fa-book-open" style="--ic:#5f7a52"></i><div><a class="row" data-item-link="my-story" href="#starters"><span class="name">My Story</span><span class="dots"></span><span class="price">view</span></a>
-                <p class="desc">Where I'm from and how I got here.</p></div></li>
-              <li><i class="ico fas fa-graduation-cap" style="--ic:#3a2a20"></i><div><a class="row" data-item-link="education" href="#starters"><span class="name">Education</span><span class="dots"></span><span class="price">view</span></a>
-                <p class="desc">BSc Cybersecurity at UWA.</p></div></li>
-              <li><i class="ico fas fa-music" style="--ic:#3a2a20"></i><div><a class="row" data-item-link="interests" href="#starters"><span class="name">Interests</span><span class="dots"></span><span class="price">view</span></a>
-                <p class="desc">Piano, vocals, teaching and more.</p></div></li>
-              <li><i class="ico fas fa-star" style="--ic:#d9a22e"></i><div><a class="row" data-item-link="fun-facts" href="#starters"><span class="name">Off the menu</span><span class="dots"></span><span class="price">view</span></a>
-                <p class="desc">A little peek into my world.</p></div></li>
-            </ul>
-          </section>
-          <section id="mains" class="bk-page menu-section" data-page="mains">
-            <h3><i class="fas fa-utensils"></i>Mains <em>projects &middot; 3 of 5</em></h3>
-            <ul class="items">
-              <li><div class="row"><span class="name">Pen-Testing Challenge<span class="badge stamp">chef's pick</span></span><span class="dots"></span><span class="price">2026</span></div>
-                <p class="desc">Ranked 1st with a team of five, solving 25+ challenges across web, network, crypto and AI.</p></li>
-              <li><div class="row"><span class="name">HiRo Wellbeing Platform</span><span class="dots"></span><span class="price">2026</span></div>
-                <p class="desc">Role-restricted reviews and audit logging for a school wellbeing platform.</p></li>
-              <li><div class="row"><span class="name">ESG NLP Pipeline</span><span class="dots"></span><span class="price">2026</span></div>
-                <p class="desc">ESG statements from 300+ reports by 10 ASX companies, analysed with BERT and Llama 3.3.</p></li>
-            </ul>
-          </section>
-        </div>
-        <footer class="spread-foot">
-          <p class="tip"><i class="fas fa-circle-info"></i> Read all four starters and add them to your basket to place an order.</p>
-          <a class="kitchen-link" href="pages/kitchen.html">See all five in the kitchen <i class="fas fa-arrow-right"></i></a>
-          <button type="button" class="turn-over" data-view="specials">Turn over: house specials <i class="fas fa-rotate-right"></i></button>
-        </footer>
-      </div>
 
-      <div class="spread" data-spread="specials">
-        <header class="spread-head">
-          <p class="menu-title"><span>&#9733;</span> House Specials <span>&#9733;</span></p>
-          <p class="menu-sub">What I cook with</p>
-        </header>
-        <div class="spread-cols">
-          <section id="specials" class="bk-page menu-section" data-page="specials">
+        <section id="mains" class="bk-page menu-section">
+          <h3><i class="fas fa-utensils"></i>Mains <em>projects &middot; 3 of 5</em></h3>
+          <ul class="items">
+            <li><div class="row"><span class="name">Pen-Testing Challenge<span class="badge stamp">chef's pick</span></span><span class="dots"></span><span class="price">2026</span></div>
+              <p class="desc">Ranked 1st with a team of five, solving 25+ challenges across web, network, crypto and AI.</p></li>
+            <li><div class="row"><span class="name">HiRo Wellbeing Platform</span><span class="dots"></span><span class="price">2026</span></div>
+              <p class="desc">Role-restricted reviews and audit logging for a school wellbeing platform.</p></li>
+            <li><div class="row"><span class="name">ESG NLP Pipeline</span><span class="dots"></span><span class="price">2026</span></div>
+              <p class="desc">ESG statements from 300+ reports by 10 ASX companies, analysed with BERT and Llama 3.3.</p></li>
+          </ul>
+          <a class="kitchen-link" href="pages/kitchen.html">See all five in the kitchen <i class="fas fa-arrow-right"></i></a>
+        </section>
+
+        <section id="specials" class="bk-page menu-section">
+          <h3><i class="fas fa-jar"></i>House specials <em>skills &middot; what I cook with</em></h3>
+          <div class="tin-shelf" aria-hidden="true">
+            <img src="images/cafe/tins.webp" alt="" loading="lazy">
+            <span class="tin-label" style="--x:6.6%">Security<br>&amp; Risk</span>
+            <span class="tin-label" style="--x:30.2%">Data<br>&amp; AI</span>
+            <span class="tin-label" style="--x:53.9%">Web<br>&amp; Tools</span>
+            <span class="tin-label" style="--x:78.7%">Languages</span>
+          </div>
+          <div class="specials-grid">
             <article class="special" style="--band:#5b3a26">
-              <h4><i class="fas fa-shield-halved"></i>Security &amp; Risk</h4>
+              <h4>Security &amp; Risk</h4>
               <p>Threat modelling (OWASP) &middot; access control &amp; audit logging &middot; penetration testing (Kali Linux) &middot; secure web development &middot; NIST CSF &middot; ISO 27001 &middot; Essential Eight</p>
               <p class="used">Used in: <a href="pages/kitchen.html#pentest">Pen-Testing Challenge</a>, <a href="pages/kitchen.html#hiro">HiRo Wellbeing Platform</a></p>
             </article>
-            <article class="special" style="--band:#6f7d5c">
-              <h4><i class="fas fa-brain"></i>Data &amp; AI</h4>
+            <article class="special" style="--band:#6f7d4c">
+              <h4>Data &amp; AI</h4>
               <p>Python &middot; SQL &amp; MySQL &middot; Excel pivot tables &middot; Hugging Face Transformers &middot; LLM APIs</p>
               <p class="used">Used in: <a href="pages/kitchen.html#esg">ESG NLP Pipeline</a></p>
             </article>
-          </section>
-          <section class="bk-page menu-section" data-page="specials">
-            <article class="special" style="--band:#b0694a">
-              <h4><i class="fas fa-code"></i>Web &amp; Tools</h4>
+            <article class="special" style="--band:#d19a2a">
+              <h4>Web &amp; Tools</h4>
               <p>PHP &middot; Flask &middot; HTML, CSS &amp; JavaScript &middot; Git &amp; GitHub &middot; Figma &middot; Canva</p>
               <p class="used">Used in: <a href="pages/kitchen.html#plate">Plate Theory</a>, and this website</p>
             </article>
-            <article class="special" style="--band:#a8812f">
-              <h4><i class="fas fa-globe"></i>Languages</h4>
+            <article class="special" style="--band:#4f6b86">
+              <h4>Languages</h4>
               <p>English &middot; Mandarin &middot; Malay</p>
               <p class="used">Used in: <mark class="todo">[where you use them, e.g. teaching, church, family]</mark></p>
             </article>
-          </section>
-        </div>
-        <footer class="spread-foot">
-          <button type="button" class="turn-over" data-view="starters"><i class="fas fa-rotate-left"></i> Back to the menu</button>
-        </footer>
+          </div>
+        </section>
       </div>
     </div>
 
@@ -423,12 +413,11 @@
   </div>
 </template>
 
-<script src="js/nav.js?v=66"></script>
-<script src="js/cart.js?v=66"></script>
-<script src="js/script.js?v=66"></script>
-<script src="js/home.js?v=66"></script>
-<script src="js/book.js?v=66"></script>
-<script src="js/cafe.js?v=66"></script>
-<script src="js/transition.js?v=66"></script>
+<script src="js/nav.js?v=68"></script>
+<script src="js/cart.js?v=68"></script>
+<script src="js/script.js?v=68"></script>
+<script src="js/home.js?v=68"></script>
+<script src="js/cafe.js?v=68"></script>
+<script src="js/transition.js?v=68"></script>
 </body>
 </html>
