@@ -26,7 +26,7 @@
 
     if (!cafe || !milk || matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // calm setting: plain scrolling
 
-    var T = { rise: 950, hold: 220, drain: 1050 }; // match .pour-screen.wash-rise / .wash-drain in styles.css
+    var T = { rise: 450, hold: 140, drain: 550 };   // match .pour-screen.wash-rise / .wash-drain in styles.css
     var washing = false;
     var quietUntil = 0;                             // swallows the tail of a trackpad flick once the wash is over
     var NEAR = 4;                                   // px of give either side of "the counter is right under the bar"
