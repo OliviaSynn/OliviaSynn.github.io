@@ -21,10 +21,3 @@ if (flavourLabel && cycleBtn) {
         timer = setTimeout(() => cycleBtn.classList.remove('said'), 1400);
     });
 }
-
-// Announcement bar (home page): appears on every load or refresh; the x hides it until then
-const announce = document.getElementById('announce');
-if (announce) {
-    announce.hidden = false;
-    announce.querySelector('button').addEventListener('click', () => { announce.hidden = true; });
-}
