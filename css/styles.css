@@ -1142,58 +1142,59 @@ html.pour-music::after { background: url("../images/gifs/chicken-left.gif") cent
    Meet the chef: an open journal on the table. The pages are painted;
    the words sit on top so they stay sharp and easy to edit.
    ===================================================================== */
-.chef { position: relative; z-index: 1; padding: 0 24px 10px; background: var(--milk, #f4e9d6); }
+.chef { position: relative; z-index: 1; padding: 10px 24px 90px; background: var(--milk, #f4e9d6); }
+/* an open notebook built from real paper, so the writing sits straight on the pages */
 .journal {
-  position: relative; container-type: inline-size; width: min(1180px, 100%); margin: 0 auto; aspect-ratio: 3 / 2;
-  background: url("../images/cafe/journal.webp") center / cover no-repeat;
-  -webkit-mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 78%, transparent 100%);
-  mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 78%, transparent 100%);
-  color: var(--ink);
+  position: relative; container-type: inline-size; width: min(1040px, 100%); margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; padding: 12px; border-radius: 10px;
+  background: linear-gradient(135deg, #7a4a26, #5a3218 60%, #6b3f1d); color: var(--ink);
+  box-shadow: 0 26px 40px rgba(40, 22, 6, 0.28), 0 4px 0 #4a2812;
 }
-.jr-page { position: absolute; display: flex; flex-direction: column; }
-.jr-left { left: 15.6%; top: 14%; width: 34.5%; height: 66%; align-items: center; justify-content: space-between; }
-.jr-right { left: 55%; top: 15%; width: 33.5%; height: 68%; }
+.journal::after {  /* ribbon bookmark */
+  content: ""; position: absolute; right: 70px; top: -6px; width: 20px; height: 78px; background: #a8632a;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.jr-page {
+  position: relative; display: flex; flex-direction: column; min-height: 470px; padding: 44px 48px 38px;
+  background: radial-gradient(rgba(120, 90, 60, 0.2) 1px, transparent 1.4px) 0 0 / 18px 18px, #fbf3e2;
+}
+.jr-left { align-items: center; justify-content: center; gap: 26px; border-radius: 6px 0 0 6px; box-shadow: inset -34px 0 30px -26px rgba(80, 50, 20, 0.35); }
+.jr-right { border-radius: 0 6px 6px 0; box-shadow: inset 34px 0 30px -26px rgba(80, 50, 20, 0.35); }
 
 .polaroid {
-  position: relative; width: 56%; margin: 0 0 0 30%; padding: 3.4% 3.4% 0; background: #fffdf7;
+  position: relative; width: min(250px, 62%); padding: 12px 12px 0; background: #fffdf7;
   box-shadow: 0 6px 14px rgba(40, 22, 6, 0.28);
 }
 .polaroid::before {  /* a strip of tape */
-  content: ""; position: absolute; left: 50%; top: -6%; width: 42%; height: 11%; transform: translateX(-50%);
+  content: ""; position: absolute; left: 50%; top: -12px; width: 96px; height: 26px; transform: translateX(-50%);
   background: rgba(214, 192, 140, 0.75); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 .polaroid .ph { aspect-ratio: 4 / 5; display: grid; place-items: center; padding: 8%; text-align: center; background: #e8dcc4; font-size: clamp(11px, 1.1cqw, 14px); }
 .polaroid .ph img { width: 100%; height: 100%; object-fit: cover; }
 .polaroid figcaption { padding: 6% 4% 8%; text-align: center; font: 600 clamp(14px, 1.7cqw, 21px)/1.1 'Caveat', cursive; }
-.jr-motto { margin: 0; text-align: center; font: 700 clamp(22px, 3cqw, 36px)/1.05 'Caveat', cursive; color: #6b3f1d; }
+.jr-motto { margin: 0; text-align: center; font: 700 clamp(24px, 3.4cqw, 36px)/1.05 'Caveat', cursive; color: #6b3f1d; }
 
 .jr-eyebrow { margin: 0; font: 700 clamp(10px, 0.95cqw, 12px) var(--sans); letter-spacing: 0.24em; text-transform: uppercase; color: #a8632a; }
-.jr-right h2 { margin: 0.1em 0 0.15em; font: 700 clamp(34px, 4.6cqw, 56px)/1 'Caveat', cursive; color: #3a2a20; }
-.jr-intro { margin: 0 0 4%; font-size: clamp(13px, 1.35cqw, 17px); }
-.jr-list { display: grid; gap: clamp(8px, 1.3cqw, 16px); margin: 0; padding: 0; list-style: none; }
+.jr-right h2 { margin: 0.1em 0 0.15em; font: 700 clamp(38px, 5.6cqw, 60px)/1 'Caveat', cursive; color: #3a2a20; }
+.jr-intro { margin: 0 0 26px; font-size: clamp(14px, 1.65cqw, 17px); }
+.jr-list { display: grid; gap: clamp(12px, 2.3cqw, 24px); margin: 0; padding: 0; list-style: none; }
 .jr-list li { display: grid; grid-template-columns: clamp(26px, 2.8cqw, 34px) 1fr; gap: 0 10px; align-items: start; }
 .jr-list li > i { padding-top: 3px; text-align: center; font-size: clamp(18px, 2cqw, 24px); color: var(--ic); }
 .jr-list .row { display: flex; align-items: baseline; gap: 10px; color: inherit; text-decoration: none; }
-.jr-list .name { font: 700 clamp(15px, 1.65cqw, 20px) var(--serif); border-bottom: 1.5px solid transparent; }
+.jr-list .name { font: 700 clamp(17px, 2.05cqw, 21px) var(--serif); border-bottom: 1.5px solid transparent; }
 .jr-list .row:hover .name { border-bottom-color: currentColor; }
 .jr-list .price { padding: 1px 9px; border: 1.5px solid #b8862b; border-radius: 999px; font: 700 clamp(10px, 0.95cqw, 12px) var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: #8a5a1f; }
 .jr-list .row.ordered .price { background: #f2c15a; color: var(--ink); }
-.jr-list p { margin: 2px 0 0; font-size: clamp(12px, 1.25cqw, 15px); color: var(--ink-soft); }
-.jr-tip { margin: auto 0 0; font: 600 clamp(15px, 1.65cqw, 20px) 'Caveat', cursive; color: #8a5a1f; }
+.jr-list p { margin: 3px 0 0; font-size: clamp(13px, 1.5cqw, 15.5px); color: var(--ink-soft); }
+.jr-tip { margin: auto 0 0; padding-top: 18px; font: 600 clamp(16px, 1.9cqw, 20px) 'Caveat', cursive; color: #8a5a1f; }
 
 /* narrow screens: the spread is too small to write on, so the two pages stack as paper cards */
 @media (max-width: 860px) {
-  .chef { padding: 30px 14px 50px; }
-  .journal { aspect-ratio: auto; background: none; -webkit-mask-image: none; mask-image: none; display: grid; gap: 18px; }
-  .jr-page {
-    position: static; width: auto; height: auto; padding: 26px 22px; border-radius: 4px;
-    background: radial-gradient(rgba(120, 90, 60, 0.22) 1px, transparent 1.3px) 0 0 / 16px 16px, #f8efdc;
-    box-shadow: 0 10px 22px rgba(40, 22, 6, 0.22);
-  }
+  .chef { padding: 10px 14px 60px; }
+  .journal { grid-template-columns: 1fr; gap: 14px; padding: 0; background: none; box-shadow: none; }
+  .journal::after { display: none; }
+  .jr-page { min-height: 0; padding: 28px 22px; border-radius: 6px; box-shadow: 0 10px 22px rgba(40, 22, 6, 0.2); }
   .jr-right { order: -1; }
-  .jr-left { gap: 18px; }
-  .polaroid { width: min(240px, 70%); margin: 10px auto 0; }
-  .jr-tip { margin-top: 16px; }
 }
 
 /* =====================================================================
