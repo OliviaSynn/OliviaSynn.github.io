@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=63">
+    <link rel="stylesheet" href="css/styles.css?v=66">
 </head>
 <body>
 
@@ -21,13 +21,13 @@
 <header class="topbar">
   <a class="brand" href="#top">Olivia's Coffeehouse</a>
   <nav>
-    <a href="#starters">Starters</a>
-    <a href="#mains">Mains</a>
-    <a href="#specials">Specials</a>
-    <a href="pages/order-history.html">Order history</a>
-    <a href="#community">Community</a>
-    <a href="pages/music-store.html">Live music</a>
-    <a href="#find-us">Takeaway</a>
+    <a href="#starters"><span>Starters</span><small>About me</small></a>
+    <a href="#mains"><span>Mains</span><small>Projects</small></a>
+    <a href="#specials"><span>Specials</span><small>Skills</small></a>
+    <a href="pages/order-history.html"><span>Order history</span><small>Experience</small></a>
+    <a href="#community"><span>Community</span><small>Volunteering</small></a>
+    <a href="pages/music-store.html"><span>Live music</span><small>Music</small></a>
+    <a href="#find-us"><span>Takeaway</span><small>Contact</small></a>
     <button class="cart-btn" id="cartBtn" aria-label="Your order"><i class="fas fa-shopping-basket"></i><span id="cartCount">0</span></button>
   </nav>
 </header>
@@ -38,7 +38,11 @@
     <p class="eyebrow">Now serving</p>
     <h1>Olivia Lau</h1>
     <p class="subtitle">Cybersecurity student &middot; piano teacher &middot; chicken enthusiast</p>
-    <h2 id="introText" class="chalk">Don't Think Too Much...</h2>
+    <p class="hero-pitch">Final year at UWA, looking for graduate roles from July 2027 in Perth.</p>
+    <div class="hero-cta">
+      <a class="cta-main" href="pages/kitchen.html">See my work <i class="fas fa-arrow-right"></i></a>
+      <a class="cta-alt" href="#find-us">Get in touch</a>
+    </div>
   </div>
 
   <div class="milk" id="milk" aria-hidden="true">
@@ -419,11 +423,12 @@
   </div>
 </template>
 
-<script src="js/cart.js?v=63"></script>
-<script src="js/script.js?v=63"></script>
-<script src="js/home.js?v=63"></script>
-<script src="js/book.js?v=63"></script>
-<script src="js/cafe.js?v=63"></script>
-<script src="js/transition.js?v=63"></script>
+<script src="js/nav.js?v=66"></script>
+<script src="js/cart.js?v=66"></script>
+<script src="js/script.js?v=66"></script>
+<script src="js/home.js?v=66"></script>
+<script src="js/book.js?v=66"></script>
+<script src="js/cafe.js?v=66"></script>
+<script src="js/transition.js?v=66"></script>
 </body>
 </html>

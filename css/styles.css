@@ -67,6 +67,21 @@ section { scroll-margin-top: 90px; }
   transition: color 0.2s, text-shadow 0.2s;
 }
 .topbar nav a:hover { color: var(--accent); text-shadow: 0 0 8px var(--accent); }
+/* café name on top, plain meaning underneath */
+.topbar nav a { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.topbar nav a small { margin-top: 2px; font-size: 11px; font-weight: 500; letter-spacing: 0.03em; text-transform: none; opacity: 0.78; }
+html { overflow-x: clip; }
+/* links wrapper and the phone "Menu" button (js/nav.js) */
+.nav-links { display: contents; }
+.nav-toggle { display: none; }
+@media (max-width: 800px) {
+  header.topbar { flex-wrap: nowrap; gap: 10px; }
+  .topbar nav { flex-wrap: nowrap; gap: 10px; }
+  .nav-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 999px; background: transparent; color: #fff; font: 700 14px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; grid-template-columns: 1fr 1fr; gap: 6px; padding: 12px 18px 18px; background: var(--bg); box-shadow: 0 14px 24px rgba(30, 18, 8, 0.35); }
+  .topbar.open .nav-links { display: grid; }
+  .nav-links a { padding: 10px 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); }
+}
 
 /* Hero */
 .hero { text-align: center; padding: 50px 20px 30px; }
@@ -878,6 +893,14 @@ body {
 .hero-copy h1 { font-size: clamp(44px, 6.4vw, 104px); }
 .hero-copy .subtitle { font-size: clamp(15px, 1.35vw, 20px); }
 .hero-copy .chalk { margin-top: 18px; color: #ffe7b0; }
+.hero-pitch { margin: 14px 0 0; max-width: 34em; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.5; color: #ffe7b0; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.hero-cta a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; text-shadow: none; transition: transform 0.2s, background 0.2s; }
+.hero-cta a:hover { transform: translateY(-2px); }
+.cta-main { background: var(--accent); color: #2b1a0e; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); }
+.cta-alt { border: 2px solid rgba(255, 248, 236, 0.85); color: #fff8ec; }
+.cta-alt:hover { background: rgba(255, 248, 236, 0.15); }
+@media (max-width: 800px) { .hero-cta { justify-content: center; } .hero-pitch { margin-inline: auto; } }
 
 /* inside: the counter painting sits behind the menu, softened and dimmed so text stays readable */
 .inside {
