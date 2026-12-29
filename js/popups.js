@@ -68,6 +68,7 @@
         window.addEventListener('load', () => {
             const was = document.documentElement.style.scrollBehavior;
             document.documentElement.style.scrollBehavior = 'auto';   // straight there, not a smooth scroll past the hero
+            void getComputedStyle(document.documentElement).scrollBehavior;
             cafe.scrollIntoView({ block: 'start' });
             document.documentElement.style.scrollBehavior = was;
         });
