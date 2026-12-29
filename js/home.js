@@ -1,5 +1,6 @@
 // Home page: the milk wave on the street café, and the wash into the café.
-// Scroll down anywhere on the hero and the milk rises from the wave until it covers the whole screen.
+// Scroll down from the top of the hero and, a third of the way to the café, the milk rises from the wave
+// until it covers the whole screen.
 // Under the milk the page jumps to the café, then the milk drains away and the painted counter
 // and the open room are already there. Links to a room (the bar, "See the menu") do the same from the hero.
 (function () {
@@ -38,6 +39,7 @@
     function wash() {
         if (washing) return;
         washing = true;
+        armed = false;                              // used up until you're back at the top
         quietUntil = performance.now() + 300;
         var cover = document.createElement('div');
         cover.className = 'pour-screen';
@@ -68,40 +70,31 @@
         return true;
     };
 
-    /* ---------- what starts the wash: any try at scrolling down while above the café ---------- */
-    window.addEventListener('wheel', function (e) {
-        if (e.ctrlKey) return;                      // zooming
-        var now = performance.now();
-        if (washing || now < quietUntil) { e.preventDefault(); quietUntil = now + 250; return; }
-        if (e.deltaY > 0 && aboveCafe()) { e.preventDefault(); wash(); }
-    }, { passive: false });
-
-    var touchY = null;
-    window.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; }, { passive: true });
-    window.addEventListener('touchmove', function (e) {
-        if (washing) { e.preventDefault(); return; }
-        if (touchY === null) return;
-        if (e.touches[0].clientY - touchY < -8 && aboveCafe()) {   // finger moving up = page going down
-            e.preventDefault();
-            touchY = null;
+    /* ---------- when it happens: only on the way down from the top of the hero.
+       Being at the very top arms it; scrolling a third of the way down to the café (before the
+       painted counter shows) sets it off, once. It arms again only when you're back at the very top,
+       so scrolling up from the café and nudging down again just scrolls. ---------- */
+    function cafeY() { return cafe.getBoundingClientRect().top + scrollY - head(); }   // the scroll that puts the café under the bar
+    var armed = false, lastY = scrollY, ready = false;
+    function check() {
+        var y = scrollY, dist = cafeY();
+        if (y <= Math.min(60, dist / 6)) armed = true;                       // at the top of the hero
+        else if (armed && !washing && y > lastY && y >= dist / 3 && aboveCafe()) {
             wash();
         }
-    }, { passive: false });
-
-    var DOWN_KEYS = { ArrowDown: 1, PageDown: 1, End: 1, ' ': 1 };
-    document.addEventListener('keydown', function (e) {
-        if (!DOWN_KEYS[e.key] || e.altKey || e.ctrlKey || e.metaKey || (e.key === ' ' && e.shiftKey)) return;
-        if (e.target.closest && e.target.closest('input, textarea, select, button, a, [contenteditable], [role="tab"]')) return;
-        if (washing) { e.preventDefault(); return; }
-        if (aboveCafe()) { e.preventDefault(); wash(); }
-    });
-
-    // anything else that moves the page down from the hero (e.g. dragging the scrollbar)
-    var lastY = scrollY, ready = false;
-    setTimeout(function () { ready = true; lastY = scrollY; }, 600);   // not the browser putting the page back on reload
-    window.addEventListener('scroll', function () {
-        var y = scrollY;
-        if (ready && !washing && y > lastY && aboveCafe()) wash();
         lastY = y;
-    }, { passive: true });
+    }
+    // wait a moment so the browser putting the page back where it was (on reload) doesn't count
+    setTimeout(function () { ready = true; lastY = scrollY; check(); }, 600);
+    window.addEventListener('scroll', function () { if (ready) check(); }, { passive: true });
+
+    // while the milk is up (and for the tail of a trackpad flick after), the page holds still
+    window.addEventListener('wheel', function (e) {
+        var now = performance.now();
+        if (washing || now < quietUntil) { e.preventDefault(); quietUntil = now + 250; }
+    }, { passive: false });
+    window.addEventListener('touchmove', function (e) { if (washing) e.preventDefault(); }, { passive: false });
+    document.addEventListener('keydown', function (e) {
+        if (washing && /^(ArrowDown|ArrowUp|PageDown|PageUp|Home|End| )$/.test(e.key)) e.preventDefault();
+    });
 })();
