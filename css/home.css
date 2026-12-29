@@ -57,19 +57,6 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
     var(--paper);
 }
 
-/* the bar of rooms (from the painting: a round chef avatar, pills, a cup) */
-.cafe-bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 10px var(--side); background: #fbf3e3; box-shadow: 0 1px 0 var(--edge), 0 4px 10px rgba(90, 60, 20, 0.12); }
-.cafe-avatar { width: 54px; height: 54px; flex: none; border-radius: 50%; box-shadow: 0 0 0 2px #fbf3e3, 0 0 0 3px var(--edge); }
-.cafe-tabs { display: flex; gap: 8px; flex: 1; justify-content: flex-end; flex-wrap: wrap; }
-.cafe-tabs a { padding: 9px 18px; border-radius: 999px; background: #e6d6b9; color: var(--ink); font-weight: 700; font-size: 14.5px; text-decoration: none; transition: background 0.2s, color 0.2s; }
-.cafe-tabs a:hover { background: #dcc8a5; }
-.cafe-tabs a[aria-current="page"] { background: var(--sage); color: #fff; }
-/* the cup is the flavour switch: it wears the current flavour's colour, and says its name on hover or click */
-.cafe-cup { position: relative; width: 42px; height: 42px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--bg); color: #fff8ec; font-size: 17px; cursor: pointer; box-shadow: 0 0 0 2px #fbf3e3, 0 0 0 3px var(--edge); transition: transform 0.2s, background 0.4s; }
-.cafe-cup:hover { transform: scale(1.08) rotate(-8deg); }
-.cup-label { position: absolute; top: calc(100% + 8px); right: -4px; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: #fff8ec; font: 700 12px var(--sans); white-space: nowrap; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
-.cafe-cup:hover .cup-label, .cafe-cup:focus-visible .cup-label, .cafe-cup.said .cup-label { opacity: 1; transform: none; }
-
 /* the painted counter, with the menu board covering the blank easel in the painting */
 .cafe-banner { position: relative; container-type: inline-size; }   /* sizes on the board follow the painting's width */
 .cafe-banner > img { display: block; width: 100%; height: auto; }
@@ -274,11 +261,6 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 }
 @media (max-width: 640px) {
   .cafe { --side: 12px; }
-  .cafe-bar { padding: 8px var(--side); gap: 8px; }
-  .cafe-avatar { width: 40px; height: 40px; }
-  .cafe-cup { width: 36px; height: 36px; font-size: 15px; }
-  .cafe-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
-  .cafe-tabs a { flex: none; padding: 8px 14px; font-size: 14px; }
   .cafe-body { padding: 20px var(--side) 30px; }
   .panel-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .panel-tabs button { flex: none; }

@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=74">
-    <link rel="stylesheet" href="css/home.css?v=74">
+    <link rel="stylesheet" href="css/styles.css?v=75">
+    <link rel="stylesheet" href="css/home.css?v=75">
 </head>
 <body>
 
@@ -20,15 +20,19 @@
 </div>
 
 <header class="topbar">
-  <a class="brand" href="#top">Olivia's Coffeehouse</a>
-  <nav>
-    <a href="#about">About</a>
+  <a class="brand" href="#top"><img class="brand-avatar" src="images/cafe/chef-avatar.webp" alt=""> Olivia's Coffeehouse</a>
+  <nav aria-label="Rooms">
+    <a href="#about" aria-current="page">About</a>
     <a href="#menu">Projects</a>
     <a href="#experience">Experience</a>
     <a href="#awards">Awards</a>
     <a href="#community">Community</a>
     <a href="#contact">Contact</a>
   </nav>
+  <!-- the cup changes the café's flavour (colour theme); js/script.js + js/cafe.js -->
+  <button class="cafe-cup" type="button" data-cycle aria-label="Change flavour" title="Change flavour">
+    <i class="fas fa-mug-hot"></i><span class="cup-label" id="flavourLabel">Matcha</span>
+  </button>
 </header>
 
 <section class="hero hero-scene" id="top">
@@ -58,25 +62,10 @@
   <section class="cafe" id="cafe" aria-label="Inside the coffeehouse">
     <div class="cafe-frame">
       <div class="awning cafe-awning" aria-hidden="true"></div>
-      <nav class="cafe-bar" aria-label="Rooms">
-        <img class="cafe-avatar" src="images/cafe/chef-avatar.webp" alt="">
-        <div class="cafe-tabs">
-          <a href="#about" aria-current="page">About</a>
-          <a href="#menu">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#awards">Awards</a>
-          <a href="#community">Community</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <!-- the cup changes the café's flavour (colour theme); js/script.js + js/cafe.js -->
-        <button class="cafe-cup" type="button" data-cycle aria-label="Change flavour" title="Change flavour">
-          <i class="fas fa-mug-hot"></i><span class="cup-label" id="flavourLabel">Matcha</span>
-        </button>
-      </nav>
 
       <!-- the painted counter; the menu board sits over the blank easel in the painting -->
       <div class="cafe-banner">
-        <img src="images/cafe/counter-banner.webp?v=74" alt="" width="2800" height="533">
+        <img src="images/cafe/counter-banner.webp?v=75" alt="" width="2800" height="533">
         <div class="menu-board">
           <div class="mb" data-for="about">
             <p class="mb-kicker">Meet the chef</p>
@@ -535,11 +524,11 @@
   <ul class="tags"><li>Leadership</li><li>Event planning</li><li>Teamwork</li></ul>
 </template>
 
-<script src="js/nav.js?v=74"></script>
-<script src="js/popups.js?v=74"></script>
-<script src="js/script.js?v=74"></script>
-<script src="js/home.js?v=74"></script>
-<script src="js/cafe.js?v=74"></script>
-<script src="js/transition.js?v=74"></script>
+<script src="js/nav.js?v=75"></script>
+<script src="js/popups.js?v=75"></script>
+<script src="js/script.js?v=75"></script>
+<script src="js/home.js?v=75"></script>
+<script src="js/cafe.js?v=75"></script>
+<script src="js/transition.js?v=75"></script>
 </body>
 </html>

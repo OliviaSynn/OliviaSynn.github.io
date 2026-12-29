@@ -1,4 +1,4 @@
-// Café extras: timeline arrows and the flavour label for the corner chicken.
+// Café extras: timeline arrows and the flavour name on the coffee cup in the top bar.
 // Each part only runs if its elements exist on the current page.
 const timeline = document.getElementById('timeline');
 if (timeline) {
@@ -12,8 +12,14 @@ if (flavourLabel && cycleBtn) {
     const FLAVOURS = { green: 'Matcha', pink: 'Strawberry', pastel: 'Blueberry', blue: 'Midnight' };
     const showFlavour = () => { flavourLabel.textContent = FLAVOURS[document.documentElement.dataset.theme] || 'Matcha'; };
     showFlavour();
-    // script.js changes the theme first, then this runs
-    cycleBtn.addEventListener('click', showFlavour);
+    // script.js changes the theme first, then this runs; the cup says the new name for a moment
+    let timer;
+    cycleBtn.addEventListener('click', () => {
+        showFlavour();
+        cycleBtn.classList.add('said');
+        clearTimeout(timer);
+        timer = setTimeout(() => cycleBtn.classList.remove('said'), 1400);
+    });
 }
 
 // Announcement bar (home page): appears on every load or refresh; the x hides it until then

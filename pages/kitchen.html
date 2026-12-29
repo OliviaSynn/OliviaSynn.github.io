@@ -8,21 +8,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/styles.css?v=73">
-    <link rel="stylesheet" href="../css/kitchen.css?v=73">
+    <link rel="stylesheet" href="../css/styles.css?v=75">
+    <link rel="stylesheet" href="../css/kitchen.css?v=75">
 </head>
 <body>
 <div class="awning"></div>
 <header class="topbar">
-  <a class="brand" href="../index.html">Olivia's Coffeehouse</a>
-  <nav>
+  <a class="brand" href="../index.html"><img class="brand-avatar" src="../images/cafe/chef-avatar.webp" alt=""> Olivia's Coffeehouse</a>
+  <nav aria-label="Rooms">
     <a href="../index.html#about">About</a>
-    <a href="../index.html#menu">Projects</a>
+    <a href="../index.html#menu" aria-current="page">Projects</a>
     <a href="../index.html#experience">Experience</a>
     <a href="../index.html#awards">Awards</a>
     <a href="../index.html#community">Community</a>
     <a href="../index.html#contact">Contact</a>
   </nav>
+  <!-- the cup changes the café's flavour (colour theme); js/script.js + js/cafe.js -->
+  <button class="cafe-cup" type="button" data-cycle aria-label="Change flavour" title="Change flavour">
+    <i class="fas fa-mug-hot"></i><span class="cup-label" id="flavourLabel">Matcha</span>
+  </button>
 </header>
 
 <main class="kitchen" id="kitchen">
@@ -142,9 +146,10 @@
   <p class="r-served"><i class="fas fa-circle-check"></i> Approved for staff education.</p>
 </template>
 
-<script src="../js/nav.js?v=73"></script>
-<script src="../js/cafe.js?v=73"></script>
-<script src="../js/kitchen.js?v=73"></script>
-<script src="../js/transition.js?v=73"></script>
+<script src="../js/nav.js?v=75"></script>
+<script src="../js/script.js?v=75"></script>
+<script src="../js/cafe.js?v=75"></script>
+<script src="../js/kitchen.js?v=75"></script>
+<script src="../js/transition.js?v=75"></script>
 </body>
 </html>

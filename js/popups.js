@@ -5,7 +5,7 @@
     const cafe = document.getElementById('cafe');
     const views = Array.from(document.querySelectorAll('.view'));
     const boards = document.querySelectorAll('.menu-board .mb');
-    const barLinks = document.querySelectorAll('.cafe-tabs a');
+    const barLinks = document.querySelectorAll('.topbar nav a[href^="#"]');
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     function openView(id, scroll) {
         if (!views.some(v => v.id === id)) return false;
@@ -30,17 +30,6 @@
         window.addEventListener('load', () => cafe.scrollIntoView({ behavior: 'auto' }));
     } else {
         openView('about', false);
-    }
-
-    /* ---------- the coffee cup changes the flavour (script.js); show the new flavour's name for a moment ---------- */
-    const cup = document.querySelector('.cafe-cup');
-    if (cup) {
-        let timer;
-        cup.addEventListener('click', () => {
-            cup.classList.add('said');
-            clearTimeout(timer);
-            timer = setTimeout(() => cup.classList.remove('said'), 1400);
-        });
     }
 
     /* ---------- About tabs: only the middle of the panel changes ---------- */
