@@ -1,4 +1,4 @@
-// Home page: the café rooms (and the next/back links under each), the About tabs, and the "Off the menu" quiz.
+// Home page: the café rooms (and the next/back links under each) and the About tabs.
 (function () {
     /* ---------- rooms: any link to #about, #menu, #experience, #awards, #community or #contact
        shows that room in the café frame (and its name on the menu board), then scrolls to the frame ---------- */
@@ -92,7 +92,7 @@
         checkStrip();
     }
 
-    /* ---------- About tabs: only the middle of the panel changes ---------- */
+    /* ---------- About tabs (a list down the left): only the open tab's side changes ---------- */
     const tabs = Array.from(document.querySelectorAll('.panel-tabs [role="tab"]'));
     function show(tab, focus) {
         tabs.forEach(t => {
@@ -106,33 +106,10 @@
     tabs.forEach((t, i) => {
         t.addEventListener('click', () => show(t));
         t.addEventListener('keydown', e => {
-            const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+            const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
             if (step) { e.preventDefault(); show(tabs[(i + step + tabs.length) % tabs.length], true); }
         });
     });
     if (tabs.length) show(tabs[0]);
-
-    /* ---------- the true / false quiz ---------- */
-    document.querySelectorAll('.quiz').forEach(box => box.addEventListener('click', e => {
-        const b = e.target.closest('.tf button');
-        if (!b) return;
-        const q = b.closest('.q');
-        if (q.classList.contains('answered')) return;
-        const right = b.dataset.a === q.dataset.answer;
-        q.classList.add('answered', right ? 'right' : 'wrong');
-        q.querySelectorAll('.tf button').forEach(x => {
-            x.disabled = true;
-            if (x.dataset.a === q.dataset.answer) x.classList.add('correct');
-        });
-        q.querySelector('.reveal').innerHTML = '<b>' + (right ? 'Correct! ' : 'Nope! ') + 'It\'s ' + q.dataset.answer.toUpperCase() + '.</b> ' + q.querySelector('template').innerHTML;
-        const total = box.querySelectorAll('.q').length;
-        const got = box.querySelectorAll('.q.right').length;
-        box.querySelector('.score b').textContent = got;
-        if (box.querySelectorAll('.q.answered').length === total) {
-            const d = box.querySelector('.quiz-done');
-            d.hidden = false;
-            d.textContent = got === total ? 'Perfect score! You know me too well.' : got >= 3 ? 'Nice one! Now you know me a little better.' : 'Plot twist: I am full of surprises.';
-        }
-    }));
 
 })();

@@ -23,7 +23,7 @@
 .home [hidden] { display: none; }
 
 /* a soft paper card, like the ones in the painting */
-.info, .home .box, .bio-card, .note, .snap, .side-btn {
+.info, .home .box, .bio-card, .note, .snap {
   border: 1px solid var(--edge); border-radius: 14px; background: var(--card);
   box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.35), 0 4px 12px rgba(90, 60, 20, 0.1);
 }
@@ -121,26 +121,29 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 @media (prefers-reduced-motion: reduce) { .view { animation: none; } }
 
 /* =====================================================================
-   About: buttons | sub-tabs + content | arch photo
+   About: the tabs down the left (About me big, the others smaller under it) | the open tab
    ===================================================================== */
-.about-grid { display: grid; grid-template-columns: 184px minmax(0, 1fr) 270px; gap: 28px; align-items: start; }
-.side-btn { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; padding: 6px 14px 6px 6px; color: var(--ink); font-weight: 700; font-size: 14.5px; text-decoration: none; transition: transform 0.2s; }
-.side-btn:hover { transform: translateY(-2px); }
-.side-btn i { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--brown); color: #fbf3e3; font-size: 15px; }
-.side-btn.music i { background: var(--sage); }
-.side-motto { margin: 20px 0 0; text-align: center; font: 700 25px/1.1 'Caveat', cursive; color: var(--brown); }
+.about-grid { display: grid; grid-template-columns: 206px minmax(0, 1fr); gap: 40px; align-items: start; }
+.panel-side { position: sticky; top: calc(var(--head, 100px) + 18px); }
+.side-motto { margin: 30px 0 0; text-align: center; font: 700 25px/1.1 'Caveat', cursive; color: var(--brown); }
 
-.panel-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1.5px dashed var(--edge); }
-.panel-tabs button { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border: 1.5px solid transparent; border-radius: 999px; background: none; color: var(--ink-soft); font: 700 14px var(--sans); cursor: pointer; transition: background 0.2s, color 0.2s; }
-.panel-tabs button i { color: var(--sage); }
+.panel-tabs { display: flex; flex-direction: column; gap: 3px; }
+.panel-tabs button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 14px; border: 1.5px solid transparent; border-radius: 14px; background: none; color: var(--ink-soft); font: 700 14.5px var(--sans); text-align: left; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.panel-tabs button i { width: 16px; flex: none; text-align: center; color: var(--sage); }
 .panel-tabs button:hover { background: rgba(125, 148, 82, 0.12); color: var(--ink); }
 .panel-tabs button[aria-selected="true"] { border-color: var(--edge); background: var(--card); color: var(--ink); box-shadow: 0 2px 6px rgba(90, 60, 20, 0.1); }
+.panel-tabs .tab-main { margin-bottom: 8px; padding: 10px 14px; color: var(--ink); font: 700 28px/1.1 var(--serif); }
+.panel-tabs .tab-main i { width: 28px; font-size: 22px; color: var(--rust); }
+/* the smaller ones hang off a dashed line, like sub-headings */
+.panel-tabs .tab-sub { position: relative; width: calc(100% - 28px); margin-left: 28px; }
+.panel-tabs .tab-sub::before { content: ""; position: absolute; left: -16px; top: -4px; bottom: -4px; border-left: 1.5px dashed #d2b98f; }
+.panel-tabs .tab-main + .tab-sub::before { top: -10px; }
+.panel-tabs .tab-sub:last-child::before { bottom: 50%; }
+.panel-tabs .tab-sub::after { content: ""; position: absolute; left: -16px; top: 50%; width: 11px; border-top: 1.5px dashed #d2b98f; }
 
 .panes { min-width: 0; }
 .pane p { margin: 0 0 12px; line-height: 1.6; }
 .pane h3 { font: 700 20px var(--serif); margin: 18px 0 8px; }
-.pane-title { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 21px; }
-.pane-title span { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--sage); color: #fff; font: 700 14px var(--sans); }
 .home .box { margin: 0 0 22px; padding: 18px 22px; }
 .box p:last-child { margin: 0; }
 .facts { display: grid; gap: 12px; list-style: none; }
@@ -155,30 +158,23 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 .pane .edu-item h3 { margin: 0; }
 .chips-inline span { background: rgba(125, 148, 82, 0.14); }
 
-/* skills: the tins carry the names (a smaller shelf), and under them each tin's front: the tin's colour with
-   the same cream label, its symbol in the arch on top and the little leaf flourish below */
-.tin-shelf { position: relative; container-type: inline-size; width: min(100%, 520px); margin: 0 auto 22px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 16px rgba(70, 40, 12, 0.14); }
-.tin-shelf img { display: block; width: 100%; height: auto; }
-.tin-label { position: absolute; left: var(--x); top: 41.7%; width: 15.3%; height: 32.3%; display: grid; place-items: center; text-align: center; color: #3a2a20; font: 700 2.5cqw/1.08 var(--serif); }
-.pantry { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.jar {   /* the tin: its colour, rounded like a can seen from the front */
-  display: flex; flex-direction: column; align-items: stretch; padding: 36px 18px 32px; border-radius: 16px; position: relative;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.22), transparent 18%, rgba(255, 240, 210, 0.16) 45%, transparent 75%, rgba(0, 0, 0, 0.24)), var(--band);
-  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.12), inset 0 -4px 0 rgba(0, 0, 0, 0.15), 0 6px 14px rgba(70, 40, 12, 0.18);
+/* About me: the words and the polaroids, with the arch photo and the quick facts beside them */
+.hello { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 36px; align-items: start; }
+.hello-main .box { margin: 0; }
+.home .hello-side .facts { margin: 22px 0 0; padding: 16px 18px; }
+
+/* vintage polaroids: a cream frame with the deep bottom edge, a strip of tape, a faded photo */
+.polaroids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin: 38px 0 0; padding: 0; list-style: none; }
+.polaroid { position: relative; padding: 11px 11px 0; border: 1px solid rgba(150, 118, 76, 0.2); border-radius: 3px; background: linear-gradient(165deg, #fdf8ed, #f2e7d0); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 4px rgba(70, 40, 12, 0.1), 0 10px 20px rgba(70, 40, 12, 0.14); }
+.polaroid::before {   /* the tape */
+  content: ""; position: absolute; z-index: 1; left: 50%; top: -12px; width: 76px; height: 24px; margin-left: -38px;
+  background: linear-gradient(rgba(236, 219, 178, 0.82), rgba(222, 202, 156, 0.82));
+  clip-path: polygon(0 10%, 5% 0, 9% 12%, 14% 0, 86% 0, 91% 12%, 95% 0, 100% 10%, 100% 90%, 95% 100%, 91% 88%, 86% 100%, 14% 100%, 9% 88%, 5% 100%, 0 90%);
 }
-/* the label (a 9-slice picture: scooped corners, cream rim, brown double line) */
-.label {
-  position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
-  padding: 30px 26px 22px; border: 1px solid transparent;
-  border-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27120%27%3E%3Cpath d=%27M16.00 0 H104.00 A16 16 0 0 0 120 16.00 V104.00 A16 16 0 0 0 104.00 120 H16.00 A16 16 0 0 0 0 104.00 V16.00 A16 16 0 0 0 16.00 0 Z%27 fill=%27%23f8ecd4%27/%3E%3Cpath d=%27M24.66 11 H95.34 A27 27 0 0 0 109 24.66 V95.34 A27 27 0 0 0 95.34 109 H24.66 A27 27 0 0 0 11 95.34 V24.66 A27 27 0 0 0 24.66 11 Z%27 fill=%27%23f2e1bf%27/%3E%3Cpath d=%27M21.91 7 H98.09 A23 23 0 0 0 113 21.91 V98.09 A23 23 0 0 0 98.09 113 H21.91 A23 23 0 0 0 7 98.09 V21.91 A23 23 0 0 0 21.91 7 Z%27 fill=%27none%27 stroke=%27%237b5634%27 stroke-width=%272.2%27/%3E%3Cpath d=%27M24.66 11 H95.34 A27 27 0 0 0 109 24.66 V95.34 A27 27 0 0 0 95.34 109 H24.66 A27 27 0 0 0 11 95.34 V24.66 A27 27 0 0 0 24.66 11 Z%27 fill=%27none%27 stroke=%27%237b5634%27 stroke-width=%271%27/%3E%3C/svg%3E") 40 fill / 40px stretch;
-}
-.lab-top { position: absolute; left: 50%; top: -26px; width: 120px; height: 44px; margin-left: -60px; color: var(--band); overflow: visible; }
-.lab-foot { position: absolute; left: 50%; bottom: 5px; width: 74px; height: 20px; margin-left: -37px; }
-.jar h4 { margin: 0; font: 700 19px/1.15 var(--serif); color: #3a2a20; }
-.jar .tags { justify-content: center; }
-.jar .tags li { background: transparent; border: 1px solid rgba(123, 86, 52, 0.4); color: #4a3324; }
-.pane .jar p.used { margin: auto 0 0; padding-top: 2px; font-size: 13.5px; font-style: italic; color: #6a5140; }
-.used a { color: #4f7a3f; font-weight: 700; }
+.pol-photo { position: relative; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 42%, #e6d6b6, #cdb88f); font-size: 13px; }
+.pol-photo::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 26px rgba(80, 50, 18, 0.3); pointer-events: none; }
+.pol-photo img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.3) saturate(0.85) contrast(0.95) brightness(1.03); }
+.pane .pol-cap { margin: 0; padding: 9px 4px 13px; text-align: center; font: 600 21px/1.1 'Caveat', cursive; color: var(--ink); }
 
 /* the arch photo (the shape from the café poster) */
 .arch { margin: 0; }
@@ -186,6 +182,50 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 .arch-photo { aspect-ratio: 3 / 4; display: grid; place-items: center; overflow: hidden; border-radius: 999px 999px 10px 10px; background: #eadcc2; font-size: 13px; }
 .arch-photo img { width: 100%; height: 100%; object-fit: cover; }
 .arch figcaption { margin-top: 12px; text-align: center; font: 600 22px/1.1 'Caveat', cursive; }
+
+/* Skills: the pantry from the painting. The shelf of tins on top (names on their labels), a framed card for each
+   tin with its painted picture, then the chef's note pasted on the counter. */
+.pantry-scene { position: relative; container-type: inline-size; overflow: hidden; border-radius: 16px; background: linear-gradient(#fbe1ba, #fce6c6 18%, #fce6c6 80%, #fbe2bd); box-shadow: 0 8px 22px rgba(70, 40, 12, 0.16); }
+.pantry-shelf { position: relative; }
+.pantry-shelf img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 93%, transparent); mask-image: linear-gradient(#000 93%, transparent); }
+.tin-label { position: absolute; left: var(--x); width: var(--w); top: 31.2%; height: 34.5%; display: grid; place-items: center; text-align: center; color: #3a2a20; font: 700 1.3cqw/1.1 var(--serif); }
+.pantry { --ps: 0.7; display: grid; grid-template-columns: 1fr 1fr; gap: 1.8cqw 2.2cqw; padding: 0.6cqw 3.9cqw 0; }
+/* the frame: two lines in the tin's colour with the little notched corners (a 9-slice picture) */
+.jar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 18px; padding: 24px 24px 22px 18px; border: 1px solid transparent; border-image-slice: 28 fill; border-image-width: 28px; border-image-repeat: stretch; }
+.jar.rust { --line: #b5673b; border-image-source: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><path d='M15.59 9 H104.41 A18 18 0 0 0 111 15.59 V104.41 A18 18 0 0 0 104.41 111 H15.59 A18 18 0 0 0 9 104.41 V15.59 A18 18 0 0 0 15.59 9 Z' fill='%23fff7e6' fill-opacity='.4'/><path d='M11.62 3 H108.38 A12 12 0 0 0 117 11.62 V108.38 A12 12 0 0 0 108.38 117 H11.62 A12 12 0 0 0 3 108.38 V11.62 A12 12 0 0 0 11.62 3 Z' fill='none' stroke='%23b5673b' stroke-width='2.6'/><path d='M15.59 9 H104.41 A18 18 0 0 0 111 15.59 V104.41 A18 18 0 0 0 104.41 111 H15.59 A18 18 0 0 0 9 104.41 V15.59 A18 18 0 0 0 15.59 9 Z' fill='none' stroke='%23b5673b' stroke-width='1.1' stroke-opacity='.85'/></svg>"); }
+.jar.olive { --line: #878646; border-image-source: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><path d='M15.59 9 H104.41 A18 18 0 0 0 111 15.59 V104.41 A18 18 0 0 0 104.41 111 H15.59 A18 18 0 0 0 9 104.41 V15.59 A18 18 0 0 0 15.59 9 Z' fill='%23fff7e6' fill-opacity='.4'/><path d='M11.62 3 H108.38 A12 12 0 0 0 117 11.62 V108.38 A12 12 0 0 0 108.38 117 H11.62 A12 12 0 0 0 3 108.38 V11.62 A12 12 0 0 0 11.62 3 Z' fill='none' stroke='%23878646' stroke-width='2.6'/><path d='M15.59 9 H104.41 A18 18 0 0 0 111 15.59 V104.41 A18 18 0 0 0 104.41 111 H15.59 A18 18 0 0 0 9 104.41 V15.59 A18 18 0 0 0 15.59 9 Z' fill='none' stroke='%23878646' stroke-width='1.1' stroke-opacity='.85'/></svg>"); }
+.jar.gold { --line: #d3912b; border-image-source: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><path d='M15.59 9 H104.41 A18 18 0 0 0 111 15.59 V104.41 A18 18 0 0 0 104.41 111 H15.59 A18 18 0 0 0 9 104.41 V15.59 A18 18 0 0 0 15.59 9 Z' fill='%23fff7e6' fill-opacity='.4'/><path d='M11.62 3 H108.38 A12 12 0 0 0 117 11.62 V108.38 A12 12 0 0 0 108.38 117 H11.62 A12 12 0 0 0 3 108.38 V11.62 A12 12 0 0 0 11.62 3 Z' fill='none' stroke='%23d3912b' stroke-width='2.6'/><path d='M15.59 9 H104.41 A18 18 0 0 0 111 15.59 V104.41 A18 18 0 0 0 104.41 111 H15.59 A18 18 0 0 0 9 104.41 V15.59 A18 18 0 0 0 15.59 9 Z' fill='none' stroke='%23d3912b' stroke-width='1.1' stroke-opacity='.85'/></svg>"); }
+.jar.slate { --line: #6b8096; border-image-source: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><path d='M15.59 9 H104.41 A18 18 0 0 0 111 15.59 V104.41 A18 18 0 0 0 104.41 111 H15.59 A18 18 0 0 0 9 104.41 V15.59 A18 18 0 0 0 15.59 9 Z' fill='%23fff7e6' fill-opacity='.4'/><path d='M11.62 3 H108.38 A12 12 0 0 0 117 11.62 V108.38 A12 12 0 0 0 108.38 117 H11.62 A12 12 0 0 0 3 108.38 V11.62 A12 12 0 0 0 11.62 3 Z' fill='none' stroke='%236b8096' stroke-width='2.6'/><path d='M15.59 9 H104.41 A18 18 0 0 0 111 15.59 V104.41 A18 18 0 0 0 104.41 111 H15.59 A18 18 0 0 0 9 104.41 V15.59 A18 18 0 0 0 15.59 9 Z' fill='none' stroke='%236b8096' stroke-width='1.1' stroke-opacity='.85'/></svg>"); }
+.jar-pic { display: block; height: auto; margin-top: -2px; }
+.rust .jar-pic { width: calc(156px * var(--ps)); }
+.olive .jar-pic { width: calc(189px * var(--ps)); }
+.gold .jar-pic { width: calc(149px * var(--ps)); }
+.slate .jar-pic { width: calc(165px * var(--ps)); }
+.jar h4 { margin: 2px 0 9px; font: 700 20px/1.15 var(--serif); color: #3a2a20; }
+.jar .tags li { border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); background: rgba(255, 250, 238, 0.6); color: #4a3324; }
+.pane .jar p.used { margin: 10px 0 0; font-size: 13.5px; font-style: italic; color: #6a5140; }
+.used a { color: #4f7a3f; font-weight: 700; }
+/* the counter strip, with the note pasted over its edge */
+.pantry-counter { position: relative; display: flex; justify-content: center; align-items: flex-end; min-height: 10.94cqw; margin-top: 2cqw; padding-bottom: 2.7cqw; }
+.pantry-counter::before { content: ""; position: absolute; inset: auto 0 0; aspect-ratio: 1536 / 168; background: url("../images/cafe/skills/counter.webp") center / 100% 100% no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+.chef-note { position: relative; z-index: 1; width: clamp(300px, 46cqw, 600px); margin: 0; }
+.chef-note figcaption { position: relative; padding: 1.3em 2.4em 1.5em; text-align: center; font: 14.5px/1.5 var(--sans); color: #5a4030; }
+.chef-note figcaption::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("../images/cafe/skills/note-paper.webp") center / 100% 100% no-repeat; filter: drop-shadow(0 3px 3px rgba(70, 35, 10, 0.25)); }
+.chef-note b { display: block; margin-bottom: 3px; font: 700 25px/1.1 'Caveat', cursive; color: #3f2a1c; }
+.sprig { position: absolute; top: 6%; left: calc(-1 * var(--sp) - 6px); --sp: clamp(30px, 4.8cqw, 70px); width: var(--sp); height: auto; }
+.sprig.r { left: auto; right: calc(-1 * var(--sp) - 6px); transform: scaleX(-1); }
+@container (max-width: 760px) {
+  .tin-label { font-size: 1.6cqw; }
+  .pantry { --ps: 0.58; grid-template-columns: 1fr; gap: 14px; padding: 2cqw 4cqw 0; }
+  .chef-note { width: 74cqw; }
+}
+@container (max-width: 520px) {
+  .tin-label { display: none; }   /* too small to read here; each card has the name */
+  .jar { gap: 12px; padding: 20px 18px 18px 14px; }
+  .jar h4 { font-size: 18px; }
+  .chef-note figcaption { padding: 1.1em 1.4em 1.3em; font-size: 13.5px; }
+  .chef-note b { font-size: 22px; }
+}
 
 /* =====================================================================
    Projects and Experience: round plates (and glasses) standing on a wooden
@@ -324,7 +364,10 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
    ===================================================================== */
 @media (max-width: 1180px) {
   .dish-row, .dish-row.six { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 18px; }
-  .about-grid { grid-template-columns: 168px minmax(0, 1fr) 220px; gap: 22px; }
+  .about-grid { grid-template-columns: 186px minmax(0, 1fr); gap: 28px; }
+  .panel-tabs .tab-main { font-size: 25px; }
+  .hello { grid-template-columns: minmax(0, 1fr) 220px; gap: 26px; }
+  .polaroids { gap: 18px; }
   .info-row { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 960px) {
@@ -335,12 +378,17 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
   .mb p:not(.mb-kicker) { font-size: 12.5px; line-height: 1.4; }
   .pills { gap: 5px; margin-top: 6px; }
   .pills li { font-size: 11px; padding: 0.3em 0.8em; }
-  .about-grid { grid-template-columns: minmax(0, 1fr); }
-  .about-main, .panel-side { min-width: 0; }
-  .arch { order: -1; width: min(220px, 64%); margin: 0 auto; }
-  .panel-side { order: 2; display: flex; flex-wrap: wrap; gap: 10px; }
-  .side-btn { margin: 0; }
-  .side-motto { width: 100%; }
+  /* the tabs go back across the top: About me on its own line, the smaller ones in a row under it */
+  .about-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .panel-side { position: static; min-width: 0; }
+  .side-motto { display: none; }
+  .panel-tabs { flex-direction: row; flex-wrap: wrap; gap: 4px; padding-bottom: 12px; border-bottom: 1.5px dashed var(--edge); }
+  .panel-tabs .tab-main { width: 100%; margin: 0 0 4px; font-size: 24px; }
+  .panel-tabs .tab-sub { width: auto; margin-left: 0; }
+  .panel-tabs .tab-sub::before, .panel-tabs .tab-sub::after { display: none; }
+  .hello { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .hello-side { order: -1; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 26px; align-items: center; }
+  .home .hello-side .facts { margin: 0; }
   .board { grid-template-columns: 1fr 1fr; grid-template-areas: "a b" "c d" "f f" "e g"; }
   .site-foot { grid-template-columns: 1fr 1fr; }
 }
@@ -364,16 +412,23 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
   .plaque p { font-size: 11px; }
   .cafe { --side: 12px; }
   .cafe-body { padding: 20px var(--side) 30px; }
-  /* all six About tabs on show: three to a row */
-  .panel-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .panel-tabs button { justify-content: center; gap: 5px; padding: 8px 4px; background: rgba(125, 148, 82, 0.08); font-size: 13px; }
+  /* About me across the top, the other four two to a row */
+  .panel-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .panel-tabs .tab-main { grid-column: 1 / -1; justify-content: center; font-size: 23px; }
+  .panel-tabs .tab-sub { justify-content: center; gap: 7px; padding: 8px 4px; background: rgba(125, 148, 82, 0.08); font-size: 13.5px; }
+  .hello-side { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .arch { width: min(220px, 64%); margin: 0 auto; }
+  .polaroids { gap: 10px; margin-top: 30px; }
+  .polaroid { padding: 6px 6px 0; }
+  .polaroid::before { width: 46px; height: 16px; margin-left: -23px; top: -8px; }
+  .pane .pol-cap { padding: 6px 2px 8px; font-size: 16px; }
   .room-nav b { font-size: 15px; }
   .room-nav a { padding: 9px 12px; gap: 10px; }
   .dish-row, .dish-row.six { grid-template-columns: 1fr 1fr; gap: 8px; row-gap: 12px; }
   .on-shelf::after { left: -6px; right: -6px; }
   .dish-pic { width: 128px; }
   .dish b { font-size: 15px; }
-  .pantry, .info-row { grid-template-columns: 1fr; }
+  .info-row { grid-template-columns: 1fr; }
   .board { grid-template-columns: 1fr; grid-template-areas: "a" "b" "c" "d" "f" "e" "g"; gap: 30px; }
   .table-slot { aspect-ratio: 16 / 7; }
   .site-foot { grid-template-columns: 1fr 1fr; }

@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=97">
-    <link rel="stylesheet" href="css/home.css?v=97">
+    <link rel="stylesheet" href="css/styles.css?v=98">
+    <link rel="stylesheet" href="css/home.css?v=98">
 </head>
 <body>
 
@@ -17,7 +17,7 @@
 <header class="topbar">
   <!-- the awning sits on top of the bar and goes wherever it goes -->
   <div class="awning" aria-hidden="true"></div>
-  <a class="brand" href="#top"><img class="brand-avatar" src="images/cafe/chick-avatar.webp?v=97" alt=""> Olivia's Coffeehouse</a>
+  <a class="brand" href="#top"><img class="brand-avatar" src="images/cafe/chick-avatar.webp?v=98" alt=""> Olivia's Coffeehouse</a>
   <nav aria-label="Rooms">
     <a href="#about" aria-current="page">About</a>
     <a href="#menu">Projects</a>
@@ -64,7 +64,7 @@
 
       <!-- the painted counter; the wording for each room is printed onto the blank notice board in the painting -->
       <div class="cafe-banner">
-        <img src="images/cafe/cafe-counter.webp?v=97" alt="" width="1536" height="1024">
+        <img src="images/cafe/cafe-counter.webp?v=98" alt="" width="1536" height="1024">
         <div class="menu-board">
           <div class="mb" data-for="about">
             <p class="mb-kicker">Meet the chef</p>
@@ -102,37 +102,48 @@
 
       <div class="cafe-body">
 
-        <!-- ===== About: the sub-tabs change the middle; the buttons and photo stay put ===== -->
+        <!-- ===== About: the tabs run down the left (About me on top, the smaller ones under it); only the right side changes ===== -->
         <section class="view" id="about">
           <div class="about-grid">
             <aside class="panel-side">
-            <a class="side-btn" href="https://www.linkedin.com/in/oliviasynn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i><span>LinkedIn</span></a>
-            <a class="side-btn" href="https://github.com/OliviaSynn" target="_blank" rel="noopener"><i class="fab fa-github"></i><span>GitHub</span></a>
-            <a class="side-btn" href="https://instagram.com/oliviasynn" target="_blank" rel="noopener"><i class="fab fa-instagram"></i><span>Instagram</span></a>
-            <a class="side-btn music" href="pages/music-store.html"><i class="fas fa-music"></i><span>Music corner</span></a>
-            <p class="side-motto">Don't think too much.<br>Just do it.</p>
-          </aside>
-            <div class="about-main">
-              <div class="panel-tabs" role="tablist" aria-label="About Olivia">
-          <button type="button" role="tab" id="t-hello" aria-controls="p-hello" aria-selected="true"><i class="fas fa-mug-hot"></i> About me</button>
-          <button type="button" role="tab" id="t-story" aria-controls="p-story" aria-selected="false"><i class="fas fa-book-open"></i> My story</button>
-          <button type="button" role="tab" id="t-edu" aria-controls="p-edu" aria-selected="false"><i class="fas fa-graduation-cap"></i> Education</button>
-          <button type="button" role="tab" id="t-skills" aria-controls="p-skills" aria-selected="false"><i class="fas fa-jar"></i> Skills</button>
-          <button type="button" role="tab" id="t-interests" aria-controls="p-interests" aria-selected="false"><i class="fas fa-music"></i> Interests</button>
-          <button type="button" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false"><i class="fas fa-star"></i> Off the menu</button>
-        </div>
-              <div class="panes">
-            <div class="pane" role="tabpanel" id="p-hello" aria-labelledby="t-hello">
-              <h3 class="pane-title"><span>A</span> About me</h3>
-              <div class="box">
-                <p>I'm a final-year Cybersecurity student at the University of Western Australia, due to graduate in July 2027. I like building things that are secure by design, explaining tech to people who don't speak tech, and teaching, which is why I tutor piano, vocals and school subjects on the side.</p>
+              <div class="panel-tabs" role="tablist" aria-label="About Olivia" aria-orientation="vertical">
+                <button type="button" role="tab" class="tab-main" id="t-hello" aria-controls="p-hello" aria-selected="true"><i class="fas fa-mug-hot"></i> About me</button>
+                <button type="button" role="tab" class="tab-sub" id="t-story" aria-controls="p-story" aria-selected="false"><i class="fas fa-book-open"></i> My story</button>
+                <button type="button" role="tab" class="tab-sub" id="t-edu" aria-controls="p-edu" aria-selected="false"><i class="fas fa-graduation-cap"></i> Education</button>
+                <button type="button" role="tab" class="tab-sub" id="t-skills" aria-controls="p-skills" aria-selected="false"><i class="fas fa-jar"></i> Skills</button>
+                <button type="button" role="tab" class="tab-sub" id="t-interests" aria-controls="p-interests" aria-selected="false"><i class="fas fa-music"></i> Interests</button>
               </div>
-              <h3 class="pane-title"><span>B</span> Quick facts</h3>
-              <ul class="facts box">
-                <li><i class="fas fa-graduation-cap"></i><span><b>BSc Cybersecurity</b>UWA, 2024 to 2027</span></li>
-                <li><i class="fas fa-location-dot"></i><span><b>Perth, WA</b><mark class="todo">[where you grew up]</mark></span></li>
-                <li><i class="fas fa-globe"></i><span><b>Languages</b>English, Mandarin, Malay</span></li>
-              </ul>
+              <p class="side-motto">Don't think too much.<br>Just do it.</p>
+            </aside>
+            <div class="panes">
+            <div class="pane" role="tabpanel" id="p-hello" aria-labelledby="t-hello">
+              <div class="hello">
+                <div class="hello-main">
+                  <div class="box">
+                    <p>I'm a final-year Cybersecurity student at the University of Western Australia, due to graduate in July 2027. I like building things that are secure by design, explaining tech to people who don't speak tech, and teaching, which is why I tutor piano, vocals and school subjects on the side.</p>
+                  </div>
+                  <!-- polaroids: put the pictures in images/photos/ and swap each mark for
+                       <img src="images/photos/NAME.jpg" alt="what the picture shows"> (they get an old-photo tint on their own) -->
+                  <ul class="polaroids">
+                    <li class="polaroid"><div class="pol-photo"><mark class="todo">[photo]</mark></div><p class="pol-cap"><mark class="todo">[caption]</mark></p></li>
+                    <li class="polaroid"><div class="pol-photo"><mark class="todo">[photo]</mark></div><p class="pol-cap"><mark class="todo">[caption]</mark></p></li>
+                    <li class="polaroid"><div class="pol-photo"><mark class="todo">[photo]</mark></div><p class="pol-cap"><mark class="todo">[caption]</mark></p></li>
+                  </ul>
+                </div>
+                <!-- the arch photo (shape from the café poster), only on About me. Put the file in images/photos/ and swap
+                     the mark for <img src="images/photos/olivia.jpg" alt="Olivia"> -->
+                <div class="hello-side">
+                  <figure class="arch">
+                    <div class="arch-frame"><div class="arch-photo"><mark class="todo">[your photo]</mark></div></div>
+                    <figcaption><mark class="todo">[a short caption]</mark></figcaption>
+                  </figure>
+                  <ul class="facts box">
+                    <li><i class="fas fa-graduation-cap"></i><span><b>BSc Cybersecurity</b>UWA, 2024 to 2027</span></li>
+                    <li><i class="fas fa-location-dot"></i><span><b>Perth, WA</b><mark class="todo">[where you grew up]</mark></span></li>
+                    <li><i class="fas fa-globe"></i><span><b>Languages</b>English, Mandarin, Malay</span></li>
+                  </ul>
+                </div>
+              </div>
             </div>
 
             <div class="pane" role="tabpanel" id="p-story" aria-labelledby="t-story" hidden>
@@ -201,49 +212,60 @@
             </div>
 
             <div class="pane" role="tabpanel" id="p-skills" aria-labelledby="t-skills" hidden>
-              <div class="tin-shelf" aria-hidden="true">
-                <img src="images/cafe/tins.webp" alt="" loading="lazy">
-                <span class="tin-label" style="--x:6.6%">Security<br>&amp; Risk</span>
-                <span class="tin-label" style="--x:30.2%">Data<br>&amp; AI</span>
-                <span class="tin-label" style="--x:53.9%">Web<br>&amp; Tools</span>
-                <span class="tin-label" style="--x:78.7%">Languages</span>
-              </div>
-              <div class="pantry">
-              <svg class="badge-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-                <symbol id="sk-bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6.6" ry="9.4" transform="rotate(-28 12 12)" fill="currentColor"/><path d="M8.6 4.6 C13.6 8.4 10.2 15.4 15.4 19.4" fill="none" stroke="#f2e1bf" stroke-width="1.5" stroke-linecap="round"/></symbol>
-                <symbol id="sk-fleur" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 C15.4 6 15.4 11 12 15 C8.6 11 8.6 6 12 2Z"/><path d="M11 16 C7 17 3.4 15 2.4 10.6 C5.6 9.4 9.6 11 11 16Z"/><path d="M13 16 C17 17 20.6 15 21.6 10.6 C18.4 9.4 14.4 11 13 16Z"/><path d="M12 15 V21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8.5 21.5 H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-                <symbol id="sk-flower" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6.2" r="3.6"/><circle cx="17.5" cy="10.2" r="3.6"/><circle cx="15.4" cy="16.7" r="3.6"/><circle cx="8.6" cy="16.7" r="3.6"/><circle cx="6.5" cy="10.2" r="3.6"/><circle cx="12" cy="12" r="2.6" fill="#f2e1bf"/><circle cx="12" cy="12" r="1.3"/></symbol>
-                <symbol id="sk-leaves" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4 C15 5.8 15 10 12 13.6 C9 10 9 5.8 12 2.4Z"/><path d="M10.6 15.4 C7.2 17.6 3.2 16.8 1.4 13.2 C4.8 11.4 8.6 12 10.6 15.4Z"/><path d="M13.4 15.4 C16.8 17.6 20.8 16.8 22.6 13.2 C19.2 11.4 15.4 12 13.4 15.4Z"/></symbol>
-                <symbol id="sk-flourish" viewBox="0 0 60 16" fill="#f3e3c2"><path d="M27 9 C21 3.4 11 3 4 8.6 C11 13.6 21 13.6 27 9Z"/><path d="M33 9 C39 3.4 49 3 56 8.6 C49 13.6 39 13.6 33 9Z"/><path d="M30 2.4 L33 8.6 L30 14.6 L27 8.6Z"/></symbol>
-              </defs></svg>
-                <article class="jar" style="--band:#5b3a26">
-                  <div class="label"><svg class="lab-top" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path d="M0 26 C14 26 16 3 34 3 H86 C104 3 106 26 120 26 V44 H0 Z" fill="#f8ecd4"/><path d="M0 37 C14 37 21 14 36 14 H84 C99 14 106 37 120 37 V44 H0 Z" fill="#f2e1bf"/><path d="M0 33 C14 33 18 10 34 10 H86 C102 10 106 33 120 33" fill="none" stroke="#7b5634" stroke-width="2.2"/><path d="M0 37 C14 37 21 14 36 14 H84 C99 14 106 37 120 37" fill="none" stroke="#7b5634" stroke-width="1"/><use href="#sk-bean" x="46" y="12" width="28" height="28"/></svg>
-                  <h4>Security &amp; Risk</h4>
-                  <ul class="tags"><li>Threat modelling (OWASP)</li><li>Access control &amp; audit logging</li><li>Penetration testing (Kali Linux)</li><li>Secure web development</li><li>NIST CSF</li><li>ISO 27001</li><li>Essential Eight</li></ul>
-                  <p class="used">Used in <a href="pages/kitchen.html#pentest">Pen-Testing Challenge</a>, <a href="pages/kitchen.html#hiro">HiRo</a></p>
-                                  </div><svg class="lab-foot" viewBox="0 0 60 16" aria-hidden="true" focusable="false"><use href="#sk-flourish"/></svg>
-                </article>
-                <article class="jar" style="--band:#6f7d4c">
-                  <div class="label"><svg class="lab-top" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path d="M0 26 C14 26 16 3 34 3 H86 C104 3 106 26 120 26 V44 H0 Z" fill="#f8ecd4"/><path d="M0 37 C14 37 21 14 36 14 H84 C99 14 106 37 120 37 V44 H0 Z" fill="#f2e1bf"/><path d="M0 33 C14 33 18 10 34 10 H86 C102 10 106 33 120 33" fill="none" stroke="#7b5634" stroke-width="2.2"/><path d="M0 37 C14 37 21 14 36 14 H84 C99 14 106 37 120 37" fill="none" stroke="#7b5634" stroke-width="1"/><use href="#sk-fleur" x="46" y="12" width="28" height="28"/></svg>
-                  <h4>Data &amp; AI</h4>
-                  <ul class="tags"><li>Python</li><li>SQL &amp; MySQL</li><li>Excel pivot tables</li><li>Hugging Face Transformers</li><li>LLM APIs</li></ul>
-                  <p class="used">Used in <a href="pages/kitchen.html#esg">ESG NLP Pipeline</a></p>
-                                  </div><svg class="lab-foot" viewBox="0 0 60 16" aria-hidden="true" focusable="false"><use href="#sk-flourish"/></svg>
-                </article>
-                <article class="jar" style="--band:#c58b1f">
-                  <div class="label"><svg class="lab-top" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path d="M0 26 C14 26 16 3 34 3 H86 C104 3 106 26 120 26 V44 H0 Z" fill="#f8ecd4"/><path d="M0 37 C14 37 21 14 36 14 H84 C99 14 106 37 120 37 V44 H0 Z" fill="#f2e1bf"/><path d="M0 33 C14 33 18 10 34 10 H86 C102 10 106 33 120 33" fill="none" stroke="#7b5634" stroke-width="2.2"/><path d="M0 37 C14 37 21 14 36 14 H84 C99 14 106 37 120 37" fill="none" stroke="#7b5634" stroke-width="1"/><use href="#sk-flower" x="46" y="12" width="28" height="28"/></svg>
-                  <h4>Web &amp; Tools</h4>
-                  <ul class="tags"><li>PHP</li><li>Flask</li><li>HTML, CSS &amp; JavaScript</li><li>Git &amp; GitHub</li><li>Figma</li><li>Canva</li></ul>
-                  <p class="used">Used in <a href="pages/kitchen.html#plate">Plate Theory</a> and this website</p>
-                                  </div><svg class="lab-foot" viewBox="0 0 60 16" aria-hidden="true" focusable="false"><use href="#sk-flourish"/></svg>
-                </article>
-                <article class="jar" style="--band:#4f6b86">
-                  <div class="label"><svg class="lab-top" viewBox="0 0 120 44" aria-hidden="true" focusable="false"><path d="M0 26 C14 26 16 3 34 3 H86 C104 3 106 26 120 26 V44 H0 Z" fill="#f8ecd4"/><path d="M0 37 C14 37 21 14 36 14 H84 C99 14 106 37 120 37 V44 H0 Z" fill="#f2e1bf"/><path d="M0 33 C14 33 18 10 34 10 H86 C102 10 106 33 120 33" fill="none" stroke="#7b5634" stroke-width="2.2"/><path d="M0 37 C14 37 21 14 36 14 H84 C99 14 106 37 120 37" fill="none" stroke="#7b5634" stroke-width="1"/><use href="#sk-leaves" x="46" y="12" width="28" height="28"/></svg>
-                  <h4>Languages</h4>
-                  <ul class="tags"><li>English</li><li>Mandarin</li><li>Malay</li></ul>
-                  <p class="used">Used in <mark class="todo">[where you use them, e.g. teaching, church, family]</mark></p>
-                                  </div><svg class="lab-foot" viewBox="0 0 60 16" aria-hidden="true" focusable="false"><use href="#sk-flourish"/></svg>
-                </article>
+              <!-- the pantry, cut from the painting: the shelf of tins (names printed on their labels), a framed card
+                   for each tin with its painted picture, and the chef's note pasted on the counter -->
+              <div class="pantry-scene">
+                <div class="pantry-shelf" aria-hidden="true">
+                  <img src="images/cafe/skills/shelf.webp" alt="" width="1536" height="356" loading="lazy">
+                  <span class="tin-label" style="--x:26.95%; --w:8.01%">Security<br>&amp; Risk</span>
+                  <span class="tin-label" style="--x:39.19%; --w:8.92%">Data<br>&amp; AI</span>
+                  <span class="tin-label" style="--x:52.21%; --w:8.59%">Web<br>&amp; Tools</span>
+                  <span class="tin-label" style="--x:65.1%; --w:8.4%">Languages</span>
+                </div>
+                <div class="pantry">
+                  <article class="jar rust">
+                    <img class="jar-pic" src="images/cafe/skills/shield.webp" alt="" width="156" height="129" loading="lazy">
+                    <div class="jar-text">
+                      <h4>Security &amp; Risk</h4>
+                      <ul class="tags"><li>Threat modelling (OWASP)</li><li>Access control &amp; audit logging</li><li>Penetration testing (Kali Linux)</li><li>Secure web development</li><li>NIST CSF</li><li>ISO 27001</li><li>Essential Eight</li></ul>
+                      <p class="used">Used in <a href="pages/kitchen.html#pentest">Pen-Testing Challenge</a>, <a href="pages/kitchen.html#hiro">HiRo</a></p>
+                    </div>
+                  </article>
+                  <article class="jar olive">
+                    <img class="jar-pic" src="images/cafe/skills/laptop.webp" alt="" width="189" height="125" loading="lazy">
+                    <div class="jar-text">
+                      <h4>Data &amp; AI</h4>
+                      <ul class="tags"><li>Python</li><li>SQL &amp; MySQL</li><li>Excel pivot tables</li><li>Hugging Face Transformers</li><li>LLM APIs</li></ul>
+                      <p class="used">Used in <a href="pages/kitchen.html#esg">ESG NLP Pipeline</a></p>
+                    </div>
+                  </article>
+                  <article class="jar gold">
+                    <img class="jar-pic" src="images/cafe/skills/tools.webp" alt="" width="149" height="116" loading="lazy">
+                    <div class="jar-text">
+                      <h4>Web &amp; Tools</h4>
+                      <ul class="tags"><li>PHP</li><li>Flask</li><li>HTML, CSS &amp; JavaScript</li><li>Git &amp; GitHub</li><li>Figma</li><li>Canva</li></ul>
+                      <p class="used">Used in <a href="pages/kitchen.html#plate">Plate Theory</a> and this website</p>
+                    </div>
+                  </article>
+                  <article class="jar slate">
+                    <img class="jar-pic" src="images/cafe/skills/globe.webp" alt="" width="165" height="132" loading="lazy">
+                    <div class="jar-text">
+                      <h4>Languages</h4>
+                      <ul class="tags"><li>English</li><li>Mandarin</li><li>Malay</li></ul>
+                      <p class="used">Used in <mark class="todo">[where you use them, e.g. teaching, church, family]</mark></p>
+                    </div>
+                  </article>
+                </div>
+                <div class="pantry-counter">
+                  <figure class="chef-note">
+                    <img class="sprig" src="images/cafe/skills/sprig.webp" alt="" width="73" height="73" loading="lazy">
+                    <figcaption>
+                      <b>A little note from the chef</b>
+                      I enjoy learning by building things, experimenting and figuring out how everything fits together.
+                    </figcaption>
+                    <img class="sprig r" src="images/cafe/skills/sprig.webp" alt="" width="73" height="73" loading="lazy">
+                  </figure>
+                </div>
               </div>
             </div>
 
@@ -268,46 +290,7 @@
                 </div>
               </div>
             </div>
-
-            <div class="pane" role="tabpanel" id="p-quiz" aria-labelledby="t-quiz" hidden>
-              <div class="quiz">
-                <p class="quiz-intro">True or false? Tap an answer to reveal the truth. <span class="score">Score: <b>0</b> / 5</span></p>
-                <div class="q" data-answer="false">
-                  <p class="stmt">I speak five languages fluently.</p>
-                  <div class="tf"><button type="button" data-a="true">True</button><button type="button" data-a="false">False</button></div>
-                  <p class="reveal"></p><template>English, Mandarin and Malay are fluent. Indonesian is intermediate, and Japanese and Spanish are just a little.</template>
-                </div>
-                <div class="q" data-answer="true">
-                  <p class="stmt">I have won gold at three international choir festivals.</p>
-                  <div class="tf"><button type="button" data-a="true">True</button><button type="button" data-a="false">False</button></div>
-                  <p class="reveal"></p><template>Busan, Bali and the World Virtual Choir Festival. Triple gold.</template>
-                </div>
-                <div class="q" data-answer="true">
-                  <p class="stmt">In a school musical I played both the mother of James Brooke and an Iban maiden.</p>
-                  <div class="tf"><button type="button" data-a="true">True</button><button type="button" data-a="false">False</button></div>
-                  <p class="reveal"></p><template>Two roles in one show, in <em>The White Rajah of Sarawak</em>.</template>
-                </div>
-                <div class="q" data-answer="false">
-                  <p class="stmt">In the Agile Web Development team project I made over half of all the commits.</p>
-                  <div class="tf"><button type="button" data-a="true">True</button><button type="button" data-a="false">False</button></div>
-                  <p class="reveal"></p><template>91 of about 206, so around 44%. Still basically Git's favourite.</template>
-                </div>
-                <div class="q" data-answer="false">
-                  <p class="stmt">My team's capture-the-flag server had no way in, and we still ranked 1st.</p>
-                  <div class="tf"><button type="button" data-a="true">True</button><button type="button" data-a="false">False</button></div>
-                  <p class="reveal"></p><template>It had a full attack path built in on purpose. We built the trap, then won the challenge.</template>
-                </div>
-                <p class="quiz-done" hidden></p>
-              </div>
             </div>
-          </div>
-            </div>
-            <!-- right: the arch photo (shape from the café poster). Put the file in images/photos/ and swap the mark for
-               <img src="images/photos/olivia.jpg" alt="Olivia"> -->
-          <figure class="arch">
-            <div class="arch-frame"><div class="arch-photo"><mark class="todo">[your photo]</mark></div></div>
-            <figcaption><mark class="todo">[a short caption]</mark></figcaption>
-          </figure>
           </div>
         </section>
 
@@ -508,11 +491,11 @@
   <p class="foot-base">&copy; 2026 Olivia's Coffeehouse<a href="#top">Back to top <i class="fas fa-arrow-up"></i></a></p>
 </footer>
 
-<script src="js/nav.js?v=97"></script>
-<script src="js/popups.js?v=97"></script>
-<script src="js/script.js?v=97"></script>
-<script src="js/home.js?v=97"></script>
-<script src="js/cafe.js?v=97"></script>
-<script src="js/transition.js?v=97"></script>
+<script src="js/nav.js?v=98"></script>
+<script src="js/popups.js?v=98"></script>
+<script src="js/script.js?v=98"></script>
+<script src="js/home.js?v=98"></script>
+<script src="js/cafe.js?v=98"></script>
+<script src="js/transition.js?v=98"></script>
 </body>
 </html>
