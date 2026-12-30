@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=89">
-    <link rel="stylesheet" href="css/home.css?v=89">
+    <link rel="stylesheet" href="css/styles.css?v=90">
+    <link rel="stylesheet" href="css/home.css?v=90">
 </head>
 <body>
 
@@ -64,7 +64,7 @@
 
       <!-- the painted counter; the menu board sits over the blank easel in the painting -->
       <div class="cafe-banner">
-        <img src="images/cafe/counter-banner.webp?v=89" alt="" width="2800" height="533">
+        <img src="images/cafe/counter-banner.webp?v=90" alt="" width="2800" height="533">
         <div class="menu-board">
           <div class="mb" data-for="about">
             <p class="mb-kicker">Meet the chef</p>
@@ -75,7 +75,7 @@
           <div class="mb" data-for="menu" hidden>
             <p class="mb-kicker">Projects</p>
             <h2>Our food menu</h2>
-            <p>The things I've built, with a team or for a client. Tap a dish for the recipe.</p>
+            <p>The things I've built, with a team or for a client. Tap a dish for the full recipe.</p>
           </div>
           <div class="mb" data-for="experience" hidden>
             <p class="mb-kicker">Experience</p>
@@ -299,92 +299,68 @@
         <!-- ===== Projects = the food menu. Pictures: one matching set, square, plain cream background.
              Save as images/menu/NAME.webp and swap the plate div for <img src="images/menu/NAME.webp" alt=""> ===== -->
         <section class="view" id="menu" hidden>
+          <!-- each dish: name, what it is, year. The full recipe is in the kitchen (pages/kitchen.html), which has the
+               same names and lines in its templates. Pictures: swap the plate span for <img src="images/menu/NAME.webp" alt=""> -->
           <div class="on-shelf">
-      <div class="menu-row">
-        <article class="item">
-          <div class="item-pic"><div class="plate"><span>picture: spicy ramen</span></div><span class="pick">Chef's pick</span></div>
-          <h3>Pen-Testing Challenge</h3>
-          <p>Ranked 1st with a team of five, solving 25+ challenges across web, network, crypto and AI.</p>
-          <ul class="tags"><li>Kali Linux</li><li>Web exploitation</li></ul>
-          <p class="item-foot"><span>2026 &middot; Uni</span><a class="add" href="pages/kitchen.html#pentest" aria-label="Read the recipe: Pen-Testing Challenge"><i class="fas fa-arrow-right"></i></a></p>
-        </article>
-        <article class="item">
-          <div class="item-pic"><div class="plate"><span>picture: nourish bowl</span></div></div>
-          <h3>HiRo Wellbeing Platform</h3>
-          <p>Role-restricted reviews and audit logging for a school wellbeing platform.</p>
-          <ul class="tags"><li>OWASP</li><li>Access control</li></ul>
-          <p class="item-foot"><span>2026 &middot; Client</span><a class="add" href="pages/kitchen.html#hiro" aria-label="Read the recipe: HiRo Wellbeing Platform"><i class="fas fa-arrow-right"></i></a></p>
-        </article>
-        <article class="item">
-          <div class="item-pic"><div class="plate"><span>picture: sushi platter</span></div></div>
-          <h3>ESG NLP Pipeline</h3>
-          <p>ESG statements from 300+ reports by 10 ASX companies, analysed with BERT and Llama 3.3.</p>
-          <ul class="tags"><li>Python</li><li>BERT</li><li>Llama 3.3</li></ul>
-          <p class="item-foot"><span>2026 &middot; Internship</span><a class="add" href="pages/kitchen.html#esg" aria-label="Read the recipe: ESG NLP Pipeline"><i class="fas fa-arrow-right"></i></a></p>
-        </article>
-        <article class="item">
-          <div class="item-pic"><div class="plate"><span>picture: bento box</span></div></div>
-          <h3>Plate Theory</h3>
-          <p>A meal-planning web app built in a team of 4, hardened against prompt injection and XSS.</p>
-          <ul class="tags"><li>Flask</li><li>SQLite</li></ul>
-          <p class="item-foot"><span>2026 &middot; Team</span><a class="add" href="pages/kitchen.html#plate" aria-label="Read the recipe: Plate Theory"><i class="fas fa-arrow-right"></i></a></p>
-        </article>
-        <article class="item">
-          <div class="item-pic"><div class="plate"><span>picture: chicken soup</span></div></div>
-          <h3>AI Awareness Resources</h3>
-          <p>Infographics and videos on AI governance, bias and privacy for hospital staff.</p>
-          <ul class="tags"><li>AI governance</li><li>Privacy</li></ul>
-          <p class="item-foot"><span>2025 &middot; Hospital</span><a class="add" href="pages/kitchen.html#fsh" aria-label="Read the recipe: AI Awareness Resources"><i class="fas fa-arrow-right"></i></a></p>
-        </article>
-      </div>
+            <ul class="dish-row">
+            <li><a class="dish" href="pages/kitchen.html#pentest">
+              <span class="dish-pic"><span class="plate"><span>picture: spicy ramen</span></span><span class="pick">Chef&#39;s pick</span></span>
+              <b>Pen-Testing Challenge</b><span class="dish-what">1st place CTF</span><span class="dish-when">2026 &middot; Uni</span>
+            </a></li>
+            <li><a class="dish" href="pages/kitchen.html#hiro">
+              <span class="dish-pic"><span class="plate"><span>picture: nourish bowl</span></span></span>
+              <b>HiRo Wellbeing Platform</b><span class="dish-what">School wellbeing platform</span><span class="dish-when">2026 &middot; Client</span>
+            </a></li>
+            <li><a class="dish" href="pages/kitchen.html#esg">
+              <span class="dish-pic"><span class="plate"><span>picture: sushi platter</span></span></span>
+              <b>ESG NLP Pipeline</b><span class="dish-what">ESG reports, read by AI</span><span class="dish-when">2026 &middot; Internship</span>
+            </a></li>
+            <li><a class="dish" href="pages/kitchen.html#plate">
+              <span class="dish-pic"><span class="plate"><span>picture: bento box</span></span></span>
+              <b>Plate Theory</b><span class="dish-what">Meal-planning web app</span><span class="dish-when">2026 &middot; Uni</span>
+            </a></li>
+            <li><a class="dish" href="pages/kitchen.html#fsh">
+              <span class="dish-pic"><span class="plate"><span>picture: chicken soup</span></span></span>
+              <b>AI Awareness Resources</b><span class="dish-what">AI explainers for hospital staff</span><span class="dish-when">2025 &middot; Internship</span>
+            </a></li>
+            </ul>
           </div>
-          <p class="center"><a class="btn" href="pages/kitchen.html">View the full menu in the kitchen <i class="fas fa-arrow-right"></i></a></p>
+          <p class="center"><a class="btn" href="pages/kitchen.html">See the full menu in the kitchen <i class="fas fa-arrow-right"></i></a></p>
         </section>
 
         <!-- ===== Experience = the drinks menu ===== -->
         <section class="view" id="experience" hidden>
+          <!-- oldest on the left, newest on the right. The details are in the kitchen (pages/kitchen.html, Drinks). -->
           <div class="on-shelf">
-      <div class="menu-row six">
-        <!-- oldest on the left, newest on the right -->
-        <article class="item">
-          <div class="item-pic"><div class="glass"><span>picture: teh tarik</span></div></div>
-          <h3>Events Coordinator</h3>
-          <p>Malaysia Cultural Society, UWA</p>
-          <p class="item-foot"><span>Jul 2024 &ndash; May 2026</span><button class="add" type="button" data-pop="role-mcs" aria-label="Details: Events Coordinator"><i class="fas fa-arrow-right"></i></button></p>
-        </article>
-        <article class="item">
-          <div class="item-pic"><div class="glass"><span>picture: honey lemon tea</span></div><span class="pick now">Now</span></div>
-          <h3>Piano, Vocal &amp; Academic Tutor</h3>
-          <p>Dalkeith Road School of Music</p>
-          <p class="item-foot"><span>Aug 2024 &ndash; now</span><button class="add" type="button" data-pop="role-tutor" aria-label="Details: Piano, Vocal &amp; Academic Tutor"><i class="fas fa-arrow-right"></i></button></p>
-        </article>
-        <article class="item">
-          <div class="item-pic"><div class="glass"><span>picture: hot chocolate</span></div><span class="pick now">Now</span></div>
-          <h3>Youth Leader</h3>
-          <p>Kingsway Methodist Church</p>
-          <p class="item-foot"><span>Sep 2024 &ndash; now</span><button class="add" type="button" data-pop="role-youth" aria-label="Details: Youth Leader"><i class="fas fa-arrow-right"></i></button></p>
-        </article>
-        <article class="item">
-          <div class="item-pic"><div class="glass"><span>picture: chamomile tea</span></div></div>
-          <h3>Digital Health Content Intern</h3>
-          <p>Fiona Stanley Hospital, SMHS</p>
-          <p class="item-foot"><span>Jul &ndash; Oct 2025</span><button class="add" type="button" data-pop="role-fsh" aria-label="Details: Digital Health Content Intern"><i class="fas fa-arrow-right"></i></button></p>
-        </article>
-        <article class="item">
-          <div class="item-pic"><div class="glass"><span>picture: matcha latte</span></div></div>
-          <h3>WIL Intern, ESG NLP Pipeline</h3>
-          <p>UWA Business School</p>
-          <p class="item-foot"><span>Feb &ndash; May 2026</span><button class="add" type="button" data-pop="role-wil" aria-label="Details: WIL Intern"><i class="fas fa-arrow-right"></i></button></p>
-        </article>
-        <article class="item">
-          <div class="item-pic"><div class="glass"><span>picture: iced latte</span></div><span class="pick now">Now</span></div>
-          <h3>Software &amp; Web Development Intern</h3>
-          <p>Tenaga Kenari Sdn Bhd</p>
-          <p class="item-foot"><span>Dec 2026 &ndash; now</span><button class="add" type="button" data-pop="role-tenaga" aria-label="Details: Software &amp; Web Development Intern"><i class="fas fa-arrow-right"></i></button></p>
-        </article>
-      </div>
+            <ul class="dish-row six">
+            <li><a class="dish" href="pages/kitchen.html#mcs">
+              <span class="dish-pic"><span class="glass"><span>picture: teh tarik</span></span></span>
+              <b>Events Coordinator</b><span class="dish-what">Malaysia Cultural Society, UWA</span><span class="dish-when">Jul 2024 &ndash; May 2026</span>
+            </a></li>
+            <li><a class="dish" href="pages/kitchen.html#tutor">
+              <span class="dish-pic"><span class="glass"><span>picture: honey lemon tea</span></span><span class="pick now">Now</span></span>
+              <b>Piano, Vocal &amp; Academic Tutor</b><span class="dish-what">Dalkeith Road School of Music</span><span class="dish-when">Aug 2024 &ndash; now</span>
+            </a></li>
+            <li><a class="dish" href="pages/kitchen.html#youth">
+              <span class="dish-pic"><span class="glass"><span>picture: hot chocolate</span></span><span class="pick now">Now</span></span>
+              <b>Youth Leader</b><span class="dish-what">Kingsway Methodist Church</span><span class="dish-when">Sep 2024 &ndash; now</span>
+            </a></li>
+            <li><a class="dish" href="pages/kitchen.html#fsh-role">
+              <span class="dish-pic"><span class="glass"><span>picture: chamomile tea</span></span></span>
+              <b>Digital Health Content Intern</b><span class="dish-what">Fiona Stanley Hospital, SMHS</span><span class="dish-when">Jul &ndash; Oct 2025</span>
+            </a></li>
+            <li><a class="dish" href="pages/kitchen.html#wil">
+              <span class="dish-pic"><span class="glass"><span>picture: matcha latte</span></span></span>
+              <b>WIL Intern, ESG NLP Pipeline</b><span class="dish-what">UWA Business School</span><span class="dish-when">Feb &ndash; May 2026</span>
+            </a></li>
+            <li><a class="dish" href="pages/kitchen.html#tenaga">
+              <span class="dish-pic"><span class="glass"><span>picture: iced latte</span></span><span class="pick now">Now</span></span>
+              <b>Software &amp; Web Development Intern</b><span class="dish-what">Tenaga Kenari Sdn Bhd</span><span class="dish-when">Dec 2026 &ndash; now</span>
+            </a></li>
+            </ul>
           </div>
           <p class="next-up"><i class="fas fa-bell-concierge"></i><span><b>Next on the menu:</b> a graduate role in cyber security, technology risk or data. Perth, ready from July 2027.</span></p>
+          <p class="center"><a class="btn" href="pages/kitchen.html#drinks">See every drink in the kitchen <i class="fas fa-arrow-right"></i></a></p>
         </section>
 
         <!-- ===== Awards: framed on a brick wall under two lamps. Each frame is its own shape;
@@ -546,45 +522,11 @@
   <p class="foot-base">&copy; 2026 Olivia's Coffeehouse<a href="#top">Back to top <i class="fas fa-arrow-up"></i></a></p>
 </footer>
 
-<!-- Pop-up details for the drinks (experience). data-title is the pop-up heading. -->
-<template id="tpl-role-tenaga" data-title="Software &amp; Web Development Intern" data-icon="fa-mug-hot">
-  <p class="pop-meta">Tenaga Kenari Sdn Bhd &middot; Dec 2026 &ndash; now &middot; Internship</p>
-  <p>Rebuilding a switchboard manufacturer's website in PHP and MySQL with a secure quote form. Reporting risks on the live site.</p>
-  <ul class="tags"><li>PHP</li><li>MySQL</li><li>Secure forms</li></ul>
-</template>
-<template id="tpl-role-wil" data-title="WIL Intern, ESG NLP Pipeline" data-icon="fa-mug-hot">
-  <p class="pop-meta">UWA Business School &middot; Feb &ndash; May 2026 &middot; Internship</p>
-  <p>Built a Python pipeline filtering ESG statements from 300+ reports by 10 ASX companies. Compared BERT and Llama 3.3 on specificity and sentiment.</p>
-  <ul class="tags"><li>Python</li><li>NLP</li><li>BERT</li><li>Llama 3.3</li></ul>
-  <p><a class="dish-link" href="pages/kitchen.html#esg">Read the recipe in the kitchen <i class="fas fa-arrow-right"></i></a></p>
-</template>
-<template id="tpl-role-fsh" data-title="Digital Health Content Intern" data-icon="fa-mug-hot">
-  <p class="pop-meta">Fiona Stanley Hospital, SMHS &middot; Jul &ndash; Oct 2025 &middot; Internship</p>
-  <p>AI governance research. Infographics and videos on AI governance, bias and privacy by design, approved for staff education.</p>
-  <ul class="tags"><li>AI governance</li><li>Bias</li><li>Privacy by design</li></ul>
-  <p><a class="dish-link" href="pages/kitchen.html#fsh">Read the recipe in the kitchen <i class="fas fa-arrow-right"></i></a></p>
-</template>
-<template id="tpl-role-youth" data-title="Youth Leader" data-icon="fa-mug-hot">
-  <p class="pop-meta">Kingsway Methodist Church &middot; Sep 2024 &ndash; now &middot; Leadership</p>
-  <p>Teaching and planning the weekly activities for 16&ndash;20 teens a week. Emceed the Mid-Autumn Festival in 2026.</p>
-  <ul class="tags"><li>Teaching</li><li>Planning</li><li>Emceeing</li></ul>
-</template>
-<template id="tpl-role-tutor" data-title="Piano, Vocal &amp; Academic Tutor" data-icon="fa-mug-hot">
-  <p class="pop-meta">Dalkeith Road School of Music &middot; Aug 2024 &ndash; now &middot; Teaching</p>
-  <p>Teaching piano and vocals, plus maths, science and coding, to 16 students.</p>
-  <ul class="tags"><li>Piano</li><li>Vocals</li><li>Maths</li><li>Science</li><li>Coding</li></ul>
-</template>
-<template id="tpl-role-mcs" data-title="Events Coordinator" data-icon="fa-mug-hot">
-  <p class="pop-meta">Malaysia Cultural Society, UWA &middot; Jul 2024 &ndash; May 2026 &middot; Leadership</p>
-  <p>Led the team behind 3 cultural events with hundreds of attendees.</p>
-  <ul class="tags"><li>Leadership</li><li>Event planning</li><li>Teamwork</li></ul>
-</template>
-
-<script src="js/nav.js?v=89"></script>
-<script src="js/popups.js?v=89"></script>
-<script src="js/script.js?v=89"></script>
-<script src="js/home.js?v=89"></script>
-<script src="js/cafe.js?v=89"></script>
-<script src="js/transition.js?v=89"></script>
+<script src="js/nav.js?v=90"></script>
+<script src="js/popups.js?v=90"></script>
+<script src="js/script.js?v=90"></script>
+<script src="js/home.js?v=90"></script>
+<script src="js/cafe.js?v=90"></script>
+<script src="js/transition.js?v=90"></script>
 </body>
 </html>
