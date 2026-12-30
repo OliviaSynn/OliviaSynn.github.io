@@ -466,12 +466,6 @@ html.pour-music::after { background: url("../images/gifs/chicken-left.gif") cent
 .pour-screen.wash-drain { transform: translateY(calc(100% + 160px)); transition: transform 0.55s cubic-bezier(0.5, 0, 0.4, 1); }
 .pour-screen.wash .milk-wave { height: 96px; animation-duration: 4.5s; }
 .pour-screen.wash .milk-wave.back { height: 124px; animation-duration: 7s; }
-/* back out to the street: the same milk the other way up, pouring down from the top and pulling back up */
-.pour-screen.wash.from-top { top: 0; bottom: auto; transform: translateY(calc(-100% - 160px)); }
-.pour-screen.wash.from-top.wash-rise { transform: none; }
-.pour-screen.wash.from-top.wash-drain { transform: translateY(calc(-100% - 160px)); }
-.pour-screen.wash.from-top .milk-wave { top: 100%; bottom: auto; margin: -2px 0 0; scale: 1 -1; animation-direction: reverse; }
-.pour-screen.wash.from-top .milk-wave.back { animation-direction: normal; }
-/* a soft shadow under the front wave and a deeper back wave, so the waves still show over the cream café */
+/* a soft shadow on the front wave and a deeper back wave, so the waves still show over the cream café */
 .pour-screen.wash .milk-wave:not(.back) { filter: drop-shadow(0 -5px 7px rgba(90, 60, 20, 0.18)); clip-path: inset(-40px 0 0 0); }   /* clip: only the wavy edge casts it */
 .pour-screen.wash .milk-wave.back { fill: #e3cfac; opacity: 0.8; }

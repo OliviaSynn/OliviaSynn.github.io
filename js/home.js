@@ -3,8 +3,7 @@
 // Scroll down on the street and, once it has moved a little, the milk rises from the wave until it covers the
 // whole screen; under the milk the page jumps to the café, then the milk drains away and the counter and the
 // open room are there.
-// Scroll up past the counter and, once the street starts to show, the milk pours down from the top the
-// other way and takes you back out.
+// Scroll up past the counter and, once the street starts to show, the same wash takes you back out.
 // Room links do it from the street, and "#top" links (the brand, "Back to top") do it from the café.
 (function () {
     var html = document.documentElement;
@@ -49,8 +48,8 @@
         fromCafe = false;
         quietUntil = performance.now() + 300;
         var cover = document.createElement('div');
-        // into the café the milk rises from the bottom; back out to the street it pours down from the top
-        cover.className = 'pour-screen wash' + (toCafe ? '' : ' from-top');
+        // both ways the milk rises from the bottom
+        cover.className = 'pour-screen wash';
         cover.setAttribute('aria-hidden', 'true');
         cover.innerHTML = milk.innerHTML;           // the same two waves as the hero
         if (toCafe) {                               // start exactly where the hero's milk is, so it's that wave that swells up
