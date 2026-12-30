@@ -83,12 +83,12 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   -webkit-mask-image: linear-gradient(#000 25%, transparent); mask-image: linear-gradient(#000 25%, transparent);
 }
-/* the board's paper is at 40.4% / 53.5% of the painting, 35.2% wide and 34.5% tall; the words sit inside its
+/* the board's paper is at 39.65% / 51.2% of the painting, 37% wide and 35.2% tall; the words sit inside its
    ruled line, clear of the leaf (top right) and the coffee ring (bottom left). Multiply lets the paper's grain
    show through the ink, so the words look printed on it. */
 .menu-board {
   z-index: 2;   /* above the fade */
-  position: absolute; left: 40.4%; width: 35.2%; top: 53.5%; height: 34.5%;
+  position: absolute; left: 39.65%; width: 37.04%; top: 51.17%; height: 35.16%;
   display: grid; align-content: center; padding: 1.4cqw 4cqw 5cqw 4.4cqw;
   mix-blend-mode: multiply; color: #3f2a1c;
 }
@@ -101,8 +101,8 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 .pills .dot { width: 8px; height: 8px; border-radius: 50%; background: #e6f5d0; }
 
 /* tall enough that the café can always scroll right up under the bar, even for a short room
-   (the painting is about 60vw tall) */
-.cafe-body { display: flex; flex-direction: column; min-height: max(460px, calc(100vh - var(--head, 100px) - 60vw)); padding: 34px var(--side) 44px; }
+   (the painting is about 67vw tall) */
+.cafe-body { display: flex; flex-direction: column; min-height: max(460px, calc(100vh - var(--head, 100px) - 67vw)); padding: 34px var(--side) 44px; }
 .cafe-shelf { display: block; width: 100%; height: auto; }
 .view { flex: 1; display: flex; flex-direction: column; animation: viewIn 0.35s ease; }
 
@@ -332,8 +332,8 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 @media (max-width: 640px) {
   /* the painting is cropped in round the chick and the board, so the board is big enough to read */
   .cafe-banner { aspect-ratio: 1060 / 617; overflow: hidden; }
-  .cafe-banner > img { position: absolute; left: -16.98%; bottom: 0; width: 144.9%; max-width: none; height: auto; }   /* shows x 180-1240, y 300-917 of the 1536 x 917 painting */
-  .menu-board { left: 41.5%; width: 50.9%; top: 31%; height: 51.2%; padding: 1.5cqw 5cqw 4.5cqw 6cqw; }
+  .cafe-banner > img { position: absolute; left: -17.92%; top: -61.59%; width: 144.9%; max-width: none; height: auto; }   /* shows x 190-1250, y 380-997 of the 1536 x 1024 painting */
+  .menu-board { left: 39.53%; width: 53.68%; top: 23.34%; height: 58.35%; padding: 1.5cqw 5cqw 4.5cqw 6cqw; }
   .mb-kicker { font-size: 9.5px; letter-spacing: 0.16em; }
   .mb h2 { margin: 1px 0 3px; font-size: 18px; }
   .mb p:not(.mb-kicker) { font-size: 11.5px; line-height: 1.35; }
