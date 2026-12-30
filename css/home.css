@@ -48,7 +48,7 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
    The café frame
    ===================================================================== */
 /* the café runs the full width of the screen; the contents stay centred */
-.cafe { --side: max(24px, calc((100% - 1240px) / 2)); overflow-x: clip; }   /* clip: full-width pieces (the brick wall) never make a sideways scroll */
+.cafe { --side: max(24px, calc((100% - 1240px) / 2)); overflow-x: clip; }   /* clip: full-width pieces (the awards strip) never make a sideways scroll */
 .cafe-frame {
   position: relative;
   background:
@@ -198,39 +198,24 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 #experience .center { margin-top: 18px; }
 
 /* =====================================================================
-   Awards: award seals with brass plaques, hung on a whitewashed brick wall,
-   lit by two lamps (vintage café wall)
+   Awards: award seals with brass plaques, in one line on the cream that
+   drifts sideways by itself (js/home.js doubles the row so it loops)
    ===================================================================== */
-/* the wall runs the full width of the café and starts right under the counter */
-.brick-wall {
-  position: relative; margin: -34px calc(50% - 50vw) 0; padding: 150px 24px 70px; overflow: hidden;   /* full width of the screen */
-  background:
-    radial-gradient(ellipse 34% 48% at 16% 12%, rgba(255, 186, 96, 0.5), transparent 72%),
-    radial-gradient(ellipse 34% 48% at 84% 12%, rgba(255, 186, 96, 0.5), transparent 72%),
-    radial-gradient(ellipse 80% 75% at 50% 40%, transparent 50%, rgba(60, 32, 10, 0.38)),
-    linear-gradient(rgba(120, 70, 20, 0.1), rgba(80, 42, 12, 0.32)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='168'%3E%3Crect width='168' height='168' fill='%23d3c09f'/%3E%3Crect x='2' y='2' width='80' height='24' rx='2' fill='%23f3e9d8'/%3E%3Crect x='170' y='2' width='80' height='24' rx='2' fill='%23f3e9d8'/%3E%3Crect x='86' y='2' width='80' height='24' rx='2' fill='%23ebdfc8'/%3E%3Crect x='254' y='2' width='80' height='24' rx='2' fill='%23ebdfc8'/%3E%3Crect x='-40' y='30' width='80' height='24' rx='2' fill='%23e8d9bf'/%3E%3Crect x='128' y='30' width='80' height='24' rx='2' fill='%23e8d9bf'/%3E%3Crect x='44' y='30' width='80' height='24' rx='2' fill='%23e5d5ba'/%3E%3Crect x='212' y='30' width='80' height='24' rx='2' fill='%23e5d5ba'/%3E%3Crect x='128' y='30' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='296' y='30' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='2' y='58' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='170' y='58' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='86' y='58' width='80' height='24' rx='2' fill='%23f2e6d1'/%3E%3Crect x='254' y='58' width='80' height='24' rx='2' fill='%23f2e6d1'/%3E%3Crect x='-40' y='86' width='80' height='24' rx='2' fill='%23f0e2c9'/%3E%3Crect x='128' y='86' width='80' height='24' rx='2' fill='%23f0e2c9'/%3E%3Crect x='44' y='86' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='212' y='86' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='128' y='86' width='80' height='24' rx='2' fill='%23f3e9d8'/%3E%3Crect x='296' y='86' width='80' height='24' rx='2' fill='%23f3e9d8'/%3E%3Crect x='2' y='114' width='80' height='24' rx='2' fill='%23f0e2c9'/%3E%3Crect x='170' y='114' width='80' height='24' rx='2' fill='%23f0e2c9'/%3E%3Crect x='86' y='114' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='254' y='114' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='-40' y='142' width='80' height='24' rx='2' fill='%23f0e2c9'/%3E%3Crect x='128' y='142' width='80' height='24' rx='2' fill='%23f0e2c9'/%3E%3Crect x='44' y='142' width='80' height='24' rx='2' fill='%23ebdfc8'/%3E%3Crect x='212' y='142' width='80' height='24' rx='2' fill='%23ebdfc8'/%3E%3Crect x='128' y='142' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='296' y='142' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3C/svg%3E") center top / 168px 168px;
-  border-bottom: 22px solid #6f4526; box-shadow: inset 0 -6px 10px rgba(30, 15, 4, 0.35);
+/* the strip runs the full width of the screen and fades out at both sides */
+.seal-strip {
+  position: relative; margin: 0 calc(50% - 50vw); padding: 40px 0 34px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
 }
-/* pendant lamps: a cord, a woven shade, a warm bulb */
-.lamp { position: absolute; z-index: 1; top: 0; left: 16%; width: 104px; height: 128px; transform: translateX(-50%); pointer-events: none; }
-.lamp.right { left: 84%; }
-.lamp::before { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 62px; margin-left: -1px; background: #2b1d13; }
-.lamp::after {
-  content: ""; position: absolute; left: 0; right: 0; top: 58px; height: 58px;
-  clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
-  background:
-    linear-gradient(rgba(255, 220, 150, 0.15), rgba(90, 50, 15, 0.25)),
-    repeating-linear-gradient(90deg, #c98d45 0 3px, #9a6128 3px 5px),
-    #b57a3a;
-}
-.lamp { background: radial-gradient(circle at 50% 112px, #fff6dc 0 7px, rgba(255, 205, 120, 0.85) 9px, rgba(255, 190, 100, 0.25) 24px, transparent 38px); }
-
-/* the seals: hung in two rows, each with a brass plaque underneath */
+/* the seals: one line, each with a brass plaque underneath. Each one carries its own gap
+   on the right, so the doubled row is exactly twice as wide and the loop has no seam. */
 .badge-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.badges { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 44px; max-width: 1060px; margin: 0 auto; padding: 0; list-style: none; }
-.award { width: 206px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.seal-art { width: 184px; height: 184px; overflow: visible; font-family: var(--sans); filter: drop-shadow(0 12px 12px rgba(25, 12, 3, 0.42)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3)); transition: transform 0.3s; }
+.badges { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; }
+.badges.rolling { animation: sealRoll var(--roll, 50s) linear infinite; }
+.seal-strip:hover .badges, .seal-strip:focus-within .badges { animation-play-state: paused; }
+@keyframes sealRoll { to { transform: translateX(-50%); } }
+.award { flex: none; width: 206px; margin-right: 52px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.seal-art { width: 184px; height: 184px; overflow: visible; font-family: var(--sans); filter: drop-shadow(0 10px 12px rgba(70, 40, 10, 0.28)) drop-shadow(0 2px 2px rgba(60, 30, 5, 0.22)); transition: transform 0.3s; }
 .award:hover .seal-art { transform: translateY(-4px); }
 .b-arc { font-size: 11.5px; font-weight: 700; letter-spacing: 0.2em; }
 .b-arc.small { font-size: 9.5px; letter-spacing: 0.24em; }
@@ -248,7 +233,7 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 .b-stamp { font-size: 19px; font-weight: 700; letter-spacing: 0.18em; }
 /* the brass plaque */
 .plaque { position: relative; width: 100%; margin-top: 26px; padding: 9px 20px 10px; border-radius: 3px; color: #3a2408;
-  background: linear-gradient(#f2dc9c, #c99b46 55%, #e5c67c); box-shadow: 0 5px 10px rgba(25, 12, 3, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(90, 55, 10, 0.4); }
+  background: linear-gradient(#f2dc9c, #c99b46 55%, #e5c67c); box-shadow: 0 4px 9px rgba(70, 40, 10, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(90, 55, 10, 0.4); }
 .plaque::before, .plaque::after { content: ""; position: absolute; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff2c4, #8a5e14); }
 .plaque::before { left: 7px; }
 .plaque::after { right: 7px; }
@@ -326,7 +311,6 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
   .info-row { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 960px) {
-  .brick-wall { margin-top: -22px; }
   /* the board no longer fits on the painted easel: it moves under the painting */
   .menu-board { position: static; width: auto; margin: 14px var(--side) 0; padding: 16px 20px; }
   .cafe-body { padding-top: 22px; }
@@ -340,14 +324,9 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
   .site-foot { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
-  /* the wall: two seals to a row */
-  .brick-wall { margin-top: -20px; padding: 120px var(--side) 50px; }
-  .lamp { width: 80px; height: 104px; }
-  .lamp::before { height: 46px; }
-  .lamp::after { top: 44px; height: 46px; }
-  .lamp { background-position: 0 -14px; }
-  .badges { gap: 30px 12px; }
-  .award { width: calc(50% - 6px); }
+  /* the awards: smaller seals, same single line */
+  .seal-strip { padding: 26px 0 24px; }
+  .award { width: 164px; margin-right: 28px; }
   .seal-art { width: 136px; height: 136px; }
   .plaque { padding: 8px 14px 9px; }
   .plaque p { font-size: 11px; }
@@ -368,4 +347,9 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
   .site-foot { grid-template-columns: 1fr 1fr; }
   .foot-brand { grid-column: 1 / -1; }
   .foot-base { flex-direction: column; }
+}
+
+/* no drifting for people who turn motion off: the line scrolls by hand instead */
+@media (prefers-reduced-motion: reduce) {
+  .seal-strip { overflow-x: auto; -webkit-mask-image: none; mask-image: none; padding-left: var(--side); padding-right: var(--side); }
 }

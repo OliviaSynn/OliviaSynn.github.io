@@ -95,3 +95,25 @@
         if (washing && /^(ArrowDown|ArrowUp|PageDown|PageUp|Home|End| )$/.test(e.key)) e.preventDefault();
     });
 })();
+
+/* ---------- the awards drift sideways on their own: the row is copied once (hidden from
+   screen readers) and slides left by exactly one row, so it loops without a seam.
+   About 40px a second, whatever the screen size. Off for people who turn motion off. ---------- */
+(function () {
+    var row = document.querySelector('#awards .badges');
+    if (!row || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    Array.prototype.slice.call(row.children).forEach(function (li) {
+        var copy = li.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        row.appendChild(copy);
+    });
+    function pace() {
+        var w = row.scrollWidth / 2;
+        if (w) row.style.setProperty('--roll', (w / 40).toFixed(1) + 's');
+    }
+    row.classList.add('rolling');
+    pace();
+    window.addEventListener('resize', pace);
+    // the room starts hidden, so measure again the first time it opens
+    new MutationObserver(pace).observe(document.getElementById('awards'), { attributes: true, attributeFilter: ['hidden'] });
+})();

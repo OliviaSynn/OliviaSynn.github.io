@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=92">
-    <link rel="stylesheet" href="css/home.css?v=92">
+    <link rel="stylesheet" href="css/styles.css?v=93">
+    <link rel="stylesheet" href="css/home.css?v=93">
 </head>
 <body>
 
@@ -64,7 +64,7 @@
 
       <!-- the painted counter; the menu board sits over the blank easel in the painting -->
       <div class="cafe-banner">
-        <img src="images/cafe/counter-banner.webp?v=92" alt="" width="2800" height="533">
+        <img src="images/cafe/counter-banner.webp?v=93" alt="" width="2800" height="533">
         <div class="menu-board">
           <div class="mb" data-for="about">
             <p class="mb-kicker">Meet the chef</p>
@@ -363,11 +363,12 @@
           <p class="center"><a class="btn" href="pages/kitchen.html#drinks">See every drink in the kitchen <i class="fas fa-arrow-right"></i></a></p>
         </section>
 
-        <!-- ===== Awards: award seals hung on a brick wall under two lamps, each with a brass plaque.
+        <!-- ===== Awards: award seals in one line that drifts sideways on its own (js/home.js copies
+             the row once so it loops without a gap; it stops while the mouse is over it).
              The seals are drawn in SVG (the shared colours and curved-text paths are in .badge-defs);
-             the plaque under each is the plain-English version. ===== -->
+             the brass plaque under each is the plain-English version. ===== -->
         <section class="view" id="awards" hidden>
-          <div class="brick-wall">
+          <div class="seal-strip">
             <svg class="badge-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
   <linearGradient id="b-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9a6"/><stop offset=".32" stop-color="#d9aa45"/><stop offset=".58" stop-color="#a8741c"/><stop offset=".8" stop-color="#ebc86e"/><stop offset="1" stop-color="#8a5e14"/></linearGradient>
   <radialGradient id="b-face" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fbe7a2"/><stop offset=".55" stop-color="#d7a643"/><stop offset="1" stop-color="#9a6a18"/></radialGradient>
@@ -379,7 +380,6 @@
   <path id="arc-bot" d="M19 100 A81 81 0 0 0 181 100"/>
   <path id="arc-top-in" d="M46 100 A54 54 0 0 1 154 100"/>
 </defs></svg>
-            <span class="lamp" aria-hidden="true"></span><span class="lamp right" aria-hidden="true"></span>
             <ul class="badges">
               <li class="award"><svg class="seal-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="94" fill="url(#b-gold)"/><circle cx="100" cy="100" r="87" fill="url(#b-black)"/><circle cx="100" cy="100" r="62" fill="none" stroke="#d9aa45" stroke-width="1.2"/><text class="b-arc" fill="#e9c46a"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">CAPTURE THE FLAG</textPath></text><text x="36" y="104" class="b-star" fill="#d9aa45" text-anchor="middle">&#9733;</text><text x="164" y="104" class="b-star" fill="#d9aa45" text-anchor="middle">&#9733;</text><text x="100" y="99" class="b-big" fill="url(#b-gold)" text-anchor="middle">1ST</text><text x="100" y="116" class="b-small" fill="#f3e6c8" text-anchor="middle">PLACE</text><polygon points="12,134 36,134 36,158 12,158 20,146" fill="#9a6a18"/><polygon points="188,134 164,134 164,158 188,158 180,146" fill="#9a6a18"/><rect x="28" y="128" width="144" height="24" rx="2" fill="url(#b-gold)"/><text x="100" y="145" class="b-band" fill="#2b1a08" text-anchor="middle">2026</text></svg>
                 <div class="plaque"><h3>1st place</h3><p>Penetration Testing CTF, team of 5, 2026</p></div>
@@ -396,8 +396,8 @@
               <li class="award"><svg class="seal-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><polygon points="72,120 96,120 90,222 80,212 68,220" fill="url(#b-red)"/><polygon points="104,120 128,120 132,220 120,212 110,222" fill="url(#b-red)"/><polygon points="100.0,10.0 107.2,17.3 115.6,11.4 121.5,19.8 130.8,15.4 135.1,24.8 145.0,22.1 147.6,32.0 157.9,31.1 158.7,41.3 168.9,42.1 168.0,52.4 177.9,55.0 175.2,64.9 184.6,69.2 180.2,78.5 188.6,84.4 182.7,92.8 190.0,100.0 182.7,107.2 188.6,115.6 180.2,121.5 184.6,130.8 175.2,135.1 177.9,145.0 168.0,147.6 168.9,157.9 158.7,158.7 157.9,168.9 147.6,168.0 145.0,177.9 135.1,175.2 130.8,184.6 121.5,180.2 115.6,188.6 107.2,182.7 100.0,190.0 92.8,182.7 84.4,188.6 78.5,180.2 69.2,184.6 64.9,175.2 55.0,177.9 52.4,168.0 42.1,168.9 41.3,158.7 31.1,157.9 32.0,147.6 22.1,145.0 24.8,135.1 15.4,130.8 19.8,121.5 11.4,115.6 17.3,107.2 10.0,100.0 17.3,92.8 11.4,84.4 19.8,78.5 15.4,69.2 24.8,64.9 22.1,55.0 32.0,52.4 31.1,42.1 41.3,41.3 42.1,31.1 52.4,32.0 55.0,22.1 64.9,24.8 69.2,15.4 78.5,19.8 84.4,11.4 92.8,17.3" fill="url(#b-gold)"/><circle cx="100" cy="100" r="78" fill="url(#b-face)"/><circle cx="100" cy="100" r="66" fill="url(#b-cream)" stroke="#9a6a18" stroke-width="2"/><text class="b-arc small" fill="#7a5210"><textPath href="#arc-top-in" startOffset="50%" text-anchor="middle">SCHOLARSHIP</textPath></text><text x="100" y="106" class="b-money" fill="#3a2408" text-anchor="middle">$20,000</text><text x="100" y="124" class="b-small" fill="#3a2408" text-anchor="middle">WACE BURSARY</text><text x="100" y="142" class="b-tiny" fill="#7a5210" text-anchor="middle">2024</text></svg>
                 <div class="plaque"><h3>$20,000 WACE Bursary</h3><p>Int&#39;l Student Scholarship Awards, 2024</p></div>
               </li>
-              <li class="award"><svg class="seal-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="94" fill="url(#b-leather)"/><circle cx="100" cy="100" r="85" fill="none" stroke="#e9c46a" stroke-width="1.5" stroke-dasharray="5 3.5"/><circle cx="100" cy="100" r="62" fill="none" stroke="#e9c46a" stroke-width=".8" opacity=".7"/><text class="b-arc" fill="#f3dca0"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">CERTIFICATE</textPath></text><text class="b-arc" fill="#e9c46a"><textPath href="#arc-bot" startOffset="50%" text-anchor="middle">&#9733; &#9733; &#9733;</textPath></text><text x="100" y="84" class="b-note" fill="#f3dca0" text-anchor="middle">&#9835;</text><text x="100" y="120" class="b-script" fill="#f6e3b4" text-anchor="middle">Violin</text></svg>
-                <div class="plaque"><h3>Violin certificate</h3><p><mark class="todo">[grade / exam board, year]</mark></p></div>
+              <li class="award"><svg class="seal-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="94" fill="url(#b-leather)"/><circle cx="100" cy="100" r="85" fill="none" stroke="#e9c46a" stroke-width="1.5" stroke-dasharray="5 3.5"/><circle cx="100" cy="100" r="62" fill="none" stroke="#e9c46a" stroke-width=".8" opacity=".7"/><text class="b-arc" fill="#f3dca0"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">CERTIFICATE</textPath></text><text class="b-arc" fill="#e9c46a"><textPath href="#arc-bot" startOffset="50%" text-anchor="middle">ABRSM &#183; GRADE 5</textPath></text><text x="100" y="84" class="b-note" fill="#f3dca0" text-anchor="middle">&#9835;</text><text x="100" y="120" class="b-script" fill="#f6e3b4" text-anchor="middle">Violin</text></svg>
+                <div class="plaque"><h3>Violin, Grade 5</h3><p>ABRSM</p></div>
               </li>
               <li class="award"><svg class="seal-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="94" fill="url(#b-cream)"/><circle cx="100" cy="100" r="89" fill="none" stroke="#3b2a1f" stroke-width="3"/><circle cx="100" cy="100" r="62" fill="none" stroke="#3b2a1f" stroke-width="1.5"/><text class="b-arc tight" fill="#3b2a1f"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">WORKING WITH CHILDREN</textPath></text><text class="b-arc tight" fill="#3b2a1f"><textPath href="#arc-bot" startOffset="50%" text-anchor="middle">NATIONAL POLICE CHECK</textPath></text><path d="M84 94 l11 11 l21 -23" fill="none" stroke="#5d7a3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="132" class="b-stamp" fill="#3b2a1f" text-anchor="middle">CLEARED</text></svg>
                 <div class="plaque"><h3>All clear</h3><p>Working With Children Check and National Police Check</p></div>
@@ -493,11 +493,11 @@
   <p class="foot-base">&copy; 2026 Olivia's Coffeehouse<a href="#top">Back to top <i class="fas fa-arrow-up"></i></a></p>
 </footer>
 
-<script src="js/nav.js?v=92"></script>
-<script src="js/popups.js?v=92"></script>
-<script src="js/script.js?v=92"></script>
-<script src="js/home.js?v=92"></script>
-<script src="js/cafe.js?v=92"></script>
-<script src="js/transition.js?v=92"></script>
+<script src="js/nav.js?v=93"></script>
+<script src="js/popups.js?v=93"></script>
+<script src="js/script.js?v=93"></script>
+<script src="js/home.js?v=93"></script>
+<script src="js/cafe.js?v=93"></script>
+<script src="js/transition.js?v=93"></script>
 </body>
 </html>
