@@ -20,10 +20,10 @@
   background: #f4e9d6; color: var(--ink);
 }
 .home h2, .home h3, .home h4 { margin: 0; color: var(--ink); }
-.home [hidden] { display: none !important; }
+.home [hidden] { display: none; }
 
 /* a soft paper card, like the ones in the painting */
-.item, .jar, .star-card, .certs li, .info, .home .box, .bio-card, .note, .snap, .side-btn {
+.item, .jar, .info, .home .box, .bio-card, .note, .snap, .side-btn {
   border: 1px solid var(--edge); border-radius: 14px; background: var(--card);
   box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.35), 0 4px 12px rgba(90, 60, 20, 0.1);
 }
@@ -48,7 +48,7 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
    The café frame
    ===================================================================== */
 /* the café runs the full width of the screen; the contents stay centred */
-.cafe { --side: max(24px, calc((100% - 1240px) / 2)); }
+.cafe { --side: max(24px, calc((100% - 1240px) / 2)); overflow-x: clip; }   /* clip: full-width pieces (the brick wall) never make a sideways scroll */
 .cafe-frame {
   position: relative;
   background:
@@ -129,7 +129,7 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 .panes { min-width: 0; }
 .pane p { margin: 0 0 12px; line-height: 1.6; }
 .pane h3 { font: 700 20px var(--serif); margin: 18px 0 8px; }
-.pane-title { display: flex; align-items: center; gap: 10px; margin: 0 0 10px !important; font-size: 21px !important; }
+.pane-title { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 21px; }
 .pane-title span { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--sage); color: #fff; font: 700 14px var(--sans); }
 .home .box { margin: 0 0 22px; padding: 18px 22px; }
 .box p:last-child { margin: 0; }
@@ -200,18 +200,78 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 .modal-body .tags { margin: 0 0 12px; }
 
 /* =====================================================================
-   Awards
+   Awards: frames of different shapes on a whitewashed brick wall,
+   lit by two lamps (vintage café wall)
    ===================================================================== */
-.stars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.star-card { padding: 22px 24px; text-align: center; }
-.stars-row { margin: 0; color: #c98a1b; font-size: 20px; letter-spacing: 0.2em; }
-.star-card h3 { margin: 6px 0 4px; font: 700 20px var(--serif); }
-.star-card p:last-child { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
-.certs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
-.certs li { display: flex; gap: 10px; align-items: flex-start; padding: 14px; }
-.certs i { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #efe0c2; color: var(--rust); font-size: 13px; }
-.certs span { font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); }
-.certs b { display: block; font: 700 14px/1.3 var(--serif); color: var(--ink); }
+/* the wall runs the full width of the café and starts right under the counter */
+.brick-wall {
+  position: relative; margin: -34px calc(50% - 50vw) 0; padding: 150px 24px 70px; overflow: hidden;   /* full width of the screen */
+  background:
+    radial-gradient(ellipse 34% 48% at 16% 12%, rgba(255, 186, 96, 0.5), transparent 72%),
+    radial-gradient(ellipse 34% 48% at 84% 12%, rgba(255, 186, 96, 0.5), transparent 72%),
+    radial-gradient(ellipse 80% 75% at 50% 40%, transparent 50%, rgba(60, 32, 10, 0.38)),
+    linear-gradient(rgba(120, 70, 20, 0.1), rgba(80, 42, 12, 0.32)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='168'%3E%3Crect width='168' height='168' fill='%23d3c09f'/%3E%3Crect x='2' y='2' width='80' height='24' rx='2' fill='%23f3e9d8'/%3E%3Crect x='170' y='2' width='80' height='24' rx='2' fill='%23f3e9d8'/%3E%3Crect x='86' y='2' width='80' height='24' rx='2' fill='%23ebdfc8'/%3E%3Crect x='254' y='2' width='80' height='24' rx='2' fill='%23ebdfc8'/%3E%3Crect x='-40' y='30' width='80' height='24' rx='2' fill='%23e8d9bf'/%3E%3Crect x='128' y='30' width='80' height='24' rx='2' fill='%23e8d9bf'/%3E%3Crect x='44' y='30' width='80' height='24' rx='2' fill='%23e5d5ba'/%3E%3Crect x='212' y='30' width='80' height='24' rx='2' fill='%23e5d5ba'/%3E%3Crect x='128' y='30' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='296' y='30' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='2' y='58' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='170' y='58' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='86' y='58' width='80' height='24' rx='2' fill='%23f2e6d1'/%3E%3Crect x='254' y='58' width='80' height='24' rx='2' fill='%23f2e6d1'/%3E%3Crect x='-40' y='86' width='80' height='24' rx='2' fill='%23f0e2c9'/%3E%3Crect x='128' y='86' width='80' height='24' rx='2' fill='%23f0e2c9'/%3E%3Crect x='44' y='86' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='212' y='86' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='128' y='86' width='80' height='24' rx='2' fill='%23f3e9d8'/%3E%3Crect x='296' y='86' width='80' height='24' rx='2' fill='%23f3e9d8'/%3E%3Crect x='2' y='114' width='80' height='24' rx='2' fill='%23f0e2c9'/%3E%3Crect x='170' y='114' width='80' height='24' rx='2' fill='%23f0e2c9'/%3E%3Crect x='86' y='114' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='254' y='114' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='-40' y='142' width='80' height='24' rx='2' fill='%23f0e2c9'/%3E%3Crect x='128' y='142' width='80' height='24' rx='2' fill='%23f0e2c9'/%3E%3Crect x='44' y='142' width='80' height='24' rx='2' fill='%23ebdfc8'/%3E%3Crect x='212' y='142' width='80' height='24' rx='2' fill='%23ebdfc8'/%3E%3Crect x='128' y='142' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3Crect x='296' y='142' width='80' height='24' rx='2' fill='%23efe4d0'/%3E%3C/svg%3E") center top / 168px 168px;
+  border-bottom: 22px solid #6f4526; box-shadow: inset 0 -6px 10px rgba(30, 15, 4, 0.35);
+}
+/* pendant lamps: a cord, a woven shade, a warm bulb */
+.lamp { position: absolute; z-index: 1; top: 0; left: 16%; width: 104px; height: 128px; transform: translateX(-50%); pointer-events: none; }
+.lamp.right { left: 84%; }
+.lamp::before { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 62px; margin-left: -1px; background: #2b1d13; }
+.lamp::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 58px; height: 58px;
+  clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(rgba(255, 220, 150, 0.15), rgba(90, 50, 15, 0.25)),
+    repeating-linear-gradient(90deg, #c98d45 0 3px, #9a6128 3px 5px),
+    #b57a3a;
+}
+.lamp { background: radial-gradient(circle at 50% 112px, #fff6dc 0 7px, rgba(255, 205, 120, 0.85) 9px, rgba(255, 190, 100, 0.25) 24px, transparent 38px); }
+
+.frames { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 36px 30px; max-width: 1120px; margin: 0 auto; }
+.frame { max-width: 100%; margin: 0; padding: 10px; border-radius: 2px; background: linear-gradient(145deg, #2a201a, #120d0a); box-shadow: 0 18px 26px rgba(25, 12, 3, 0.5), 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.frame.wood { background: linear-gradient(145deg, #6d4426, #3c2414); }
+.mat {
+  height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding: 22px 20px; text-align: center; color: #2b1d14;
+  background: radial-gradient(ellipse at 50% 0%, #f7e7c4, #ecd3a4 75%);
+  box-shadow: inset 0 0 22px rgba(120, 75, 25, 0.28), inset 0 0 0 1px rgba(90, 55, 20, 0.15);
+}
+.frame h3, .frame p { margin: 0; }
+.f-tall { width: 230px; height: 320px; }
+.f-big { width: 300px; height: 400px; }
+.f-wide { width: 360px; height: 260px; }
+.f-narrow { width: 150px; height: 370px; }
+.f-cert { width: 380px; height: 260px; }
+.f-square { width: 236px; height: 236px; }
+.f-checks { width: 236px; height: 310px; }
+
+.f-note { max-width: 24em; font-size: 13px; line-height: 1.45; color: #5d4433; }
+.f-stars { color: #b07a1a; font-size: 18px; letter-spacing: 0.15em; }
+.frame .f-first { font: 800 84px/0.9 var(--serif); }
+.frame .f-first sup { font-size: 0.4em; vertical-align: 1.1em; }
+.frame .f-first span { display: block; margin-top: 8px; font: 700 17px var(--sans); letter-spacing: 0.34em; text-transform: uppercase; }
+.frame .f-script { font: 700 46px/1 'Caveat', cursive; color: #6b4529; }
+.frame .f-gold { font: 800 70px/0.95 var(--serif); letter-spacing: 0.04em; text-transform: uppercase; color: #8a5a14; }
+.frame .f-gold span { display: block; margin-top: 6px; font: 700 14px var(--sans); letter-spacing: 0.34em; color: #2b1d14; }
+.medals { display: flex; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.medals li { width: 74px; font-size: 11px; line-height: 1.3; color: #5d4433; }
+.medals b { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe9a6, #d9a53a 55%, #a87418); box-shadow: 0 3px 6px rgba(80, 50, 10, 0.35), inset 0 0 0 3px rgba(255, 240, 200, 0.45); font: 700 13px var(--sans); color: #4a2f0a; }
+.frame .f-list { align-self: flex-start; text-align: left; font: 700 40px/1.02 var(--sans); letter-spacing: -0.01em; text-transform: uppercase; }
+.frame .f-list.small { align-self: center; text-align: center; font-size: 34px; }
+.f-wide .f-note { align-self: flex-start; text-align: left; }
+.frame .f-vertical { font: 800 46px/1 var(--serif); }
+.f-narrow .f-note { font-size: 12px; }
+.f-caps { font-size: 12px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #6b4529; }
+.f-cert .mat { position: relative; outline: 1.5px solid rgba(110, 70, 30, 0.45); outline-offset: -10px; }
+.frame .f-amount { font: 800 54px/1 var(--serif); }
+.frame .f-amount span { display: block; margin-top: 4px; font: italic 600 22px var(--serif); }
+.seal { position: absolute; right: 18px; top: 18px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c4483a, #8e2a20); color: #f7d9a8; font-size: 15px; box-shadow: 0 2px 4px rgba(60, 20, 10, 0.35), inset 0 0 0 3px rgba(255, 200, 170, 0.3); }
+.f-icon { width: 60px; height: 60px; display: grid; place-items: center; border: 2px solid #6b4529; border-radius: 50%; color: #6b4529; font-size: 24px; }
+.f-ticks { display: grid; gap: 12px; margin: 6px 0 0; padding: 0; list-style: none; text-align: left; }
+.f-ticks li { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.35; color: #5d4433; }
+.f-ticks i { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #2b1d14; color: #f3dfb4; font-size: 11px; }
+.f-ticks b { display: block; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #2b1d14; }
 
 /* =====================================================================
    Community: notes and photos pinned up, the painted table underneath
@@ -281,10 +341,10 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 @media (max-width: 1180px) {
   .menu-row, .menu-row.six { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; }
   .about-grid { grid-template-columns: 168px minmax(0, 1fr) 220px; gap: 22px; }
-  .certs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .info-row { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 960px) {
+  .brick-wall { margin-top: -22px; }
   /* the board no longer fits on the painted easel: it moves under the painting */
   .menu-board { position: static; width: auto; margin: 14px var(--side) 0; padding: 16px 20px; }
   .cafe-body { padding-top: 22px; }
@@ -298,6 +358,28 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
   .site-foot { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
+  /* the wall: frames two to a row, the big ones across */
+  .brick-wall { margin-top: -20px; padding: 120px var(--side) 50px; }
+  .lamp { width: 80px; height: 104px; }
+  .lamp::before { height: 46px; }
+  .lamp::after { top: 44px; height: 46px; }
+  .lamp { background-position: 0 -14px; }
+  .frames { gap: 18px 12px; }
+  .frame { width: calc(50% - 6px); height: auto; min-height: 230px; padding: 7px; }
+  .f-big, .f-wide, .f-cert { width: 100%; min-height: 0; }
+  /* pair the small frames up: 1st place + ATCL, the big ones, then violin + all clear */
+  .f-tall, .f-narrow { order: 1; }
+  .f-big { order: 2; }
+  .f-wide { order: 3; }
+  .f-square, .f-checks { order: 4; }
+  .f-cert { order: 5; }
+  .mat { padding: 18px 12px; }
+  .frame .f-first { font-size: 64px; }
+  .frame .f-gold { font-size: 56px; }
+  .frame .f-list { font-size: 32px; }
+  .frame .f-list.small { font-size: 28px; }
+  .frame .f-vertical { font-size: 40px; }
+  .frame .f-amount { font-size: 44px; }
   .cafe { --side: 12px; }
   .cafe-body { padding: 20px var(--side) 30px; }
   /* all six About tabs on show: three to a row */
@@ -310,8 +392,7 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
   .item { padding: 12px; }
   .item-pic { height: 110px; }
   .glass { width: 62px; height: 100px; }
-  .pantry, .stars, .info-row { grid-template-columns: 1fr; }
-  .certs { grid-template-columns: 1fr 1fr; }
+  .pantry, .info-row { grid-template-columns: 1fr; }
   .board { grid-template-columns: 1fr; grid-template-areas: "a" "b" "c" "d" "f" "e" "g"; gap: 30px; }
   .table-slot { aspect-ratio: 16 / 7; }
   .site-foot { grid-template-columns: 1fr 1fr; }
