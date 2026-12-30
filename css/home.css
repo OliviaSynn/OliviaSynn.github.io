@@ -57,7 +57,7 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
     var(--paper);
 }
 
-/* the painted counter, with the menu board covering the blank easel in the painting */
+/* the painted counter: the chick barista, and the wording printed onto the blank notice board */
 .cafe-banner { position: relative; container-type: inline-size; }   /* sizes on the board follow the painting's width */
 
 /* the room strip: once the painted counter has scrolled away it slides down from under the bar,
@@ -83,24 +83,26 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   -webkit-mask-image: linear-gradient(#000 25%, transparent); mask-image: linear-gradient(#000 25%, transparent);
 }
+/* the board's paper is at 40.4% / 53.5% of the painting, 35.2% wide and 34.5% tall; the words sit inside its
+   ruled line, clear of the leaf (top right) and the coffee ring (bottom left). Multiply lets the paper's grain
+   show through the ink, so the words look printed on it. */
 .menu-board {
   z-index: 2;   /* above the fade */
-  position: absolute; left: 39.6%; width: 38.9%; top: 5%; bottom: 3%;
-  display: grid; align-content: center; padding: 1cqw 2.2cqw;
-  border: 7px solid var(--wood); border-radius: 6px; background: #fcf5e6;
-  box-shadow: 0 8px 16px rgba(60, 30, 10, 0.3), inset 0 0 0 1px rgba(160, 120, 70, 0.3);
+  position: absolute; left: 40.4%; width: 35.2%; top: 53.5%; height: 34.5%;
+  display: grid; align-content: center; padding: 1.4cqw 4cqw 5cqw 4.4cqw;
+  mix-blend-mode: multiply; color: #3f2a1c;
 }
 .mb-kicker { margin: 0; font-size: clamp(11px, 0.85cqw, 16px); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bg); transition: color 0.4s; }
-.mb h2 { margin: 0.3cqw 0 0.5cqw; font: 800 clamp(22px, 2.5cqw, 50px)/1.1 var(--serif); }
-.mb p:not(.mb-kicker) { margin: 0; font-size: clamp(14px, 1.05cqw, 20px); line-height: 1.5; color: var(--ink-soft); }
+.mb h2 { margin: 0.3cqw 0 0.5cqw; font: 800 clamp(20px, 2.5cqw, 50px)/1.1 var(--serif); color: #3f2a1c; }
+.mb p:not(.mb-kicker) { margin: 0; font-size: clamp(13px, 1.05cqw, 20px); line-height: 1.5; color: #6a5140; }
 .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
 .pills li { display: inline-flex; align-items: center; gap: 7px; padding: 0.35em 1em; border-radius: 999px; background: #e6d6b9; font-weight: 700; font-size: clamp(12px, 0.9cqw, 17px); }
 .pills li.on { background: var(--bg); color: #fff; transition: background 0.4s; }
 .pills .dot { width: 8px; height: 8px; border-radius: 50%; background: #e6f5d0; }
 
 /* tall enough that the café can always scroll right up under the bar, even for a short room
-   (the painting is 19vw tall and the shelf about 4vw) */
-.cafe-body { display: flex; flex-direction: column; min-height: max(460px, calc(100vh - var(--head, 100px) - 23vw)); padding: 34px var(--side) 44px; }
+   (the painting is about 60vw tall) */
+.cafe-body { display: flex; flex-direction: column; min-height: max(460px, calc(100vh - var(--head, 100px) - 60vw)); padding: 34px var(--side) 44px; }
 .cafe-shelf { display: block; width: 100%; height: auto; }
 .view { flex: 1; display: flex; flex-direction: column; animation: viewIn 0.35s ease; }
 
@@ -311,9 +313,13 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
   .info-row { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 960px) {
-  /* the board no longer fits on the painted easel: it moves under the painting */
-  .menu-board { position: static; width: auto; margin: 14px var(--side) 0; padding: 16px 20px; }
   .cafe-body { padding-top: 22px; }
+  /* smaller print so the words stay on the board's paper */
+  .mb-kicker { font-size: 10px; }
+  .mb h2 { font-size: 21px; }
+  .mb p:not(.mb-kicker) { font-size: 12.5px; line-height: 1.4; }
+  .pills { gap: 5px; margin-top: 6px; }
+  .pills li { font-size: 11px; padding: 0.3em 0.8em; }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
   .about-main, .panel-side { min-width: 0; }
   .arch { order: -1; width: min(220px, 64%); margin: 0 auto; }
@@ -324,6 +330,17 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
   .site-foot { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
+  /* the painting is cropped in round the chick and the board, so the board is big enough to read */
+  .cafe-banner { aspect-ratio: 1060 / 617; overflow: hidden; }
+  .cafe-banner > img { position: absolute; left: -16.98%; bottom: 0; width: 144.9%; max-width: none; height: auto; }   /* shows x 180-1240, y 300-917 of the 1536 x 917 painting */
+  .menu-board { left: 41.5%; width: 50.9%; top: 31%; height: 51.2%; padding: 1.5cqw 5cqw 4.5cqw 6cqw; }
+  .mb-kicker { font-size: 9.5px; letter-spacing: 0.16em; }
+  .mb h2 { margin: 1px 0 3px; font-size: 18px; }
+  .mb p:not(.mb-kicker) { font-size: 11.5px; line-height: 1.35; }
+  .pills { gap: 4px; margin-top: 5px; }
+  .pills li { padding: 0.25em 0.7em; font-size: 10px; gap: 5px; }
+  .pills .dot { width: 6px; height: 6px; }
+  .pills li:nth-child(2) { display: none; }   /* "Perth, from July 2027" is in the hero line just above */
   /* the awards: smaller seals, same single line */
   .seal-strip { padding: 26px 0 24px; }
   .award { width: 164px; margin-right: 28px; }
