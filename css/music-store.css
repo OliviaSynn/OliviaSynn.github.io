@@ -1,18 +1,19 @@
 /* ===================== Live at the Coffeehouse: the music corner, tap anything ===================== */
 .shop { padding: 0; background: #1a120b; }
 .sh-scene {
-  position: relative; aspect-ratio: 16 / 9; overflow: hidden; color: #fff8ec;
-  background: url("../images/cafe/music-corner.webp") center / cover no-repeat, #2a1a0e;
+  position: relative; aspect-ratio: 1248 / 750; overflow: hidden; color: #fff8ec; container-type: inline-size;   /* the painting's own shape, so the tap spots line up */
+  background: url("../images/cafe/music-room.webp") center / cover no-repeat, #2a1a0e;
 }
 .sh-scene::before {  /* soft shade at the top so the heading reads */
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(rgba(20, 10, 2, 0.62), transparent 22%);
+  background: linear-gradient(rgba(20, 10, 2, 0.4), transparent 20%);
 }
-.sh-back { position: absolute; z-index: 3; left: 24px; top: 18px; color: #fff8ec; text-decoration: none; font-weight: 700; font-size: 14px; }
+/* the heading and back link sit exactly where the painting has room for them (sizes in cqw = % of the painting's width) */
+.sh-back { position: absolute; z-index: 3; left: 2.9cqw; top: calc(1.7cqw - 9px); color: #fff8ec; text-decoration: none; font-weight: 700; font-size: 14px; }
 .sh-back:hover { color: #ffd58a; }
-.sh-head { position: absolute; z-index: 2; left: 0; right: 0; top: 2.2%; text-align: center; pointer-events: none; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7); }
-.sh-head h1 { margin: 0; font: 800 clamp(28px, 3.4vw, 52px)/1.05 var(--serif); color: #fff3da; text-shadow: 0 0 18px rgba(255, 180, 80, 0.55), 0 2px 14px rgba(0, 0, 0, 0.7); }
-.sh-head p { margin: 4px 0 0; font-size: clamp(13px, 1.1vw, 16px); color: #f3e2c0; }
+.sh-head { position: absolute; z-index: 2; left: 8%; right: 0; top: 0.9cqw; text-align: center; pointer-events: none; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7); }
+.sh-head h1 { margin: 0; font: 800 3.5cqw/1.05 var(--serif); color: #fff3da; text-shadow: 0 0 18px rgba(255, 180, 80, 0.55), 0 2px 14px rgba(0, 0, 0, 0.7); }
+.sh-head p { margin: 0.25cqw 0 0; font-size: 1.1cqw; color: #f3e2c0; }
 
 /* clickable objects in the painting: a soft glow on hover, a small pulsing dot so people know to tap */
 .sh-hot { position: absolute; z-index: 2; padding: 0; border: 0; border-radius: 14px; background: transparent; cursor: pointer; transition: background 0.3s, box-shadow 0.3s; }
@@ -100,11 +101,14 @@
 
 /* phones: the painting sits on top with big buttons under it */
 @media (max-width: 800px) {
-  .sh-scene { aspect-ratio: 4 / 3; background-position: 42% center; }
+  /* phones: the heading gets its own dark band, the whole painting shows under it */
+  .sh-scene { aspect-ratio: auto; height: calc(84px + 60.1vw); background: url("../images/cafe/music-room.webp") center bottom / 100% auto no-repeat, #1a120b; }
+  .sh-scene::before { display: none; }
   .sh-hot { display: none; }
   .sh-head p { display: none; }
-  .sh-head { top: 44px; }
-  .sh-back { top: 12px; left: 16px; }
+  .sh-head { left: 0; top: 36px; }
+  .sh-head h1 { font-size: 27px; }
+  .sh-back { top: 10px; left: 16px; }
   .sh-list { display: grid; gap: 10px; padding: 18px 18px 30px; background: #1a120b; }
   .sh-list button { padding: 16px; border: 1px solid #ffd58a; border-radius: 12px; background: rgba(255, 213, 138, 0.08); color: #ffd58a; font: 700 17px var(--serif); cursor: pointer; }
   .sh-overlay { padding: 10px; }
