@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=91">
-    <link rel="stylesheet" href="css/home.css?v=91">
+    <link rel="stylesheet" href="css/styles.css?v=92">
+    <link rel="stylesheet" href="css/home.css?v=92">
 </head>
 <body>
 
@@ -64,7 +64,7 @@
 
       <!-- the painted counter; the menu board sits over the blank easel in the painting -->
       <div class="cafe-banner">
-        <img src="images/cafe/counter-banner.webp?v=91" alt="" width="2800" height="533">
+        <img src="images/cafe/counter-banner.webp?v=92" alt="" width="2800" height="533">
         <div class="menu-board">
           <div class="mb" data-for="about">
             <p class="mb-kicker">Meet the chef</p>
@@ -363,75 +363,46 @@
           <p class="center"><a class="btn" href="pages/kitchen.html#drinks">See every drink in the kitchen <i class="fas fa-arrow-right"></i></a></p>
         </section>
 
-        <!-- ===== Awards: framed on a brick wall under two lamps. Each frame is its own shape;
-             the order here is the order on the wall (left to right, then the next row). ===== -->
+        <!-- ===== Awards: award seals hung on a brick wall under two lamps, each with a brass plaque.
+             The seals are drawn in SVG (the shared colours and curved-text paths are in .badge-defs);
+             the plaque under each is the plain-English version. ===== -->
         <section class="view" id="awards" hidden>
           <div class="brick-wall">
+            <svg class="badge-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="b-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9a6"/><stop offset=".32" stop-color="#d9aa45"/><stop offset=".58" stop-color="#a8741c"/><stop offset=".8" stop-color="#ebc86e"/><stop offset="1" stop-color="#8a5e14"/></linearGradient>
+  <radialGradient id="b-face" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fbe7a2"/><stop offset=".55" stop-color="#d7a643"/><stop offset="1" stop-color="#9a6a18"/></radialGradient>
+  <radialGradient id="b-black" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#3b322b"/><stop offset="1" stop-color="#110d0a"/></radialGradient>
+  <radialGradient id="b-leather" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#83583a"/><stop offset="1" stop-color="#3f2515"/></radialGradient>
+  <radialGradient id="b-cream" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fdf6e6"/><stop offset="1" stop-color="#e6d1a6"/></radialGradient>
+  <linearGradient id="b-red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d2118"/><stop offset=".5" stop-color="#b9443a"/><stop offset="1" stop-color="#7d2118"/></linearGradient>
+  <path id="arc-top" d="M29 100 A71 71 0 0 1 171 100"/>
+  <path id="arc-bot" d="M19 100 A81 81 0 0 0 181 100"/>
+  <path id="arc-top-in" d="M46 100 A54 54 0 0 1 154 100"/>
+</defs></svg>
             <span class="lamp" aria-hidden="true"></span><span class="lamp right" aria-hidden="true"></span>
-            <div class="frames">
-
-              <article class="frame f-tall">
-                <div class="mat">
-                  <p class="f-stars" aria-hidden="true">&#9733; &#9733; &#9733;</p>
-                  <h3 class="f-first">1<sup>st</sup> <span>place</span></h3>
-                  <p class="f-note">Penetration Testing unit, capture-the-flag challenge. Team of 5, 2026.</p>
-                </div>
-              </article>
-
-              <article class="frame f-big wood">
-                <div class="mat">
-                  <p class="f-script">Triple</p>
-                  <h3 class="f-gold">Gold <span>choir</span></h3>
-                  <ul class="medals">
-                    <li><b>2020</b>World Virtual Choir Festival</li>
-                    <li><b>2021</b>Busan</li>
-                    <li><b>2022</b>Bali</li>
-                  </ul>
-                </div>
-              </article>
-
-              <article class="frame f-wide">
-                <div class="mat">
-                  <h3 class="f-list">Built.<br>Tested.<br>Approved.</h3>
-                  <p class="f-note">HiRo platform, accepted by the client, with a school pilot planned. 2026.</p>
-                </div>
-              </article>
-
-              <article class="frame f-narrow">
-                <div class="mat">
-                  <h3 class="f-vertical" aria-label="ATCL">A<br>T<br>C<br>L</h3>
-                  <p class="f-note">Diploma, Music Performance (Piano), Level&nbsp;4</p>
-                </div>
-              </article>
-
-              <article class="frame f-cert wood">
-                <div class="mat">
-                  <p class="f-caps">Scholarship</p>
-                  <h3 class="f-amount">$20,000 <span>WACE Bursary</span></h3>
-                  <p class="f-note">International Student Scholarship Awards, 2024</p>
-                  <span class="seal" aria-hidden="true"><i class="fas fa-star"></i></span>
-                </div>
-              </article>
-
-              <article class="frame f-square">
-                <div class="mat">
-                  <i class="fas fa-music f-icon" aria-hidden="true"></i>
-                  <h3 class="f-script">Violin</h3>
-                  <p class="f-note">Certificate <mark class="todo">[grade / exam board, year]</mark></p>
-                </div>
-              </article>
-
-              <article class="frame f-checks">
-                <div class="mat">
-                  <h3 class="f-list small">All<br>clear.</h3>
-                  <ul class="f-ticks">
-                    <li><i class="fas fa-check" aria-hidden="true"></i><span>Working With Children Check<b>Cleared</b></span></li>
-                    <li><i class="fas fa-check" aria-hidden="true"></i><span>National Police Check<b>Cleared</b></span></li>
-                  </ul>
-                </div>
-              </article>
-
-            </div>
+            <ul class="badges">
+              <li class="award"><svg class="seal-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="94" fill="url(#b-gold)"/><circle cx="100" cy="100" r="87" fill="url(#b-black)"/><circle cx="100" cy="100" r="62" fill="none" stroke="#d9aa45" stroke-width="1.2"/><text class="b-arc" fill="#e9c46a"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">CAPTURE THE FLAG</textPath></text><text x="36" y="104" class="b-star" fill="#d9aa45" text-anchor="middle">&#9733;</text><text x="164" y="104" class="b-star" fill="#d9aa45" text-anchor="middle">&#9733;</text><text x="100" y="99" class="b-big" fill="url(#b-gold)" text-anchor="middle">1ST</text><text x="100" y="116" class="b-small" fill="#f3e6c8" text-anchor="middle">PLACE</text><polygon points="12,134 36,134 36,158 12,158 20,146" fill="#9a6a18"/><polygon points="188,134 164,134 164,158 188,158 180,146" fill="#9a6a18"/><rect x="28" y="128" width="144" height="24" rx="2" fill="url(#b-gold)"/><text x="100" y="145" class="b-band" fill="#2b1a08" text-anchor="middle">2026</text></svg>
+                <div class="plaque"><h3>1st place</h3><p>Penetration Testing CTF, team of 5, 2026</p></div>
+              </li>
+              <li class="award"><svg class="seal-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><polygon points="100.0,3.0 107.1,10.3 115.2,4.2 121.0,12.5 130.0,7.7 134.4,16.9 144.0,13.6 147.0,23.3 157.0,21.5 158.5,31.6 168.6,31.4 168.4,41.5 178.5,43.0 176.7,53.0 186.4,56.0 183.1,65.6 192.3,70.0 187.5,79.0 195.8,84.8 189.7,92.9 197.0,100.0 189.7,107.1 195.8,115.2 187.5,121.0 192.3,130.0 183.1,134.4 186.4,144.0 176.7,147.0 178.5,157.0 168.4,158.5 168.6,168.6 158.5,168.4 157.0,178.5 147.0,176.7 144.0,186.4 134.4,183.1 130.0,192.3 121.0,187.5 115.2,195.8 107.1,189.7 100.0,197.0 92.9,189.7 84.8,195.8 79.0,187.5 70.0,192.3 65.6,183.1 56.0,186.4 53.0,176.7 43.0,178.5 41.5,168.4 31.4,168.6 31.6,158.5 21.5,157.0 23.3,147.0 13.6,144.0 16.9,134.4 7.7,130.0 12.5,121.0 4.2,115.2 10.3,107.1 3.0,100.0 10.3,92.9 4.2,84.8 12.5,79.0 7.7,70.0 16.9,65.6 13.6,56.0 23.3,53.0 21.5,43.0 31.6,41.5 31.4,31.4 41.5,31.6 43.0,21.5 53.0,23.3 56.0,13.6 65.6,16.9 70.0,7.7 79.0,12.5 84.8,4.2 92.9,10.3" fill="url(#b-gold)"/><circle cx="100" cy="100" r="86" fill="url(#b-face)" stroke="#8a5e14" stroke-width="1.5"/><circle cx="100" cy="100" r="60" fill="none" stroke="#8a5e14" stroke-width="1" opacity=".7"/><text class="b-arc" fill="#5a3a0c"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">WORLD &#183; BUSAN &#183; BALI</textPath></text><g fill="#7a5210" opacity=".85"><ellipse cx="88.1" cy="167.5" rx="6" ry="2.4" transform="rotate(155 88.1 167.5)"/><ellipse cx="86.5" cy="176.3" rx="6" ry="2.4" transform="rotate(225 86.5 176.3)"/><ellipse cx="77.7" cy="164.8" rx="6" ry="2.4" transform="rotate(164 77.7 164.8)"/><ellipse cx="74.8" cy="173.3" rx="6" ry="2.4" transform="rotate(234 74.8 173.3)"/><ellipse cx="67.8" cy="160.5" rx="6" ry="2.4" transform="rotate(173 67.8 160.5)"/><ellipse cx="63.6" cy="168.4" rx="6" ry="2.4" transform="rotate(243 63.6 168.4)"/><ellipse cx="58.8" cy="154.7" rx="6" ry="2.4" transform="rotate(182 58.8 154.7)"/><ellipse cx="53.4" cy="161.9" rx="6" ry="2.4" transform="rotate(252 53.4 161.9)"/><ellipse cx="50.7" cy="147.6" rx="6" ry="2.4" transform="rotate(191 50.7 147.6)"/><ellipse cx="44.3" cy="153.8" rx="6" ry="2.4" transform="rotate(261 44.3 153.8)"/><ellipse cx="43.9" cy="139.3" rx="6" ry="2.4" transform="rotate(200 43.9 139.3)"/><ellipse cx="36.5" cy="144.5" rx="6" ry="2.4" transform="rotate(270 36.5 144.5)"/><ellipse cx="38.4" cy="130.0" rx="6" ry="2.4" transform="rotate(209 38.4 130.0)"/><ellipse cx="30.3" cy="134.0" rx="6" ry="2.4" transform="rotate(279 30.3 134.0)"/><ellipse cx="34.5" cy="120.0" rx="6" ry="2.4" transform="rotate(218 34.5 120.0)"/><ellipse cx="25.9" cy="122.7" rx="6" ry="2.4" transform="rotate(288 25.9 122.7)"/><ellipse cx="111.9" cy="167.5" rx="6" ry="2.4" transform="rotate(205 111.9 167.5)"/><ellipse cx="113.5" cy="176.3" rx="6" ry="2.4" transform="rotate(135 113.5 176.3)"/><ellipse cx="122.3" cy="164.8" rx="6" ry="2.4" transform="rotate(196 122.3 164.8)"/><ellipse cx="125.2" cy="173.3" rx="6" ry="2.4" transform="rotate(126 125.2 173.3)"/><ellipse cx="132.2" cy="160.5" rx="6" ry="2.4" transform="rotate(187 132.2 160.5)"/><ellipse cx="136.4" cy="168.4" rx="6" ry="2.4" transform="rotate(117 136.4 168.4)"/><ellipse cx="141.2" cy="154.7" rx="6" ry="2.4" transform="rotate(178 141.2 154.7)"/><ellipse cx="146.6" cy="161.9" rx="6" ry="2.4" transform="rotate(108 146.6 161.9)"/><ellipse cx="149.3" cy="147.6" rx="6" ry="2.4" transform="rotate(169 149.3 147.6)"/><ellipse cx="155.7" cy="153.8" rx="6" ry="2.4" transform="rotate(99 155.7 153.8)"/><ellipse cx="156.1" cy="139.3" rx="6" ry="2.4" transform="rotate(160 156.1 139.3)"/><ellipse cx="163.5" cy="144.5" rx="6" ry="2.4" transform="rotate(90 163.5 144.5)"/><ellipse cx="161.6" cy="130.0" rx="6" ry="2.4" transform="rotate(151 161.6 130.0)"/><ellipse cx="169.7" cy="134.0" rx="6" ry="2.4" transform="rotate(81 169.7 134.0)"/><ellipse cx="165.5" cy="120.0" rx="6" ry="2.4" transform="rotate(142 165.5 120.0)"/><ellipse cx="174.1" cy="122.7" rx="6" ry="2.4" transform="rotate(72 174.1 122.7)"/></g><text x="100" y="84" class="b-small" fill="#5a3a0c" text-anchor="middle">TRIPLE</text><text x="100" y="114" class="b-big" fill="#4a2f0a" text-anchor="middle">GOLD</text><text x="100" y="130" class="b-small" fill="#5a3a0c" text-anchor="middle">CHOIR</text><text x="100" y="145" class="b-tiny" fill="#5a3a0c" text-anchor="middle">2020 &#183; 2021 &#183; 2022</text></svg>
+                <div class="plaque"><h3>Triple gold, choir</h3><p>World Virtual Choir Festival 2020, Busan 2021, Bali 2022</p></div>
+              </li>
+              <li class="award"><svg class="seal-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="94" fill="url(#b-black)"/><circle cx="100" cy="100" r="88" fill="none" stroke="#f3e6c8" stroke-width="1.6"/><circle cx="100" cy="100" r="62" fill="none" stroke="#f3e6c8" stroke-width=".7"/><text class="b-arc" fill="#f3e6c8"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">HIRO PLATFORM</textPath></text><text class="b-arc" fill="#d9aa45"><textPath href="#arc-bot" startOffset="50%" text-anchor="middle">SCHOOL PILOT &#183; 2026</textPath></text><text x="100" y="97" class="b-mid" fill="#f8eedb" text-anchor="middle">Client</text><text x="100" y="121" class="b-gold" fill="url(#b-gold)" text-anchor="middle">APPROVED</text><circle cx="93" cy="136" r="3" fill="#d9aa45"/><circle cx="107" cy="136" r="3" fill="#b9443a"/></svg>
+                <div class="plaque"><h3>Client approved</h3><p>HiRo platform, school pilot planned, 2026</p></div>
+              </li>
+              <li class="award"><svg class="seal-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="94" fill="url(#b-face)"/><circle cx="100" cy="100" r="88" fill="none" stroke="#fff1c4" stroke-width="1.6" opacity=".85"/><circle cx="100" cy="100" r="62" fill="none" stroke="#7a5210" stroke-width="1" opacity=".6"/><text class="b-arc" fill="#3a2408"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">MUSIC PERFORMANCE</textPath></text><text class="b-arc" fill="#3a2408"><textPath href="#arc-bot" startOffset="50%" text-anchor="middle">PIANO &#183; LEVEL 4</textPath></text><text x="100" y="78" class="b-note" fill="#3a2408" text-anchor="middle">&#9834;</text><text x="100" y="114" class="b-big" fill="#3a2408" text-anchor="middle">ATCL</text><text x="100" y="132" class="b-small" fill="#3a2408" text-anchor="middle">DIPLOMA</text></svg>
+                <div class="plaque"><h3>ATCL Diploma</h3><p>Music Performance (Piano), Level&nbsp;4</p></div>
+              </li>
+              <li class="award"><svg class="seal-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><polygon points="72,120 96,120 90,222 80,212 68,220" fill="url(#b-red)"/><polygon points="104,120 128,120 132,220 120,212 110,222" fill="url(#b-red)"/><polygon points="100.0,10.0 107.2,17.3 115.6,11.4 121.5,19.8 130.8,15.4 135.1,24.8 145.0,22.1 147.6,32.0 157.9,31.1 158.7,41.3 168.9,42.1 168.0,52.4 177.9,55.0 175.2,64.9 184.6,69.2 180.2,78.5 188.6,84.4 182.7,92.8 190.0,100.0 182.7,107.2 188.6,115.6 180.2,121.5 184.6,130.8 175.2,135.1 177.9,145.0 168.0,147.6 168.9,157.9 158.7,158.7 157.9,168.9 147.6,168.0 145.0,177.9 135.1,175.2 130.8,184.6 121.5,180.2 115.6,188.6 107.2,182.7 100.0,190.0 92.8,182.7 84.4,188.6 78.5,180.2 69.2,184.6 64.9,175.2 55.0,177.9 52.4,168.0 42.1,168.9 41.3,158.7 31.1,157.9 32.0,147.6 22.1,145.0 24.8,135.1 15.4,130.8 19.8,121.5 11.4,115.6 17.3,107.2 10.0,100.0 17.3,92.8 11.4,84.4 19.8,78.5 15.4,69.2 24.8,64.9 22.1,55.0 32.0,52.4 31.1,42.1 41.3,41.3 42.1,31.1 52.4,32.0 55.0,22.1 64.9,24.8 69.2,15.4 78.5,19.8 84.4,11.4 92.8,17.3" fill="url(#b-gold)"/><circle cx="100" cy="100" r="78" fill="url(#b-face)"/><circle cx="100" cy="100" r="66" fill="url(#b-cream)" stroke="#9a6a18" stroke-width="2"/><text class="b-arc small" fill="#7a5210"><textPath href="#arc-top-in" startOffset="50%" text-anchor="middle">SCHOLARSHIP</textPath></text><text x="100" y="106" class="b-money" fill="#3a2408" text-anchor="middle">$20,000</text><text x="100" y="124" class="b-small" fill="#3a2408" text-anchor="middle">WACE BURSARY</text><text x="100" y="142" class="b-tiny" fill="#7a5210" text-anchor="middle">2024</text></svg>
+                <div class="plaque"><h3>$20,000 WACE Bursary</h3><p>Int&#39;l Student Scholarship Awards, 2024</p></div>
+              </li>
+              <li class="award"><svg class="seal-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="94" fill="url(#b-leather)"/><circle cx="100" cy="100" r="85" fill="none" stroke="#e9c46a" stroke-width="1.5" stroke-dasharray="5 3.5"/><circle cx="100" cy="100" r="62" fill="none" stroke="#e9c46a" stroke-width=".8" opacity=".7"/><text class="b-arc" fill="#f3dca0"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">CERTIFICATE</textPath></text><text class="b-arc" fill="#e9c46a"><textPath href="#arc-bot" startOffset="50%" text-anchor="middle">&#9733; &#9733; &#9733;</textPath></text><text x="100" y="84" class="b-note" fill="#f3dca0" text-anchor="middle">&#9835;</text><text x="100" y="120" class="b-script" fill="#f6e3b4" text-anchor="middle">Violin</text></svg>
+                <div class="plaque"><h3>Violin certificate</h3><p><mark class="todo">[grade / exam board, year]</mark></p></div>
+              </li>
+              <li class="award"><svg class="seal-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="94" fill="url(#b-cream)"/><circle cx="100" cy="100" r="89" fill="none" stroke="#3b2a1f" stroke-width="3"/><circle cx="100" cy="100" r="62" fill="none" stroke="#3b2a1f" stroke-width="1.5"/><text class="b-arc tight" fill="#3b2a1f"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">WORKING WITH CHILDREN</textPath></text><text class="b-arc tight" fill="#3b2a1f"><textPath href="#arc-bot" startOffset="50%" text-anchor="middle">NATIONAL POLICE CHECK</textPath></text><path d="M84 94 l11 11 l21 -23" fill="none" stroke="#5d7a3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="132" class="b-stamp" fill="#3b2a1f" text-anchor="middle">CLEARED</text></svg>
+                <div class="plaque"><h3>All clear</h3><p>Working With Children Check and National Police Check</p></div>
+              </li>
+            </ul>
           </div>
         </section>
 
@@ -522,11 +493,11 @@
   <p class="foot-base">&copy; 2026 Olivia's Coffeehouse<a href="#top">Back to top <i class="fas fa-arrow-up"></i></a></p>
 </footer>
 
-<script src="js/nav.js?v=91"></script>
-<script src="js/popups.js?v=91"></script>
-<script src="js/script.js?v=91"></script>
-<script src="js/home.js?v=91"></script>
-<script src="js/cafe.js?v=91"></script>
-<script src="js/transition.js?v=91"></script>
+<script src="js/nav.js?v=92"></script>
+<script src="js/popups.js?v=92"></script>
+<script src="js/script.js?v=92"></script>
+<script src="js/home.js?v=92"></script>
+<script src="js/cafe.js?v=92"></script>
+<script src="js/transition.js?v=92"></script>
 </body>
 </html>
