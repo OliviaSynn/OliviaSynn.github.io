@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css?v=99">
-    <link rel="stylesheet" href="css/home.css?v=101">
+    <link rel="stylesheet" href="css/home.css?v=103">
 </head>
 <body>
 
@@ -284,24 +284,44 @@
             </div>
 
             <div class="pane" role="tabpanel" id="p-interests" aria-labelledby="t-interests" hidden>
+              <!-- one card each, stacked: a polaroid pinned on the left (straightened from the painted mock-up), the words on the
+                   right, a little sticker in the corner. The card grows with the words. Giving back's polaroid is waiting for a
+                   photo: swap the mark for <img src="images/photos/NAME.jpg" alt="what it shows"> -->
               <div class="scene">
-                <div class="pair">
-                <article class="fr rust">
-                  <div class="fr-head"><span class="badge"><i class="fas fa-music"></i></span><h4>Music</h4></div>
-                  <p>Music is the big one. I play <strong>piano</strong> (ATCL Level 4 Diploma in Music Performance), <strong>violin</strong> and sing, and I write songs and produce them in Ableton Live. I teach piano and vocals at Dalkeith Road School of Music to students aged 4 to 16, adapting each lesson to how that person learns.</p>
-                  <p><a class="dish-link" href="pages/music-store.html">Visit the music corner for song recs <i class="fas fa-arrow-right"></i></a></p>
+                <div class="memos">
+                <article class="fr rust memo">
+                  <figure class="memo-pic"><img class="guitar" src="images/cafe/interests/guitar.webp" alt="" width="540" height="492" loading="lazy"></figure>
+                  <div class="memo-text">
+                    <h4>Music</h4>
+                    <p>Music is the big one. I play <strong>piano</strong> (ATCL Level 4 Diploma in Music Performance), <strong>violin</strong> and sing, and I write songs and produce them in Ableton Live. I teach piano and vocals at Dalkeith Road School of Music to students aged 4 to 16, adapting each lesson to how that person learns.</p>
+                    <p><a class="dish-link" href="pages/music-store.html">Visit the music corner for song recs <i class="fas fa-arrow-right"></i></a></p>
+                  </div>
+                  <img class="deco notes" src="images/cafe/interests/notes.webp" alt="" width="181" height="197" loading="lazy">
+                  <img class="deco stamp" src="images/cafe/interests/note-stamp.webp" alt="" width="177" height="175" loading="lazy">
                 </article>
-                <article class="fr olive">
-                  <div class="fr-head"><span class="badge"><i class="fas fa-video"></i></span><h4>Making things</h4></div>
-                  <p>I film and edit reels in CapCut: road trips, baking sessions and event highlights (I was on the media team at a church retreat).</p>
+                <article class="fr olive memo">
+                  <figure class="memo-pic"><img class="scenery" src="images/cafe/interests/scenery.webp" alt="" width="688" height="521" loading="lazy"></figure>
+                  <div class="memo-text">
+                    <h4>Making things</h4>
+                    <p>I film and edit reels in CapCut: road trips, baking sessions and event highlights (I was on the media team at a church retreat).</p>
+                  </div>
+                  <img class="deco flower" src="images/cafe/interests/flower.webp" alt="" width="153" height="149" loading="lazy">
                 </article>
-                <article class="fr gold">
-                  <div class="fr-head"><span class="badge"><i class="fas fa-hand-holding-heart"></i></span><h4>Giving back</h4></div>
-                  <p>I'm a youth leader at Kingsway Methodist Church, where I teach, plan weekly activities and emceed the Mid-Autumn Festival in 2026. I've also volunteered with Dream Builders Care, preparing and serving food for people sleeping rough.</p>
+                <article class="fr slate memo">
+                  <figure class="memo-pic"><img class="laptop" src="images/cafe/interests/laptop.webp" alt="" width="524" height="488" loading="lazy"></figure>
+                  <div class="memo-text">
+                    <h4>Food</h4>
+                    <p><mark class="todo">[Your favourite food and where to get it. Sushi?]</mark></p>
+                  </div>
+                  <img class="deco beans" src="images/cafe/interests/beans.webp" alt="" width="158" height="172" loading="lazy">
                 </article>
-                <article class="fr slate">
-                  <div class="fr-head"><span class="badge"><i class="fas fa-utensils"></i></span><h4>Food</h4></div>
-                  <p><mark class="todo">[Your favourite food and where to get it. Sushi?]</mark></p>
+                <article class="fr gold memo">
+                  <figure class="memo-pic"><span class="blank"><mark class="todo">[photo]</mark></span></figure>
+                  <div class="memo-text">
+                    <h4>Giving back</h4>
+                    <p>I'm a youth leader at Kingsway Methodist Church, where I teach, plan weekly activities and emceed the Mid-Autumn Festival in 2026. I've also volunteered with Dream Builders Care, preparing and serving food for people sleeping rough.</p>
+                  </div>
+                  <img class="deco leaf" src="images/cafe/skills/sprig.webp" alt="" width="73" height="73" loading="lazy">
                 </article>
                 </div>
               </div>
