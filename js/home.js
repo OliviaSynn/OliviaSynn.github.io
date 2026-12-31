@@ -1,50 +1,42 @@
-// Home page: the milk wave on the street café, and the wash into the café.
-// From the top of the page, one scroll down: the street moves a little, then the milk rises from the wave until
-// it covers the whole screen; under the milk the page jumps to the café, then the milk drains away and the
-// painted counter and the open room are there. Room links clicked on the street do the same.
-// Scrolling back up is a normal scroll, and the wash is only ready again once you're back at the very top
-// (so scrolling up into the street and nudging down again just scrolls).
+// Home page: the street café (the hero) and the wash into the café.
+// The street fills the screen and holds still. "Get started" (or any room link in the bar) pours the milk: it rises
+// from the wave until it covers the screen, the street is put away underneath, and when the milk drains the
+// painted counter and the open room are there. The street stays put away while you're in the café: the café
+// title in the bar is the only way back out to it. html.at-hero / html.in-cafe are set before the page draws
+// (the little script in index.html's head), from whether the address names a room.
 (function () {
     var html = document.documentElement;
     var hero = document.querySelector('.hero-scene');
     var milk = document.getElementById('milk');
     var cafe = document.getElementById('cafe');
+    if (!hero || !cafe) return;
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-    /* ---------- the wave sits at the bottom of the hero, and climbs a little if you scroll back up through it ---------- */
-    if (hero && milk) {
-        var rise = function () {
-            var r = hero.getBoundingClientRect();
-            var p = Math.min(1, Math.max(0, -r.top / r.height));   // 0 with the hero in view, 1 once it's gone
-            milk.style.transform = 'translateY(' + ((1 - (0.06 + 0.6 * p)) * 100) + '%)';
-        };
-        window.addEventListener('scroll', rise, { passive: true });
-        window.addEventListener('resize', rise);
-        rise();
+    function atHero() { return html.classList.contains('at-hero'); }
+    // while on the street, what's behind it can't be tabbed to (that would scroll the page down into it)
+    var behind = document.querySelectorAll('main.home, .site-foot');
+    function settle() { behind.forEach(function (el) { el.inert = atHero(); }); }
+    function jumpTop() {
+        var was = html.style.scrollBehavior;
+        html.style.scrollBehavior = 'auto';         // a jump, not the page's usual smooth scroll
+        void getComputedStyle(html).scrollBehavior;
+        window.scrollTo(0, 0);
+        html.style.scrollBehavior = was;
     }
-
-    if (!cafe || !milk || matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // calm setting: plain scrolling
+    function enterCafe() { html.classList.remove('at-hero'); html.classList.add('in-cafe'); settle(); jumpTop(); }
+    function backToStreet() {
+        html.classList.remove('in-cafe'); html.classList.add('at-hero'); settle(); jumpTop();
+        history.replaceState(null, '', location.pathname + location.search);
+    }
+    settle();
+    if (atHero()) jumpTop();
 
     var T = { rise: 450, hold: 140, drain: 550 };   // match .pour-screen.wash-rise / .wash-drain in styles.css
     var washing = false;
-    var armed = false;                              // true once you're at the very top of the page
-    var quietUntil = 0;                             // swallows the tail of a trackpad flick once the wash is over
-    function move() { return Math.min(40, innerHeight * 0.05); }    // how far the page moves by itself before the milk comes (less than one wheel click)
-
-    function head() { return parseFloat(getComputedStyle(html).getPropertyValue('--head')) || 0; }
-    function onStreet() { return cafe.getBoundingClientRect().top - head() > 4; }   // the café hasn't reached the bar yet
-    function jumpToCafe() {
-        var was = html.style.scrollBehavior;
-        html.style.scrollBehavior = 'auto';         // a jump, not the page's usual smooth scroll
-        void getComputedStyle(html).scrollBehavior; // make the browser take that in before jumping
-        cafe.scrollIntoView({ block: 'start' });
-        html.style.scrollBehavior = was;
-    }
-
     function wash() {
         if (washing) return;
         washing = true;
-        armed = false;
-        quietUntil = performance.now() + 300;
         var cover = document.createElement('div');
         cover.className = 'pour-screen wash';
         cover.setAttribute('aria-hidden', 'true');
@@ -57,7 +49,7 @@
         cover.style.transform = '';
         cover.classList.add('wash-rise');
         setTimeout(function () {                    // the screen is all milk
-            jumpToCafe();
+            enterCafe();
             setTimeout(function () {
                 cover.classList.remove('wash-rise');
                 cover.classList.add('wash-drain');
@@ -66,33 +58,29 @@
         }, T.rise);
     }
 
-    // js/popups.js calls this when a room link is clicked; true means the wash is taking it to the café
+    // js/popups.js calls this when a room link is clicked (the "Get started" arrow is a link to About):
+    // true means we were on the street and it's taking you into the café
     window.cafeWash = function () {
         if (washing) return true;
-        if (!onStreet()) return false;
-        wash();
+        if (!atHero()) return false;
+        if (calm || !milk) enterCafe(); else wash();
         return true;
     };
 
-    /* ---------- what starts it: from the very top, the page moves about 40px down, then the milk takes over.
-       Works the same for a wheel, a trackpad, a finger, the keys or the scrollbar. ---------- */
-    var ready = false;
-    function check() {
-        var y = scrollY;
-        if (y <= 2) armed = true;
-        else if (armed && !washing && y >= move() && onStreet()) wash();
-    }
-    setTimeout(function () { ready = true; check(); }, 600);   // not the browser putting the page back on reload
-    window.addEventListener('scroll', function () { if (ready) check(); }, { passive: true });
+    // the café title in the bar takes you back out to the street; "Back to top" in the footer goes to the top of the café
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href="#top"]');
+        if (!a) return;
+        e.preventDefault();
+        if (a.classList.contains('brand')) { if (!atHero()) backToStreet(); }
+        else window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    });
 
-    // while the milk is up (and for the tail of a trackpad flick after), the page holds still
-    window.addEventListener('wheel', function (e) {
-        var now = performance.now();
-        if (washing || now < quietUntil) { e.preventDefault(); quietUntil = now + 250; }
-    }, { passive: false });
+    // while the milk is up the page holds still
+    window.addEventListener('wheel', function (e) { if (washing) e.preventDefault(); }, { passive: false });
     window.addEventListener('touchmove', function (e) { if (washing) e.preventDefault(); }, { passive: false });
     document.addEventListener('keydown', function (e) {
-        if (washing && /^(ArrowDown|ArrowUp|PageDown|PageUp|Home|End| )$/.test(e.key)) e.preventDefault();
+        if ((washing || atHero()) && /^(ArrowDown|ArrowUp|PageDown|PageUp|Home|End| )$/.test(e.key) && !/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName)) e.preventDefault();
     });
 })();
 

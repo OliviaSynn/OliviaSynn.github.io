@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Olivia's Coffeehouse | Olivia Lau</title>
-    <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green"; var pour = sessionStorage.getItem("pour"); if (pour) document.documentElement.classList.add("pouring-in", pour === "music" ? "pour-music" : "pour-run");</script>
+    <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "green"; document.documentElement.classList.add(/^#(about|menu|experience|awards|community|contact)$/.test(location.hash) ? "in-cafe" : "at-hero"); var pour = sessionStorage.getItem("pour"); if (pour) document.documentElement.classList.add("pouring-in", pour === "music" ? "pour-music" : "pour-run");</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=98">
-    <link rel="stylesheet" href="css/home.css?v=98">
+    <link rel="stylesheet" href="css/styles.css?v=99">
+    <link rel="stylesheet" href="css/home.css?v=99">
 </head>
 <body>
 
@@ -17,7 +17,7 @@
 <header class="topbar">
   <!-- the awning sits on top of the bar and goes wherever it goes -->
   <div class="awning" aria-hidden="true"></div>
-  <a class="brand" href="#top"><img class="brand-avatar" src="images/cafe/chick-avatar.webp?v=98" alt=""> Olivia's Coffeehouse</a>
+  <a class="brand" href="#top"><img class="brand-avatar" src="images/cafe/chick-avatar.webp?v=99" alt=""> Olivia's Coffeehouse</a>
   <nav aria-label="Rooms">
     <a href="#about" aria-current="page">About</a>
     <a href="#menu">Projects</a>
@@ -35,18 +35,17 @@
   <div class="room-strip-wrap" aria-hidden="true"><div class="room-strip" id="roomStrip"><div class="rs-in"><span class="rs-kicker"></span><b class="rs-title"></b><span class="rs-desc"></span></div></div></div>
 </header>
 
+<!-- the street: it fills the screen and doesn't scroll. "Get started" pours the milk and takes you into the café
+     (js/home.js); the café title in the bar is the way back out here. -->
 <section class="hero hero-scene" id="top">
-  <span class="scene-sign" aria-hidden="true">Olivia's</span>
+  <div class="hero-art" aria-hidden="true"><span class="scene-sign">Olivia's</span></div>
   <div class="hero-copy">
     <p class="eyebrow">Now serving</p>
     <h1>Olivia Lau</h1>
     <p class="subtitle">Cybersecurity student &middot; piano teacher &middot; chicken enthusiast</p>
     <p class="hero-pitch">Final year at UWA, looking for graduate roles from July 2027 in Perth.</p>
-    <div class="hero-cta">
-      <a class="cta-main" href="#menu">See the menu <i class="fas fa-arrow-down"></i></a>
-      <a class="cta-alt" href="#contact">Get in touch</a>
-    </div>
   </div>
+  <a class="get-started" href="#about"><span class="gs-label">Get started</span><span class="gs-btn" aria-hidden="true"><i class="fas fa-arrow-down"></i></span></a>
 
   <div class="milk" id="milk" aria-hidden="true">
     <svg class="milk-wave back" viewBox="0 0 2880 80" preserveAspectRatio="none"><path d="M0 40 Q180.0 18 360.0 40 T720 40 Q900.0 18 1080.0 40 T1440 40 Q1620.0 18 1800.0 40 T2160 40 Q2340.0 18 2520.0 40 T2880 40 V80 H0 Z"/></svg>
@@ -64,7 +63,7 @@
 
       <!-- the painted counter; the wording for each room is printed onto the blank notice board in the painting -->
       <div class="cafe-banner">
-        <img src="images/cafe/cafe-counter.webp?v=98" alt="" width="1536" height="1024">
+        <img src="images/cafe/cafe-counter.webp?v=99" alt="" width="1536" height="1024">
         <div class="menu-board">
           <div class="mb" data-for="about">
             <p class="mb-kicker">Meet the chef</p>
@@ -491,11 +490,11 @@
   <p class="foot-base">&copy; 2026 Olivia's Coffeehouse<a href="#top">Back to top <i class="fas fa-arrow-up"></i></a></p>
 </footer>
 
-<script src="js/nav.js?v=98"></script>
-<script src="js/popups.js?v=98"></script>
-<script src="js/script.js?v=98"></script>
-<script src="js/home.js?v=98"></script>
-<script src="js/cafe.js?v=98"></script>
-<script src="js/transition.js?v=98"></script>
+<script src="js/nav.js?v=99"></script>
+<script src="js/popups.js?v=99"></script>
+<script src="js/script.js?v=99"></script>
+<script src="js/home.js?v=99"></script>
+<script src="js/cafe.js?v=99"></script>
+<script src="js/transition.js?v=99"></script>
 </body>
 </html>

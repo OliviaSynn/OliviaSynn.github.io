@@ -58,7 +58,7 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 }
 
 /* the painted counter: the chick barista, and the wording printed onto the blank notice board */
-.cafe-banner { position: relative; container-type: inline-size; }   /* sizes on the board follow the painting's width */
+.cafe-banner { position: relative; container-type: inline-size; aspect-ratio: 1536 / 512; overflow: hidden; }   /* sizes on the board follow the painting's width */
 
 /* the room strip: once the painted counter has scrolled away it slides down from under the bar,
    so you still know which room you're in and what it's about (js/popups.js adds .show) */
@@ -75,7 +75,8 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
   .rs-title { font-size: 17px; }
   .rs-desc { flex-basis: 100%; font-size: 13px; white-space: nowrap; }
 }
-.cafe-banner > img { display: block; width: 100%; height: auto; }
+/* half the painting: rows 456 to 968 of 1024, the notice board, the chick and the edge of the counter */
+.cafe-banner > img { position: absolute; left: 0; top: -29.6875cqw; display: block; width: 100%; height: auto; }
 /* the top of the painting melts into the cream above it: a fade with a soft blur, strongest at the very top */
 .cafe-banner::before {
   content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: clamp(40px, 4.6vw, 76px); pointer-events: none;
@@ -83,12 +84,12 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   -webkit-mask-image: linear-gradient(#000 25%, transparent); mask-image: linear-gradient(#000 25%, transparent);
 }
-/* the board's paper is at 39.65% / 51.2% of the painting, 37% wide and 35.2% tall; the words sit inside its
+/* the board's paper is at 39.65% across and rows 524 to 884 of the painting (13.3% / 70.3% of the half shown), 37% wide; the words sit inside its
    ruled line, clear of the leaf (top right) and the coffee ring (bottom left). Multiply lets the paper's grain
    show through the ink, so the words look printed on it. */
 .menu-board {
   z-index: 2;   /* above the fade */
-  position: absolute; left: 39.65%; width: 37.04%; top: 51.17%; height: 35.16%;
+  position: absolute; left: 39.65%; width: 37.04%; top: 13.28%; height: 70.31%;
   display: grid; align-content: center; padding: 1.4cqw 4cqw 5cqw 4.4cqw;
   mix-blend-mode: multiply; color: #3f2a1c;
 }
@@ -101,8 +102,8 @@ a:hover .dish-link i, .dish-link:hover i { transform: translateX(3px); }
 .pills .dot { width: 8px; height: 8px; border-radius: 50%; background: #e6f5d0; }
 
 /* tall enough that the café can always scroll right up under the bar, even for a short room
-   (the painting is about 67vw tall) */
-.cafe-body { display: flex; flex-direction: column; min-height: max(460px, calc(100vh - var(--head, 100px) - 67vw)); padding: 34px var(--side) 44px; }
+   (the painting is a third of the screen's width tall) */
+.cafe-body { display: flex; flex-direction: column; min-height: max(460px, calc(100vh - var(--head, 100px) - 33.4vw)); padding: 34px var(--side) 44px; }
 .cafe-shelf { display: block; width: 100%; height: auto; }
 .view { flex: 1; display: flex; flex-direction: column; animation: viewIn 0.35s ease; }
 
