@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css?v=99">
-    <link rel="stylesheet" href="css/home.css?v=99">
+    <link rel="stylesheet" href="css/home.css?v=101">
 </head>
 <body>
 
@@ -112,17 +112,19 @@
                 <button type="button" role="tab" class="tab-sub" id="t-skills" aria-controls="p-skills" aria-selected="false"><i class="fas fa-jar"></i> Skills</button>
                 <button type="button" role="tab" class="tab-sub" id="t-interests" aria-controls="p-interests" aria-selected="false"><i class="fas fa-music"></i> Interests</button>
               </div>
-              <p class="side-motto">Don't think too much.<br>Just do it.</p>
+              <div class="side-motto"><i class="fas fa-seedling" aria-hidden="true"></i><p>Don't think too much.<br>Just do it.</p></div>
             </aside>
             <div class="panes">
             <div class="pane" role="tabpanel" id="p-hello" aria-labelledby="t-hello">
-              <div class="hello">
+              <div class="hello scene">
                 <div class="hello-main">
-                  <div class="box">
+                  <div class="fr rust">
+                    <div class="fr-head"><span class="badge"><i class="fas fa-mug-hot"></i></span><h4>Hello, I'm Olivia</h4></div>
                     <p>I'm a final-year Cybersecurity student at the University of Western Australia, due to graduate in July 2027. I like building things that are secure by design, explaining tech to people who don't speak tech, and teaching, which is why I tutor piano, vocals and school subjects on the side.</p>
                   </div>
                   <!-- polaroids: put the pictures in images/photos/ and swap each mark for
                        <img src="images/photos/NAME.jpg" alt="what the picture shows"> (they get an old-photo tint on their own) -->
+                  <h3 class="pill-head"><span>Snapshots <i class="fas fa-arrow-right"></i></span></h3>
                   <ul class="polaroids">
                     <li class="polaroid"><div class="pol-photo"><mark class="todo">[photo]</mark></div><p class="pol-cap"><mark class="todo">[caption]</mark></p></li>
                     <li class="polaroid"><div class="pol-photo"><mark class="todo">[photo]</mark></div><p class="pol-cap"><mark class="todo">[caption]</mark></p></li>
@@ -136,7 +138,7 @@
                     <div class="arch-frame"><div class="arch-photo"><mark class="todo">[your photo]</mark></div></div>
                     <figcaption><mark class="todo">[a short caption]</mark></figcaption>
                   </figure>
-                  <ul class="facts box">
+                  <ul class="facts fr-dark">
                     <li><i class="fas fa-graduation-cap"></i><span><b>BSc Cybersecurity</b>UWA, 2024 to 2027</span></li>
                     <li><i class="fas fa-location-dot"></i><span><b>Perth, WA</b><mark class="todo">[where you grew up]</mark></span></li>
                     <li><i class="fas fa-globe"></i><span><b>Languages</b>English, Mandarin, Malay</span></li>
@@ -146,67 +148,80 @@
             </div>
 
             <div class="pane" role="tabpanel" id="p-story" aria-labelledby="t-story" hidden>
-              <div class="bio">
-                <div class="bio-card">
-                  <h3>Chef's profile</h3>
-                  <dl>
-                    <dt>Name</dt><dd>Olivia Lau Synn</dd>
-                    <dt>Grew up in</dt><dd><mark class="todo">[Kuching, Sarawak, Malaysia? please confirm]</mark></dd>
-                    <dt>Home base</dt><dd>Perth, Western Australia</dd>
-                    <dt>Currently</dt><dd>Final-year Bachelor of Science (Cybersecurity), UWA</dd>
-                    <dt>Languages</dt><dd>English, Mandarin and Malay (fluent)</dd>
-                  </dl>
+              <!-- the same framed cards as the pantry; the dark card wears the flavour's colour (the cup in the bar) -->
+              <div class="scene">
+                <div class="duo">
+                  <article class="fr rust">
+                    <div class="fr-head"><span class="badge"><i class="fas fa-shield-halved"></i></span><h4>Why cybersecurity?</h4></div>
+                    <p><mark class="todo">[Why cybersecurity? One or two sentences in your own words.]</mark></p>
+                    <div class="fr-head"><span class="badge"><i class="fas fa-plane"></i></span><h4>Moving to Perth</h4></div>
+                    <p>I spent <strong>8 months in Kuala Lumpur</strong> doing AUSMAT, then <strong>moved to Perth</strong> to start university. <mark class="todo">[Add a sentence or two on what moving to a new country was like.]</mark></p>
+                  </article>
+                  <aside class="fr-dark profile">
+                    <h4>Chef's profile</h4>
+                    <dl>
+                      <dt>Name</dt><dd>Olivia Lau Synn</dd>
+                      <dt>Grew up in</dt><dd><mark class="todo">[Kuching, Sarawak, Malaysia? please confirm]</mark></dd>
+                      <dt>Home base</dt><dd>Perth, Western Australia</dd>
+                      <dt>Currently</dt><dd>Final-year Bachelor of Science (Cybersecurity), UWA</dd>
+                      <dt>Languages</dt><dd>English, Mandarin and Malay (fluent)</dd>
+                    </dl>
+                  </aside>
                 </div>
-                <p><mark class="todo">[Why cybersecurity? One or two sentences in your own words.]</mark></p>
-                <p>I spent <strong>8 months in Kuala Lumpur</strong> doing AUSMAT, then <strong>moved to Perth</strong> to start university. <mark class="todo">[Add a sentence or two on what moving to a new country was like.]</mark></p>
-                <h3>My path so far</h3>
-                <ol class="path">
-                  <li><b><mark class="todo">[Kuching, Malaysia]</mark></b><span>Grew up and went to St Joseph's Private School</span></li>
-                  <li><b>Kuala Lumpur</b><span>8 months of AUSMAT</span></li>
-                  <li><b>Perth</b><span>BSc Cybersecurity at UWA, 2024 to 2027</span></li>
-                  <li class="next"><b>Next</b><span>Graduate role from July 2027</span></li>
+                <h3 class="pill-head"><span>My path so far <i class="fas fa-arrow-right"></i></span></h3>
+                <ol class="trail">
+                  <li class="fr olive"><span class="stop">1</span><b><mark class="todo">[Kuching, Malaysia]</mark></b><span>Grew up and went to St Joseph's Private School</span></li>
+                  <li class="fr gold"><span class="stop">2</span><b>Kuala Lumpur</b><span>8 months of AUSMAT</span></li>
+                  <li class="fr slate"><span class="stop">3</span><b>Perth</b><span>BSc Cybersecurity at UWA, 2024 to 2027</span></li>
+                  <li class="chalk"><span class="stop"><i class="fas fa-star"></i></span><small>Today's special</small><b>Next</b><span>Graduate role from July 2027</span></li>
                 </ol>
               </div>
             </div>
 
             <div class="pane" role="tabpanel" id="p-edu" aria-labelledby="t-edu" hidden>
-              <div class="edu">
-                <div class="edu-item">
-                  <h3>University of Western Australia</h3>
-                  <small>Bachelor of Science (Cybersecurity) &middot; Jul 2024 &ndash; Jul 2027 (expected)</small>
-                  <ul>
-                    <li>Penetration Testing (Level 3): co-built a vulnerable server with a full attack path and solved 25+ CTF challenges. Team ranked 1st.</li>
-                    <li>Professional Computing (Level 3): built the HiRo wellbeing platform for a real client.</li>
-                    <li>Work Integrated Learning at the UWA Business School: ESG NLP pipeline, Feb to May 2026.</li>
-                  </ul>
-                  <p class="chips-inline">
-                    <span>Intro to Cybersecurity <b>HD</b></span>
-                    <span>Relational Databases <b>HD</b></span>
-                    <span>Systems Programming <b>HD</b></span>
-                    <span>Defensive Cybersecurity <b>D</b></span>
-                    <span>Computational Thinking with Python <b>D</b></span>
-                  </p>
+              <div class="scene">
+                <div class="duo">
+                  <article class="fr olive">
+                    <div class="fr-head"><span class="badge"><i class="fas fa-graduation-cap"></i></span><div><h4>University of Western Australia</h4><small>Bachelor of Science (Cybersecurity) &middot; Jul 2024 &ndash; Jul 2027 (expected)</small></div></div>
+                    <ul class="ticks">
+                      <li>Penetration Testing (Level 3): co-built a vulnerable server with a full attack path and solved 25+ CTF challenges. Team ranked 1st.</li>
+                      <li>Professional Computing (Level 3): built the HiRo wellbeing platform for a real client.</li>
+                      <li>Work Integrated Learning at the UWA Business School: ESG NLP pipeline, Feb to May 2026.</li>
+                    </ul>
+                    <div class="stats"><p><b>1st</b><span>pen-testing team</span></p><p><b>25+</b><span>CTF challenges solved</span></p></div>
+                  </article>
+                  <aside class="fr-dark">
+                    <h4>Unit highlights</h4>
+                    <ul class="grades">
+                      <li><span>Intro to Cybersecurity</span><b>HD</b></li>
+                      <li><span>Relational Databases</span><b>HD</b></li>
+                      <li><span>Systems Programming</span><b>HD</b></li>
+                      <li><span>Defensive Cybersecurity</span><b>D</b></li>
+                      <li><span>Computational Thinking with Python</span><b>D</b></li>
+                    </ul>
+                  </aside>
                 </div>
-                <div class="edu-item">
-                  <h3>AUSMAT (Australian Matriculation)</h3>
-                  <small>Kuala Lumpur, Malaysia &middot; 8 months</small>
-                  <ul>
+                <h3 class="pill-head"><span>Before uni <i class="fas fa-arrow-right"></i></span></h3>
+                <div class="pair">
+                <article class="fr gold">
+                  <div class="fr-head"><span class="badge"><i class="fas fa-book"></i></span><div><h4>AUSMAT (Australian Matriculation)</h4><small>Kuala Lumpur, Malaysia &middot; 8 months</small></div></div>
+                  <ul class="ticks">
                     <li>Received a <strong>$20,000 WACE Bursary</strong> and attended the International Student Scholarship Awards ceremony in Feb 2024.</li>
                     <li>Volunteered at Soup Pertiwi Kitchen and My Pets Haven.</li>
                     <li><mark class="todo">[Anything else from AUSMAT: favourite subjects, results, friends.]</mark></li>
                   </ul>
-                </div>
-                <div class="edu-item">
-                  <h3>St Joseph's Private School, Kuching</h3>
-                  <small>Secondary school &middot; <mark class="todo">[years]</mark></small>
-                  <ul>
+                </article>
+                <article class="fr slate">
+                  <div class="fr-head"><span class="badge"><i class="fas fa-school"></i></span><div><h4>St Joseph's Private School, Kuching</h4><small>Secondary school &middot; <mark class="todo">[years]</mark></small></div></div>
+                  <ul class="ticks">
                     <li>School musical <em>The White Rajah of Sarawak</em> (2019): cast as the Mother of James Brooke and an Iban maiden.</li>
                     <li>School concert <em>Rhythm &amp; Colour</em> (2022): performed with the band.</li>
                     <li>Violinist in the SJPS Strings Ensemble (2023).</li>
                     <li>Choir: Gold at the World Virtual Choir Festival (2020), Busan Choral Festival &amp; Competition (2021) and Bali International Choir Festival (2022).</li>
                   </ul>
+                </article>
                 </div>
-                <p class="note">Full details on <a href="https://www.linkedin.com/in/oliviasynn" target="_blank" rel="noopener">LinkedIn</a>.</p>
+                <p class="more"><i class="fab fa-linkedin"></i> Full details on <a href="https://www.linkedin.com/in/oliviasynn" target="_blank" rel="noopener">LinkedIn</a></p>
               </div>
             </div>
 
@@ -269,23 +284,25 @@
             </div>
 
             <div class="pane" role="tabpanel" id="p-interests" aria-labelledby="t-interests" hidden>
-              <div class="edu">
-                <div class="edu-item">
-                  <h3><i class="fas fa-music"></i> Music</h3>
+              <div class="scene">
+                <div class="pair">
+                <article class="fr rust">
+                  <div class="fr-head"><span class="badge"><i class="fas fa-music"></i></span><h4>Music</h4></div>
                   <p>Music is the big one. I play <strong>piano</strong> (ATCL Level 4 Diploma in Music Performance), <strong>violin</strong> and sing, and I write songs and produce them in Ableton Live. I teach piano and vocals at Dalkeith Road School of Music to students aged 4 to 16, adapting each lesson to how that person learns.</p>
                   <p><a class="dish-link" href="pages/music-store.html">Visit the music corner for song recs <i class="fas fa-arrow-right"></i></a></p>
-                </div>
-                <div class="edu-item">
-                  <h3><i class="fas fa-video"></i> Making things</h3>
+                </article>
+                <article class="fr olive">
+                  <div class="fr-head"><span class="badge"><i class="fas fa-video"></i></span><h4>Making things</h4></div>
                   <p>I film and edit reels in CapCut: road trips, baking sessions and event highlights (I was on the media team at a church retreat).</p>
-                </div>
-                <div class="edu-item">
-                  <h3><i class="fas fa-hands-holding-heart"></i> Giving back</h3>
+                </article>
+                <article class="fr gold">
+                  <div class="fr-head"><span class="badge"><i class="fas fa-hand-holding-heart"></i></span><h4>Giving back</h4></div>
                   <p>I'm a youth leader at Kingsway Methodist Church, where I teach, plan weekly activities and emceed the Mid-Autumn Festival in 2026. I've also volunteered with Dream Builders Care, preparing and serving food for people sleeping rough.</p>
-                </div>
-                <div class="edu-item">
-                  <h3><i class="fas fa-utensils"></i> Food</h3>
+                </article>
+                <article class="fr slate">
+                  <div class="fr-head"><span class="badge"><i class="fas fa-utensils"></i></span><h4>Food</h4></div>
                   <p><mark class="todo">[Your favourite food and where to get it. Sushi?]</mark></p>
+                </article>
                 </div>
               </div>
             </div>
