@@ -340,32 +340,24 @@ body {
 /* =====================================================================
    Painted café scenes
    ===================================================================== */
-/* outside: the street café fills the screen under the bar. The painting (16:9) covers it from the middle, and
-   the sign's name sits on the painting itself, so it stays on the sign whatever the screen's shape */
+/* outside: the street café (Livvy's, the name is painted on its sign) fills the screen under the bar.
+   The painting (3:2) covers it from the middle, whatever the screen's shape */
 .hero.hero-scene {
   position: relative; padding: 0; text-align: left; overflow: hidden; background: #3b2a1a;
   height: calc(100vh - var(--head, 100px)); height: calc(100svh - var(--head, 100px)); min-height: 420px;
 }
 .hero-art {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: max(100%, calc(max(100svh - var(--head, 100px), 420px) * 16 / 9)); aspect-ratio: 16 / 9;
-  background: url("../images/cafe/exterior.webp") center / 100% 100% no-repeat;
+  width: max(100%, calc(max(100svh - var(--head, 100px), 420px) * 3 / 2)); aspect-ratio: 3 / 2;
+  background: url("../images/cafe/street.webp") center / 100% 100% no-repeat;
 }
-.hero-scene::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
+.hero-scene::before {   /* the shade behind the words, over the painting */
+  content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none;
   background:
     linear-gradient(90deg, rgba(22, 12, 4, 0.78) 0%, rgba(22, 12, 4, 0.45) 30%, transparent 52%),
     linear-gradient(transparent 70%, rgba(22, 12, 4, 0.35));
 }
-/* the blank hanging sign in the painting gets the café name */
-.hero-art { container-type: inline-size; }
-.scene-sign {
-  position: absolute; left: 57.6%; top: 14.6%; width: 11.1%; height: 12.2%;
-  display: grid; place-items: center; transform: rotate(-1deg);
-  font: italic 700 1.75cqw/1 var(--serif); color: #fbe9c4;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 200, 120, 0.35);
-}
-.hero-copy { position: absolute; left: 5%; top: 50%; transform: translateY(-50%); max-width: 40%; color: #fff8ec; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); }
+.hero-copy { position: absolute; z-index: 2; left: 5%; top: 50%; transform: translateY(-50%); max-width: 40%; color: #fff8ec; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); }
 .hero-copy h1 { font-size: clamp(44px, 6.4vw, 104px); }
 .hero-copy .subtitle { font-size: clamp(15px, 1.35vw, 20px); }
 .hero-pitch { margin: 14px 0 0; max-width: 34em; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.5; color: #ffe7b0; }
@@ -393,7 +385,6 @@ html.in-cafe .hero-scene { display: none; }
 @media (max-width: 800px) {
   .hero.hero-scene { min-height: 480px; }
   .hero-scene::before { background: linear-gradient(rgba(22, 12, 4, 0.75), rgba(22, 12, 4, 0.35) 55%, transparent 75%); }
-  .scene-sign { display: none; }
   .hero-copy { position: relative; left: 0; top: 0; transform: none; max-width: none; padding: 40px 22px 0; text-align: center; }
   .inside { background-attachment: scroll; }
 }
